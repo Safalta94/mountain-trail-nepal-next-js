@@ -48,12 +48,12 @@ const ABOUT_CHILDREN: NavItem[] = [
   { group: "Our Story", label: "Our Approach", href: "/about-us/why-choose-us" },
 
   { group: "Our People", label: "Our People", href: "/about-us/team" },
-  { group: "Our People", label: "Meet Our Team", href: "/about-us/team" },
+  { group: "Our People", label: "Meet Our Team", href: "/team" },
   { group: "Our People", label: "Our Yoga Experts", href: "/about-us/team" },
 
-  { group: "Our Values", label: "Why Choose Us", href: "/about-us/why-choose-us" },
-  { group: "Our Values", label: "Responsible Tourism", href: "/about-us/responsible-tourism" },
-  { group: "Our Values", label: "Traveler Reviews", href: "/about-us/traveler-reviews" },
+  { group: "Our Values", label: "Why Choose Us", href: "/why-choose-us" },
+  { group: "Our Values", label: "Responsible Tourism", href: "/responsible-tourism" },
+  { group: "Our Values", label: "Traveler Reviews", href: "/traveler-reviews" },
   { group: "Our Values", label: "Our Journal", href: "/blogs" },
 ];
 
