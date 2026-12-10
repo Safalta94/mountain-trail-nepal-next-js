@@ -167,7 +167,6 @@ export function TestimonialsSection({
 
   useEffect(() => {
     if (!emblaApi) return;
-    onSelect(emblaApi);
     emblaApi.on("select", onSelect).on("reInit", onSelect);
     return () => {
       emblaApi.off("select", onSelect).off("reInit", onSelect);

@@ -120,7 +120,7 @@ const MOCK_BLOG: Omit<Blog, "slug"> = {
   },
   related: {
     title: "Keep reading",
-    cta: { label: "Explore all Blogs", href: "/blog" },
+    cta: { label: "Explore all Blogs", href: "/blogs" },
     items: [
       {
         title: "Weekend Wellness Retreats",

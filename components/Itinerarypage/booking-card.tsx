@@ -20,8 +20,8 @@ const FALLBACK_BOOKING: ItineraryBooking = {
   totalLabel: "Estimated Trip Total",
   totalNote: "Inclusive of ACAP permits & taxes",
   currency: "USD",
-  reserve: { label: "Reserve Retreat Space", href: "#reserve" },
-  inquire: { label: "Inquire Trail Guide", href: "#inquire" },
+  reserve: { label: "Reserve Retreat Space", href: "/contact" },
+  inquire: { label: "Inquire Trail Guide", href: "/contact" },
   whyTitle: "Why Travel With Us?",
   whyItems: [
     { label: "Expert local guides", icon: "/images/booking/guides.svg" },

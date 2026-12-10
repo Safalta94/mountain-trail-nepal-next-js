@@ -51,7 +51,7 @@ const FALLBACK_WHY_TRAVEL: HomepageWhyTravel = {
       icon: "/images/why/flexible-experiences.svg",
     },
   ],
-  cta: { label: "Discover Our Story", href: "/about-us" },
+  cta: { label: "Discover Our Story", href: "/about-us/our-story" },
 };
 
 interface WhyTravelSectionProps {

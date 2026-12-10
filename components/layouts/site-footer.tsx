@@ -47,34 +47,34 @@ const FALLBACK_COLUMNS: FooterColumn[] = [
   {
     title: "Explore",
     links: [
-      { label: "Wellness Treks", href: "/trips/wellness-treks" },
-      { label: "Yoga Retreats", href: "/trips/yoga-retreats" },
-      { label: "Day Hikes", href: "/trips/day-hikes" },
-      { label: "Weekend Retreats", href: "/trips/weekend-retreats" },
+      { label: "Wellness Treks", href: "/wellness-treks-journeys" },
+      { label: "Yoga Retreats", href: "/yoga-meditation-spirituality" },
+      { label: "Day Hikes", href: "/day-hikes-nature-walks" },
+      { label: "Weekend Retreats", href: "/weekend-wellness-retreats" },
     ],
   },
   {
     title: "Experiences",
     links: [
-      { label: "Meditation", href: "/experiences/meditation" },
-      { label: "Ayurveda", href: "/experiences/ayurveda" },
-      { label: "Sound Healing", href: "/experiences/sound-healing" },
-      { label: "Cultural Experiences", href: "/experiences/cultural" },
+      { label: "Meditation", href: "/yoga-meditation-spirituality" },
+      { label: "Ayurveda", href: "/ayurveda-sound-healing" },
+      { label: "Sound Healing", href: "/ayurveda-sound-healing" },
+      { label: "Cultural Experiences", href: "/nature-cultural-experiences" },
     ],
   },
   {
     title: "About Us",
     links: [
-      { label: "Our Story", href: "/about-us" },
-      { label: "Our Team", href: "/about-us#team" },
-      { label: "Why Choose Us", href: "/about-us#why" },
-      { label: "Contact", href: "/contact-us" },
+      { label: "Our Story", href: "/about-us/our-story" },
+      { label: "Our Team", href: "/about-us/team" },
+      { label: "Why Choose Us", href: "/about-us/why-choose-us" },
+      { label: "Contact", href: "/contact" },
     ],
   },
   {
     title: "Support",
     links: [
-      { label: "FAQs", href: "/faqs" },
+      { label: "FAQs", href: "/faq" },
       { label: "Booking Information", href: "/booking-information" },
       { label: "Payment Policy", href: "/payment-policy" },
       { label: "Cancellation Policy", href: "/cancellation-policy" },
@@ -144,7 +144,7 @@ async function getFooterSettings(): Promise<Partial<SiteFooterSettings> | null> 
 
 async function getCurrentYear() {
   "use cache";
-  cacheLife("days");
+  cacheLife("hours");
   return new Date().getFullYear();
 }
 
@@ -184,7 +184,7 @@ export async function SiteFooter() {
 
             <div className="footer__actions">
               <Button href="/plan-my-journey">Plan My Journey</Button>
-              <Button href="/contact-us" variant="outline" hideIcon>
+              <Button href="/contact" variant="outline" hideIcon>
                 Talk to Our Team
               </Button>
             </div>

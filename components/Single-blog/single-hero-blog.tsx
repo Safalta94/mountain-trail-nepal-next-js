@@ -22,7 +22,7 @@ interface SingleBlogHeroProps {
 
 export function SingleBlogHero({
   hero = FALLBACK_HERO,
-  backHref = "/blog",
+  backHref = "/blogs",
 }: SingleBlogHeroProps) {
   return (
     <Section

@@ -9,15 +9,38 @@ interface BlogSidebarProps {
   title: string;
 }
 
+const SHARE_BUTTONS = [
+  {
+    id: "linkedin",
+    label: "Share on LinkedIn",
+    icon: "/images/single-blog/linkedin.svg",
+  },
+  {
+    id: "facebook",
+    label: "Share on Facebook",
+    icon: "/images/single-blog/facebook.svg",
+  },
+  {
+    id: "x",
+    label: "Share on X",
+    icon: "/images/single-blog/x.svg",
+  },
+] as const;
+
+type Network = (typeof SHARE_BUTTONS)[number]["id"];
+
+function getPageUrl() {
+  return window.location.href.split("#")[0];
+}
+
+
 export function BlogSidebar({ toc, readTime, title }: BlogSidebarProps) {
   const [active, setActive] = useState(toc[0]?.id ?? "");
-  const [shareUrl, setShareUrl] = useState("");
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Share URL (client only) + highlight the section currently in view
   useEffect(() => {
-    setShareUrl(window.location.href.split("#")[0]);
 
     const headings = toc
       .map((item) => document.getElementById(item.id))
@@ -48,8 +71,7 @@ export function BlogSidebar({ toc, readTime, title }: BlogSidebarProps) {
 
   async function copyLink() {
     try {
-      await navigator.clipboard.writeText(shareUrl || window.location.href);
-      setCopied(true);
+      await navigator.clipboard.writeText(getPageUrl());      setCopied(true);
       if (timer.current) clearTimeout(timer.current);
       timer.current = setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -57,26 +79,18 @@ export function BlogSidebar({ toc, readTime, title }: BlogSidebarProps) {
     }
   }
 
-  const encodedUrl = encodeURIComponent(shareUrl);
-  const encodedTitle = encodeURIComponent(title);
+  function share(network: Network) {
+    const url = encodeURIComponent(getPageUrl());
+    const text = encodeURIComponent(title);
 
-  const shareLinks = [
-    {
-      label: "Share on LinkedIn",
-      icon: "/images/single-blog/linkedin.svg",
-      href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
-    },
-    {
-      label: "Share on Facebook",
-      icon: "/images/single-blog/facebook.svg",
-      href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
-    },
-    {
-      label: "Share on X",
-      icon: "/images/single-blog/x.svg",
-      href: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`,
-    },
-  ];
+    const links: Record<Network, string> = {
+      linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${url}`,
+      facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}`,
+      x: `https://twitter.com/intent/tweet?url=${url}&text=${text}`,
+    };
+
+    window.open(links[network], "_blank", "noopener,noreferrer");
+  }
 
   return (
     <aside className="blog-content__sidebar">
@@ -111,29 +125,21 @@ export function BlogSidebar({ toc, readTime, title }: BlogSidebarProps) {
             <Image
               src="/images/single-blog/link.svg"
               alt="Link icon"
-              aria-hidden="true"
               width={19}
               height={19}
             />
           </button>
 
-          {shareLinks.map((s) => (
-            <a
-              key={s.label}
-              href={s.href}
-              target="_blank"
-              rel="noopener noreferrer"
+          {SHARE_BUTTONS.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => share(s.id)}
               className="blog-share__btn"
               aria-label={s.label}
             >
-              <Image
-                src={s.icon}
-                alt={`${s.label} icon`}
-                aria-hidden="true"
-                width={19}
-                height={19}
-              />
-            </a>
+              <Image src={s.icon} alt="" width={19} height={19} />
+            </button>
           ))}
         </div>
 

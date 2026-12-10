@@ -31,13 +31,13 @@ export default function HeaderDesktop({ items, logo, chat }: HeaderProps) {
 
               return (
                 <div key={item.href} className="nav-item">
-                  <Link
+                 <Link
                     href={item.href}
-                    className={`nav-trigger text-trim font-primary text-base font-medium leading-4 tracking-[-0.32px] text-heading hover:text-primary ${
+                    className={`nav-trigger font-primary text-base font-medium leading-4 tracking-[-0.32px] text-heading hover:text-primary ${
                       groups ? "nav-trigger--has-menu" : ""
                     }`}
                   >
-                    {item.label}
+                    <span className="text-trim">{item.label}</span>
                   </Link>
 
                   {groups && (
@@ -52,8 +52,7 @@ export default function HeaderDesktop({ items, logo, chat }: HeaderProps) {
                           {title && <p className="nav-col-title">{title}</p>}
                           <ul className="nav-col-list">
                             {links.map((link) => (
-                              <li key={link.href}>
-                                <Link href={link.href} className="nav-sublink">
+                            <li key={`${link.label}-${link.href}`}>                                <Link href={link.href} className="nav-sublink">
                                   <span className="text-trim">{link.label}</span>
                                 </Link>
                               </li>

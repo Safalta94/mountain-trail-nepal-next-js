@@ -3,7 +3,7 @@ import { getMeetOurTeamPage } from "@/lib/api/meet-our-team";
 import MeetOurTeamTemplate from "@/modules/shared/components/about/meet-our-team-template";
 
 export const metadata: Metadata = {
-  title: "Meet Our Team | Mountain Trail Nepal",
+  title: "Meet Our Team",
   description:
     "Meet the passionate local people who make every Mountain Trail journey meaningful.",
 };

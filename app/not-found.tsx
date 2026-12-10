@@ -1,10 +1,34 @@
-import Link from "next/link";
+import { Section, SectionHeading } from "@/components/layouts/section";
+import { Button } from "@/components/ui/button";
+
+// Next renders this for any notFound() call and returns a real 404 status,
+// which keeps unmatched slugs out of search results instead of getting
+// indexed as soft-404 200 pages.
+export const metadata = {
+  title: "Page Not Found",
+  robots: { index: false, follow: false },
+};
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4">
-      <h1 className="text-2xl font-medium">404 | Page not found</h1>
-      <Link href="/" className="underline">Back to home</Link>
-    </div>
+    <main>
+      <Section
+        className="pb-15 min-h-[50vh]"
+        containerClassName="flex flex-col items-center justify-center"
+      >
+        <SectionHeading
+          as="h1"
+          eyebrow="404 Error"
+          title="Page Not Found"
+          description="Sorry, the page you're looking for doesn't exist or has been moved."
+          className="mb-5!"
+        />
+        <div className="text-center">
+          <Button href="/" variant="secondary">
+            Back to Home
+          </Button>
+        </div>
+      </Section>
+    </main>
   );
 }

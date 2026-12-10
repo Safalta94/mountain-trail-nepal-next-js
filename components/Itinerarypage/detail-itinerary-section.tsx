@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { Reveal } from "@/components/ui/reveal";
 import type { ItineraryDetail } from "@/lib/api/itinerary";
+import{ Fancybox } from "@/components/ui/fancybox";
 
 const FALLBACK_DETAIL: ItineraryDetail = {
   title: "Detail Itinerary",
@@ -150,17 +151,25 @@ export function DetailItinerarySection({
 
         <Reveal className="itinerary-detail__map">
           <h2 className="overview__title">Map</h2>
-          <div className="itinerary-detail__map-frame">
-            <Image
-              src={MAP_IMAGE.src}
-              alt={MAP_IMAGE.alt}
-              width={MAP_IMAGE.width}
-              height={MAP_IMAGE.height}
-              sizes="(min-width: 1024px) 750px, 100vw"
-              className="itinerary-detail__map-image"
-            />
-          </div>
-      </Reveal>
+          <Fancybox className="itinerary-detail__map-frame">
+            <a
+              href={MAP_IMAGE.src}
+              data-fancybox="itinerary-map"
+              data-caption={MAP_IMAGE.alt}
+              aria-label="View route map full screen"
+              className="block cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#02458B]"
+            >
+              <Image
+                src={MAP_IMAGE.src}
+                alt={MAP_IMAGE.alt}
+                width={MAP_IMAGE.width}
+                height={MAP_IMAGE.height}
+                sizes="(min-width: 1024px) 750px, 100vw"
+                className="itinerary-detail__map-image"
+              />
+            </a>
+          </Fancybox>
+        </Reveal>
     </section>
   );
 }

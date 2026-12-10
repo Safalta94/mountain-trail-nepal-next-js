@@ -645,7 +645,7 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
 }
 
 .experiences__body {
-  @apply pt-[14px] flex flex-1 flex-col gap-6 rounded-br-[28px] bg-[#F7F7F8] px-5 lg:rounded-br-[40px] lg:py-8;
+  @apply flex flex-1 flex-col gap-4 rounded-br-[28px] bg-[#F7F7F8] p-5 lg:gap-6 lg:rounded-br-[40px] lg:py-8;
 }
 
 .experiences__text {
@@ -661,11 +661,11 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
 }
 
 .experiences__link {
-  @apply self-start;
+  @apply flex self-start lg:block;
 }
 
 .experiences__link a {
-  @apply pb-[14px] inline-flex items-center gap-2 font-primary text-trim text-sm font-medium uppercase leading-[26px] text-primary lg:pb-0;
+  @apply inline-flex items-center gap-2 font-primary text-trim text-sm font-medium uppercase leading-[26px] text-primary;
 }
 
 .experiences__link span {
@@ -1464,7 +1464,7 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
 }
 
 .trip-facts__text dd {
-  @apply font-primary text-base font-normal leading-5 text-[#1C1C1C];
+  @apply font-primary text-[15px] font-normal leading-5 text-[#1C1C1C];
 }
 
 /* Itinerary Layout */

@@ -11,17 +11,17 @@ import { Suspense } from "react";
 
 
 const EXPERIENCE_CHILDREN: NavItem[] = [
-  { group: "Nature", label: "Day Hikes & Nature Walks", href: "/experiences/day-hikes" },
-  { group: "Nature", label: "Nature Experiences", href: "/experiences/nature" },
+  { group: "Nature", label: "Day Hikes & Nature Walks", href: "/day-hikes-nature-walks" },
+  { group: "Nature", label: "Nature Experiences", href: "/nature-cultural-experiences" },
   { group: "Nature", label: "Forest & Nature Escapes", href: "/experiences/forest-escapes" },
 
-  { group: "Wellness", label: "Weekend Wellness Retreats", href: "/experiences/weekend-retreats" },
-  { group: "Wellness", label: "Yoga & Meditation", href: "/experiences/yoga" },
+  { group: "Wellness", label: "Weekend Wellness Retreats", href: "/weekend-wellness-retreats" },
+  { group: "Wellness", label: "Yoga & Meditation", href: "/yoga-meditation-spirituality" },
   { group: "Wellness", label: "Ayurveda & Sound Healing", href: "/ayurveda-sound-healing" },
 
-  { group: "Adventure", label: "Wellness Treks & Journeys", href: "/experiences/wellness-treks" },
-  { group: "Adventure", label: "Cultural Experiences", href: "/experiences/cultural" },
-  { group: "Adventure", label: "Customized Journeys", href: "/experiences/customized" },
+  { group: "Adventure", label: "Wellness Treks & Journeys", href: "/wellness-treks-journeys" },
+  { group: "Adventure", label: "Cultural Experiences", href: "/nature-cultural-experiences" },
+  { group: "Adventure", label: "Customized Journeys", href: "/contact" },
 ];
 
 const DESTINATION_CHILDREN: NavItem[] = [
@@ -43,18 +43,18 @@ const DESTINATION_CHILDREN: NavItem[] = [
 
 const ABOUT_CHILDREN: NavItem[] = [
   { group: "Our Story", label: "Our Story", href: "/about-us/our-story" },
-  { group: "Our Story", label: "Our Philosophy", href: "/about-us/philosophy" },
-  { group: "Our Story", label: "Mission & Vision", href: "/about-us/mission-vision" },
-  { group: "Our Story", label: "Our Approach", href: "/about-us/approach" },
+  { group: "Our Story", label: "Our Philosophy", href: "/about-us/our-story" },
+  { group: "Our Story", label: "Mission & Vision", href: "/about-us/our-story" },
+  { group: "Our Story", label: "Our Approach", href: "/about-us/why-choose-us" },
 
-  { group: "Our People", label: "Our People", href: "/about-us/people" },
+  { group: "Our People", label: "Our People", href: "/about-us/team" },
   { group: "Our People", label: "Meet Our Team", href: "/about-us/team" },
-  { group: "Our People", label: "Our Yoga Experts", href: "/about-us/yoga-experts" },
+  { group: "Our People", label: "Our Yoga Experts", href: "/about-us/team" },
 
   { group: "Our Values", label: "Why Choose Us", href: "/about-us/why-choose-us" },
   { group: "Our Values", label: "Responsible Tourism", href: "/about-us/responsible-tourism" },
   { group: "Our Values", label: "Traveler Reviews", href: "/about-us/traveler-reviews" },
-  { group: "Our Values", label: "Our Journal", href: "/journal" },
+  { group: "Our Values", label: "Our Journal", href: "/blogs" },
 ];
 
 const MENUS: Record<string, { children: NavItem[]; menuColWidth?: number }> = {
@@ -66,8 +66,8 @@ const MENUS: Record<string, { children: NavItem[]; menuColWidth?: number }> = {
 const FALLBACK_NAVIGATION: NavItem[] = [
   { label: "Experiences", href: "/experiences" },
   { label: "Destinations", href: "/destinations" },
-  { label: "About Us", href: "/about-us" },
-  { label: "Journal", href: "/journal" },
+  { label: "About Us", href: "/about-us/our-story" },
+  { label: "Journal", href: "/blogs" },
   { label: "Contact", href: "/contact" },
 ];
 

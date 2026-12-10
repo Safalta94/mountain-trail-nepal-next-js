@@ -42,7 +42,7 @@ const FALLBACK_JOURNEYS: HomepageJourneys = {
       duration: "8 Days",
       level: "Meditation",
       level_icon: "/images/meditation.svg",
-      href: "/yoga-meditation-retreat-ghandruk", // test link to the itinerary page
+      href: "/yoga-meditation-retreat-ghandruk", 
     },
   ],
 };

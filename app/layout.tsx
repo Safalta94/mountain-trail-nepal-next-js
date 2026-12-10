@@ -48,10 +48,6 @@ export const metadata: Metadata = {
   },
 };
 
-const LOGO = {
-  url: "/images/logo.png", 
-  alt: "Mountain Trail Nepal",
-};
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
     const header = await getHeaderData();

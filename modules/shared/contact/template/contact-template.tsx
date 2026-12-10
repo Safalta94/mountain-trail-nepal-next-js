@@ -1,6 +1,6 @@
 import { ContactHeroSection } from "@/components/Contactpage/contact-hero";
 import { ContactLocationSection } from "@/components/Contactpage/contact-location";
-import { FaqHeroSection } from "@/components/Contactpage/faq-hero";
+import { FaqHeroSection } from "@/components/Faq/faq-hero";
 import type { ContactPage } from "@/lib/api/contact";
 
 interface ContactTemplateProps {
