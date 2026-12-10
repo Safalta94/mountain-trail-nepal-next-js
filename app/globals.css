@@ -1743,7 +1743,7 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
 }
 
 .itinerary-detail__trigger {
-  @apply flex min-h-[25px] w-full cursor-pointer items-start justify-between gap-4 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#02458B];
+  @apply flex min-h-[25px] w-full cursor-pointer items-center justify-between gap-4 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#02458B];
 }
 
 .itinerary-detail__heading {
