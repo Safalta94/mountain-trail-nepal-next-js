@@ -1,4 +1,5 @@
 import { TestimonialsSection } from "@/components/Homepage/testimonials-section";
+import { BookingBar } from "@/components/Itinerarypage/booking-bar";
 import { ServiceActivitiesSection } from "@/components/Single-Service/service-activities-section";
 import { ServiceGuidesSection } from "@/components/Single-Service/service-guides-section";
 import { ServiceHeroSection } from "@/components/Single-Service/service-hero-section";
@@ -24,8 +25,18 @@ export default async function ServiceDetailTemplate({
       <ServiceActivitiesSection activities={service.activities} />
       <ServiceGuidesSection guides={service.guides} />
       <TestimonialsSection
-        testimonials={service.testimonials ?? homepage?.testimonials} className="md:pt-0!"
+        testimonials={service.testimonials ?? homepage?.testimonials}
+        className="md:pt-0!"
       />
+
+      {/* Mobile / tablet sticky bar */}
+      <BookingBar
+  price={290}
+  currency="USD"
+  unit="from / person"
+  reserveHref="#details"
+  reserveLabel="VIEW DETAILS "
+/>
     </>
   );
 }

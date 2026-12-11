@@ -1,28 +1,38 @@
-import type { TravelerReviewsPage } from "@/lib/api/traveler-reviews";
 import { ReviewsHeroSection } from "@/components/traveler-reviews/reviews-hero";
 import { TestimonialsSection } from "@/components/Homepage/testimonials-section";
+import type { HomepageTestimonials } from "@/lib/api/homepage";
+
+const QUOTE =
+  "The hiking experience was incredible! Beautiful mountain views, friendly local guides, and a perfectly organized journey. It was exactly the peaceful escape I needed.";
+
+const FALLBACK_REVIEWS: HomepageTestimonials = {
+  eyebrow: "",
+  title: [],
+  description: "",
+  items: [1, 2, 3, 1, 2, 3].map((n) => ({
+    quote: QUOTE,
+    rating: 4.5,
+    name: "Daniel Wilson",
+    location: "United Kingdom · Yoga & Wellness Retreat",
+    avatar: `/images/testimonials/avatar-${n}.jpg`,
+  })),
+};
 
 interface TravelerReviewsTemplateProps {
- data?: TravelerReviewsPage | null;
+  testimonials?: HomepageTestimonials;
 }
 
 export default function TravelerReviewsTemplate({
-  data,
+  testimonials,
 }: TravelerReviewsTemplateProps) {
   return (
     <>
-      <ReviewsHeroSection hero={data?.hero} />
-       {data?.reviews?.length ? (
-        <TestimonialsSection
-          variant="grid"
-          testimonials={{
-            eyebrow: "",
-            title: [],
-            description: "",
-            items: data.reviews,
-          }}
-        />
-      ) : null}
+      <ReviewsHeroSection />
+      <TestimonialsSection
+        variant="grid"
+        testimonials={testimonials ?? FALLBACK_REVIEWS}
+        // className="md:pt-0!"
+      />
     </>
   );
 }

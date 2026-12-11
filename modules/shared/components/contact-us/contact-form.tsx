@@ -11,11 +11,50 @@ function Caret() {
   return (
     <Image
       src="/images/contact/caret.svg"
-      alt="Dropdown arrow"
+      alt=""
       width={10}
       height={7}
       className="contact-form__caret"
     />
+  );
+}
+
+/** "2027-11-01" -> "01/11/27" */
+function formatDate(value: string) {
+  const [year, month, day] = value.split("-");
+  return `${day}/${month}/${year.slice(-2)}`;
+}
+
+function DateControl({ field, id }: { field: ContactFormField; id: string }) {
+  const [value, setValue] = useState("");
+
+  return (
+    <div className="contact-form__select">
+      <Image
+        src="/images/contact/calendar.svg"
+        alt=""
+        width={16}
+        height={16}
+        className="contact-form__date-icon"
+      />
+      {/* The native input stays on top (invisible) so the picker and form data still work */}
+      <input
+        id={id}
+        name={field.name}
+        type="date"
+        required={field.required}
+        className="contact-form__date-input"
+        onChange={(e) => setValue(e.target.value)}
+        onClick={(e) => e.currentTarget.showPicker?.()}
+      />
+      <span
+        className={`${CONTROL_CLASS} contact-form__date-display`}
+        aria-hidden="true"
+      >
+        {value ? formatDate(value) : "dd/mm/yy"}
+      </span>
+      <Caret />
+    </div>
   );
 }
 
@@ -39,9 +78,11 @@ function FieldControl({ field, id }: { field: ContactFormField; id: string }) {
           id={id}
           name={field.name}
           required={field.required}
-          defaultValue={field.options?.[0]?.value}
+          defaultValue=""
           className={CONTROL_CLASS}
         >
+          {/* Empty by default, as in the design */}
+          <option value="" disabled hidden />
           {field.options?.map((o) => (
             <option key={o.value} value={o.value}>
               {o.label}
@@ -54,25 +95,7 @@ function FieldControl({ field, id }: { field: ContactFormField; id: string }) {
   }
 
   if (field.type === "date") {
-    return (
-      <div className="contact-form__select">
-        <Image
-          src="/images/contact/calendar.svg"
-          alt="Calendar icon"
-          width={20}
-          height={20}
-          className="contact-form__date-icon"
-        />
-        <input
-          id={id}
-          name={field.name}
-          type="date"
-          required={field.required}
-          className={`${CONTROL_CLASS} contact-form__date`}
-        />
-        <Caret />
-      </div>
-    );
+    return <DateControl field={field} id={id} />;
   }
 
   return (
@@ -106,12 +129,14 @@ function Field({ field }: { field: ContactFormField }) {
 
 export function ContactForm({ form }: { form: ContactHero["form"] }) {
   const [sent, setSent] = useState(false);
+  // Changing the key remounts the fields, which clears them (including the date text)
+  const [resetKey, setResetKey] = useState(0);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     // TODO: POST new FormData(e.currentTarget) to the enquiry endpoint
     setSent(true);
-    e.currentTarget.reset();
+    setResetKey((key) => key + 1);
   }
 
   return (
@@ -119,7 +144,7 @@ export function ContactForm({ form }: { form: ContactHero["form"] }) {
       <h2 className="contact-form__title">{form.title}</h2>
 
       <form className="contact-form" onSubmit={handleSubmit}>
-        <div className="contact-form__grid">
+        <div key={resetKey} className="contact-form__grid">
           {form.fields.map((field) => (
             <Field key={field.name} field={field} />
           ))}
@@ -137,7 +162,7 @@ export function ContactForm({ form }: { form: ContactHero["form"] }) {
               <>
                 <Image
                   src="/images/contact/clock.svg"
-                  alt="Clock icon"
+                  alt=""
                   width={10}
                   height={10}
                   className="shrink-0"

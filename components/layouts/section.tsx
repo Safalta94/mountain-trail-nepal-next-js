@@ -86,12 +86,12 @@ export function SectionHeading({
           titleClassName,
         )}
       >
-        {lines.map((line, i) => (
-          <Fragment key={i}>
-            {i > 0 && inlineTitle ? " " : null}
-            <span className={inlineTitle ? undefined : "block"}>{line}</span>
-          </Fragment>
-        ))}
+      {lines.map((line, i) => (
+        <Fragment key={i}>
+          {i > 0 ? " " : null}
+          <span className={inlineTitle ? undefined : "block"}>{line}</span>
+        </Fragment>
+      ))}
       </LettersSlideUp>
 
       {description ? (

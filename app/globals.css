@@ -1283,12 +1283,12 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
 
 /* Itinerary Hero Section */
 
-.itinerary-hero__section {
-  @apply pt-6 lg:pt-[31px];
-}
+/* .itinerary-hero__section {
+  @apply pt-0 lg:pt-[31px];
+} */
 
 .itinerary-hero__section > .container-med {
-  @apply py-0;
+  @apply pb-0! pt-6;
 }
 
 .itinerary-hero__top {
@@ -1470,7 +1470,7 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
 /* Itinerary Layout */
 
 .itinerary__layout {
-  @apply flex flex-col gap-8 pb-0 lg:grid lg:grid-cols-[minmax(0,1fr)_346px] lg:items-start lg:gap-[33px] lg:pt-[52px];
+  @apply flex flex-col gap-8 pb-0 md:pt-20 lg:grid lg:grid-cols-[minmax(0,1fr)_346px] lg:items-start lg:gap-[33px] lg:pt-[52px];
 }
 
 .itinerary__main {
@@ -1486,6 +1486,12 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
   .itinerary__main {
     gap: 48px;
   }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+  .itinerary__layout {
+    padding-top: 80px;
+  }
+}
 }
 
 /* Overview Section */
@@ -1717,6 +1723,95 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
   .booking__custom-text a {
     transition: none;
   }
+}
+
+/* Mobile / tablet sticky booking bar: paste at the end of globals.css */
+
+.booking-bar {
+  @apply fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 rounded-t-2xl border-t border-black/10 bg-white px-4 pt-3 lg:hidden;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -4px 16px rgb(25 102 181 / 0.14);
+  transform: translateY(110%);
+  visibility: hidden;
+  transition:
+    transform 300ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    visibility 300ms;
+}
+
+.booking-bar[data-show="true"] {
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.booking-bar__price {
+  @apply flex shrink-0 flex-col gap-0.5 font-primary;
+}
+
+.booking-bar__amount {
+  @apply whitespace-nowrap font-secondary text-[24px] leading-7 text-[#02458B];
+}
+
+.booking-bar__unit {
+  @apply text-xs leading-4 text-body;
+}
+
+.booking-bar__actions {
+  @apply grid min-w-0 max-w-[320px] flex-1 grid-cols-2 gap-2;
+}
+
+.booking-bar__btn {
+  @apply h-[46px] w-full min-w-0 gap-2 py-0 text-sm;
+}
+
+.booking-bar__btn .btn-arrow,
+.booking-bar__btn .btn-arrow svg {
+  width: 12px;
+  height: 12px;
+}
+
+@media (hover: none) {
+  .booking-bar__btn:active {
+    filter: brightness(1.12);
+  }
+
+  .booking-bar__btn:active::after {
+    transform: translateX(300%) skewX(-20deg);
+    transition: transform 600ms ease-out;
+  }
+}
+
+@media (max-width: 359px) {
+  .booking-bar {
+    @apply gap-2 px-3;
+  }
+
+  .booking-bar__amount {
+    @apply text-xl;
+  }
+
+  .booking-bar__btn {
+    @apply gap-1.5 px-2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booking-bar {
+    transition: none;
+  }
+}
+
+.booking-bar__actions--single {
+  display: flex;
+  flex: 0 0 auto;
+  width: auto;
+  max-width: none;
+  justify-content: flex-end;
+}
+
+.booking-bar__actions--single .booking-bar__btn {
+  width: auto;
+  min-width: 150px;
+  padding-inline: 28px;
 }
 
 /* Detail Itinerary Section */
@@ -2122,7 +2217,7 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
 }
 
 .service-hero__section > .container {
-  @apply pt-[30px];
+  @apply pt-[24px];
 }
 
 .service-hero__pattern {
@@ -2429,6 +2524,7 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
     @apply text-sm leading-5;
   }
 }
+
 
 /* Service Guides Section */
 
@@ -3083,6 +3179,9 @@ a.contact-hero__detail {
 
 /* Form card */
 
+/* Form card
+   In globals.css, replace everything from "Form card" up to "Location Section" with this. */
+
 .contact-form__card {
   @apply flex w-full flex-col gap-10 lg:w-[517px] lg:shrink-0;
 }
@@ -3092,7 +3191,7 @@ a.contact-hero__detail {
 }
 
 .contact-form {
-  @apply flex flex-col gap-10;
+  @apply flex flex-col gap-8;
 }
 
 .contact-form__grid {
@@ -3100,7 +3199,7 @@ a.contact-hero__detail {
 }
 
 .contact-form__field {
-  @apply col-span-2 flex flex-col gap-3;
+  @apply col-span-2 flex min-w-0 flex-col gap-3;
 }
 
 .contact-form__field--half {
@@ -3112,46 +3211,54 @@ a.contact-hero__detail {
 }
 
 .contact-form__control {
-  @apply h-12 w-full rounded-full border border-black/10 bg-white px-5 font-primary text-sm font-normal leading-6 text-body outline-none transition-colors duration-300 placeholder:text-body/70 focus-visible:border-[#02458B];
+  @apply h-12 w-full rounded-full border border-black/10 bg-[#EDEDEF] px-5 font-primary text-sm font-normal leading-6 text-body outline-none transition-colors duration-300 placeholder:text-body focus:bg-white;
 }
 
 .contact-form__textarea {
-  @apply h-[134px] resize-none rounded-[28px] py-[18px];
+  @apply block h-[131px] resize-none rounded-3xl py-[11px];
 }
 
 .contact-form__select {
   @apply relative;
 }
 
-.contact-form__select select,
-.contact-form__date {
+.contact-form__select select {
   @apply cursor-pointer appearance-none pr-12;
 }
 
 .contact-form__caret {
-  @apply pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 opacity-60;
+  @apply pointer-events-none absolute right-5 top-1/2 -translate-y-1/2;
   width: 9.33px;
   height: 7px;
   max-width: none;
 }
 
-.contact-form__date {
-  @apply relative pl-[50px];
+/* Date: invisible native input over a styled display */
+
+.contact-form__date-input {
+  @apply absolute inset-0 z-10 size-full cursor-pointer appearance-none text-base opacity-0;
 }
 
-.contact-form__date::-webkit-calendar-picker-indicator {
+.contact-form__date-input::-webkit-calendar-picker-indicator {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0;
   cursor: pointer;
 }
 
+.contact-form__date-display {
+  @apply flex items-center pl-[47px] pr-12;
+}
+
+.contact-form__date-input:focus-visible + .contact-form__date-display {
+  @apply border-[#02458B] bg-white;
+}
+
 .contact-form__date-icon {
-  @apply pointer-events-none absolute left-5 top-1/2 z-10 -translate-y-1/2;
-  width: 20px;
-  height: 20px;
+  @apply pointer-events-none absolute left-[21px] top-1/2 -translate-y-1/2;
+  width: 16px;
+  height: 16px;
   max-width: none;
 }
 
@@ -3164,7 +3271,7 @@ a.contact-hero__detail {
 }
 
 .contact-form__note {
-  @apply flex items-center justify-center gap-1.5 text-center font-primary text-xs font-normal leading-4 text-body;
+  @apply flex items-center justify-center gap-2 text-center font-primary text-xs font-normal leading-4 text-body;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3215,16 +3322,16 @@ a.contact-hero__detail {
 /* About: shared eyebrow */
 
 .about-intro__section > .container {
-  @apply pb-20 md:pt-20;
+  @apply pb-0 md:pt-20 md:pb-20;
 }
 
 .about-eyebrow {
   @apply font-primary text-trim text-[11px] font-semibold uppercase leading-7 tracking-[2px] text-body;
 }
 
-.about-intro__section > .container {
+/* .about-intro__section > .container {
   @apply md:pt-20;
-}
+} */
 
 .about-intro__inner {
   @apply flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-10 xl:gap-[160px];
@@ -3251,6 +3358,17 @@ a.contact-hero__detail {
 .about-intro__text p:last-child,
 .about-story__body p:last-child {
   text-box: trim-end cap alphabetic;
+}
+
+/* Responsible Tourism intro: overrides the shared about-intro spacing (this page only) */
+#our-responsibility > .container {
+  padding-bottom: 40px;
+}
+
+@media (min-width: 768px) {
+  #our-responsibility > .container {
+    padding-bottom: 80px;
+  }
 }
 
 /* About Story Section */
@@ -3394,7 +3512,6 @@ a.contact-hero__detail {
   @apply md:pb-[35px] lg:pb-[35px];
 }
 
-/* Play button: 60 x 60, centered on the image */
 .reviews-hero__play {
   @apply absolute left-1/2 top-1/2 z-10 size-[60px] -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full transition-transform duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white;
 }
@@ -3409,7 +3526,6 @@ a.contact-hero__detail {
   }
 }
 
-/* Stats: 218 + 12 + 218 = 448, 16 from the left */
 .reviews-hero__stats {
   @apply absolute inset-x-4 bottom-[19px] z-10 flex gap-3 xl:right-auto xl:w-[448px];
 }
@@ -3432,6 +3548,55 @@ a.contact-hero__detail {
 
 .reviews-hero__stat-caption {
   @apply font-primary text-trim text-xs uppercase leading-4 tracking-[0.3px] text-white;
+}
+
+@media (max-width: 639px) {
+  .reviews-hero__stats {
+    @apply inset-x-3 bottom-3 gap-2;
+  }
+
+  .reviews-hero__stat {
+    @apply flex-1 gap-2 rounded-md p-3;
+  }
+
+  .reviews-hero__stat-value {
+    @apply text-lg leading-[22px];
+  }
+
+  .reviews-hero__stat-text {
+    @apply gap-1.5;
+  }
+
+  .reviews-hero__stat-label {
+    @apply text-[13px] leading-[18px];
+  }
+
+  .reviews-hero__stat-caption {
+    @apply text-[10px] leading-3 tracking-[0.2px];
+  }
+
+  .reviews-hero__play {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (max-width: 380px) {
+  .reviews-hero__stat {
+    @apply p-2.5;
+  }
+
+  .reviews-hero__stat-value {
+    @apply text-base leading-5;
+  }
+
+  .reviews-hero__stat-label {
+    @apply text-xs leading-4;
+  }
+
+  .reviews-hero__stat-caption {
+    @apply text-[9px] leading-[11px];
+  }
 }
 
 .reviews-hero__video {

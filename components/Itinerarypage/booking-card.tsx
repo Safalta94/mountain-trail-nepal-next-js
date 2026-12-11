@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
+import { BookingBar } from "./booking-bar";
 import type { ItineraryBooking } from "@/lib/api/itinerary";
 
 const FALLBACK_BOOKING: ItineraryBooking = {
@@ -55,6 +56,7 @@ export function BookingCard({ data = FALLBACK_BOOKING }: BookingCardProps) {
   const total = option?.total ?? data.price * selected;
 
   return (
+    <>
     <aside id="booking" className="booking__wrap">
       <Reveal className="booking__card">
         <div className="booking__main">
@@ -187,5 +189,13 @@ export function BookingCard({ data = FALLBACK_BOOKING }: BookingCardProps) {
         </div>
       </Reveal>
     </aside>
+
+        <BookingBar
+      price={data.price}
+      currency={data.currency}
+      reserveHref={data.reserve.href}
+      inquireHref={data.inquire.href}
+    />
+    </>
   );
 }
