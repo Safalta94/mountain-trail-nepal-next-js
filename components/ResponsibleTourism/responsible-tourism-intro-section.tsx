@@ -23,10 +23,10 @@ export function ResponsibleTourismIntroSection({
       <div className="container">
         <div className="about-intro__inner">
           <div className="about-intro__heading">
-            <p className="about-eyebrow">{intro.eyebrow}</p>
             <SectionHeading
               as="h2"
               align="left"
+              eyebrow={intro.eyebrow}
               title={intro.title}
               className="mb-0!"
             />

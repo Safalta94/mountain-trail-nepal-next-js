@@ -51,8 +51,34 @@ function DateControl({ field, id }: { field: ContactFormField; id: string }) {
         className={`${CONTROL_CLASS} contact-form__date-display`}
         aria-hidden="true"
       >
-        {value ? formatDate(value) : "dd/mm/yy"}
+        {value ? formatDate(value) : "01/11/27"}
       </span>
+      <Caret />
+    </div>
+  );
+}
+
+function SelectControl({ field, id }: { field: ContactFormField; id: string }) {
+  // Starts on the first option ("Wellness Retreats")
+  const [value, setValue] = useState(field.options?.[0]?.value ?? "");
+
+  return (
+    <div className="contact-form__select">
+      <select
+        id={id}
+        name={field.name}
+        required={field.required}
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        autoComplete="off"
+        className={CONTROL_CLASS}
+      >
+        {field.options?.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
       <Caret />
     </div>
   );
@@ -72,26 +98,7 @@ function FieldControl({ field, id }: { field: ContactFormField; id: string }) {
   }
 
   if (field.type === "select") {
-    return (
-      <div className="contact-form__select">
-        <select
-          id={id}
-          name={field.name}
-          required={field.required}
-          defaultValue=""
-          className={CONTROL_CLASS}
-        >
-          {/* Empty by default, as in the design */}
-          <option value="" disabled hidden />
-          {field.options?.map((o) => (
-            <option key={o.value} value={o.value}>
-              {o.label}
-            </option>
-          ))}
-        </select>
-        <Caret />
-      </div>
-    );
+    return <SelectControl field={field} id={id} />;
   }
 
   if (field.type === "date") {

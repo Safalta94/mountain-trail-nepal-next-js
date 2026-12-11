@@ -1,9 +1,16 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Section, SectionHeading } from "@/components/layouts/section";
 import { Reveal } from "@/components/ui/reveal";
 import type { ResponsibleTourismValues } from "@/lib/api/responsible-tourism";
 
-const FALLBACK_VALUES: ResponsibleTourismValues = {
+// Adds `href` to each item. You can move it into the API type instead.
+type Values = Omit<ResponsibleTourismValues, "items"> & {
+  items: (ResponsibleTourismValues["items"][number] & { href?: string })[];
+};
+
+// TODO: replace each "#" with the real page URL
+const FALLBACK_VALUES: Values = {
   eyebrow: "What we stand for",
   title: ["Travel thoughtfully.", "make a difference."],
   items: [
@@ -13,6 +20,7 @@ const FALLBACK_VALUES: ResponsibleTourismValues = {
         "Respect natural environments, reduce waste, and help keep trails and destinations clean.",
       image: "/images/responsible-tourism/protect-nature.jpg",
       image_alt: "Mountain valley landscape with a town below",
+      href: "#",
     },
     {
       title: "Respect Local Culture",
@@ -20,6 +28,7 @@ const FALLBACK_VALUES: ResponsibleTourismValues = {
         "Appreciate local traditions, customs, beliefs, and ways of life.",
       image: "/images/responsible-tourism/respect-culture.jpg",
       image_alt: "Local women sitting together and cooking outdoors",
+      href: "#",
     },
     {
       title: "Support Local Communities",
@@ -27,6 +36,7 @@ const FALLBACK_VALUES: ResponsibleTourismValues = {
         "Encourage local businesses, guides, artisans, and community-based experiences.",
       image: "/images/responsible-tourism/support-communities.jpg",
       image_alt: "Two local women weaving together",
+      href: "#",
     },
     {
       title: "Respect Wildlife",
@@ -34,6 +44,7 @@ const FALLBACK_VALUES: ResponsibleTourismValues = {
         "Observe animals responsibly and avoid disturbing their natural habitats.",
       image: "/images/responsible-tourism/respect-wildlife.jpg",
       image_alt: "Rhino beside a forest trail with a safari jeep",
+      href: "#",
     },
     {
       title: "Travel Mindfully",
@@ -41,6 +52,7 @@ const FALLBACK_VALUES: ResponsibleTourismValues = {
         "Make thoughtful choices that respect destinations and the people around you.",
       image: "/images/responsible-tourism/travel-mindfully.jpg",
       image_alt: "Sunset over mountains and a temple rooftop",
+      href: "#",
     },
     {
       title: "Value Local Knowledge",
@@ -48,12 +60,13 @@ const FALLBACK_VALUES: ResponsibleTourismValues = {
         "Recognize the experience and knowledge of local guides and communities.",
       image: "/images/responsible-tourism/value-knowledge.jpg",
       image_alt: "Woman meditating in a yoga pose",
+      href: "#",
     },
   ],
 };
 
 interface ResponsibleTourismValuesSectionProps {
-  values?: ResponsibleTourismValues;
+  values?: Values;
 }
 
 export function ResponsibleTourismValuesSection({
@@ -75,19 +88,21 @@ export function ResponsibleTourismValuesSection({
             className="values__card"
             delay={(i % 3) * 150}
           >
-            <div className="values__media">
-              <Image
-                src={item.image}
-                alt={item.image_alt}
-                fill
-                sizes="(min-width: 1024px) 437px, (min-width: 768px) 50vw, 100vw"
-              />
-            </div>
+            <Link href={item.href ?? "#"}>
+              <div className="values__media">
+                <Image
+                  src={item.image}
+                  alt={item.image_alt}
+                  fill
+                  sizes="(min-width: 1024px) 437px, (min-width: 768px) 50vw, 100vw"
+                />
+              </div>
 
-            <div className="values__text">
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </div>
+              <div className="values__text">
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </div>
+            </Link>
           </Reveal>
         ))}
       </div>
