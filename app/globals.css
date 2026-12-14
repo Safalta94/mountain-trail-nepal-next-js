@@ -3629,7 +3629,7 @@ a.contact-hero__detail {
 }
 
 .traveler__left {
-  @apply flex w-full min-w-0 flex-col gap-8 lg:max-w-[600px] lg:flex-1 lg:gap-[52px];
+  @apply flex w-full min-w-0 flex-col gap-8 lg:sticky lg:top-30 lg:max-w-[600px] lg:flex-1 lg:gap-[52px];
 }
 
 .traveler__image {
@@ -3954,5 +3954,22 @@ a.contact-hero__detail {
   }
   .grid-centered-4 > *:nth-child(4n + 1):nth-last-child(3) {
     grid-column: 2 / span 2;
+  }
+}
+/* Site header: border + shadow on inner pages; homepage keeps the scroll-only hairline */
+@layer components {
+  .site-header {
+    border-bottom: 1px solid rgb(0 0 0 / 0.1);
+    box-shadow: 0 1px 1px #fff;
+  }
+
+  body:has([data-home-page]) .site-header {
+    border-bottom-width: 0.5px;
+    border-bottom-color: transparent;
+    box-shadow: none;
+  }
+
+  body:has([data-home-page]) .site-header[data-scrolled="true"] {
+    border-bottom-color: rgb(0 0 0 / 0.05);
   }
 }

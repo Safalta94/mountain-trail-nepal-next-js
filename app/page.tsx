@@ -13,6 +13,8 @@ export default async function Home() {
 
   return (
     <>
+      {/* Marker: lets the site header style itself for the homepage via CSS :has() */}
+      <span data-home-page hidden />
       <BannerSection hero={homepage?.hero} />
       <FeaturesBarSection features={homepage?.features} />
       <ExperiencesSection experiences={homepage?.experiences} />

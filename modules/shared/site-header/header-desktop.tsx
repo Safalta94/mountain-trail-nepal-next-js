@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import type { HeaderProps, NavItem } from "@/lib/types/navigation";
 
-/** Groups dropdown links into columns, keeping first-seen order. */
 function groupChildren(children: NavItem[]) {
   const map = new Map<string, NavItem[]>();
   for (const child of children) {

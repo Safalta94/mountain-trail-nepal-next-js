@@ -27,7 +27,7 @@ export function StickyHeaderShell({ children }: { children: React.ReactNode }) {
   return (
     <header
       data-scrolled={isScrolled}
-      className="group/header site-header sticky top-0 left-0 z-50 w-full border-b-[0.5px] border-transparent transition-[border-color] duration-300 data-[scrolled=true]:border-black/5"
+      className="group/header site-header sticky top-0 left-0 z-50 w-full transition-[border-color] duration-300"
     >
       <div
         aria-hidden="true"
