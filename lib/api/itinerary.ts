@@ -138,16 +138,21 @@ const MOCK_ITINERARIES: Itinerary[] = [
       images: [
         {
           src: "/images/itinerary/hero-1.jpg",
-          alt: "Man meditating with the Annapurna range behind him",
+          alt: "Woman meditating on a yoga mat",
         },
         {
           src: "/images/itinerary/hero-2.jpg",
-          alt: "Woman meditating on a log overlooking the foothills",
+          alt: "Meditation in a quiet living room",
         },
         {
           src: "/images/itinerary/hero-3.jpg",
-          alt: "Woman practicing yoga in a green park",
+          alt: "Group stretching in a yoga class",
         },
+        {
+          src: "/images/itinerary/hero-4.jpg",
+          alt: "Outdoor group yoga session",
+        },
+
       ],
       download_href: null,
     },

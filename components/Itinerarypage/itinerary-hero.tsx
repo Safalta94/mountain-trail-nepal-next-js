@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SectionHeading } from "@/components/layouts/section";
 import { Reveal } from "@/components/ui/reveal";
 import type { ItineraryHero } from "@/lib/api/itinerary";
-import { ItineraryHeroGallery } from "@/modules/shared/components/itinerary/itinerary-hero-gallery"; 
+import { ItineraryHeroGallery } from "@/modules/shared/components/itinerary/itinerary-hero-gallery";
 
 const FALLBACK_HERO: ItineraryHero = {
   back: { label: "Back", href: "/experiences" },
@@ -14,15 +14,19 @@ const FALLBACK_HERO: ItineraryHero = {
   images: [
     {
       src: "/images/itinerary/hero-1.jpg",
-      alt: "Meditating with the Annapurna range in the background",
+      alt: "Woman meditating on a yoga mat",
     },
     {
       src: "/images/itinerary/hero-2.jpg",
-      alt: "Sitting in meditation overlooking autumn hills",
+      alt: "Meditation in a quiet living room",
     },
     {
       src: "/images/itinerary/hero-3.jpg",
-      alt: "Yoga practice on a lawn under tall trees",
+      alt: "Group stretching in a yoga class",
+    },
+    {
+      src: "/images/itinerary/hero-4.jpg",
+      alt: "Outdoor group yoga session",
     },
   ],
   download_href: null,
@@ -41,8 +45,7 @@ interface ItineraryHeroSectionProps {
 export function ItineraryHeroSection({
   hero = FALLBACK_HERO,
 }: ItineraryHeroSectionProps) {
-  const images = hero.images.slice(0, 3);
-
+  const images = hero.images.slice(0, 4);
   return (
     <section id="itinerary-hero" className="itinerary-hero__section">
       <div className="container-med">

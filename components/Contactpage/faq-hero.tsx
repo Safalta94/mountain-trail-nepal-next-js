@@ -42,14 +42,14 @@ interface FaqHeroSectionProps {
 export function FaqHeroSection({ faq = FALLBACK_FAQ }: FaqHeroSectionProps) {
   return (
     <section id="faq" className="faq-page__section">
-      <div className="faq-page__pattern" aria-hidden="true">
+      {/* <div className="faq-page__pattern" aria-hidden="true">
         <Image
           src="/images/services/hero-pattern.svg"
           alt="hero-pattern"
           width={342}
           height={342}
         />
-      </div>
+      </div> */}
 
       <div className="container">
         <div className="faq-page__inner">

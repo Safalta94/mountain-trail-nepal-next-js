@@ -584,7 +584,7 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
 }
 
 .features-bar__text p:last-of-type {
-  @apply text-[14px] font-normal leading-5 text-body sm:mx-0;
+  @apply text-[13px] font-normal leading-5 text-body sm:mx-0;
 }
 
 /* Experiences Section */
@@ -610,11 +610,26 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
 }
 
 .experiences__grid {
-  @apply grid w-full grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-3;
+  @apply grid w-full grid-cols-1 gap-5 md:grid-cols-4 md:gap-6 lg:grid-cols-6;
 }
 
 .experiences__card {
-  @apply flex h-full flex-col;
+  @apply flex h-full flex-col md:col-span-2;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .experiences__card:last-child:nth-child(odd) {
+    grid-column: 2 / span 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .experiences__card:nth-child(3n + 1):last-child {
+    grid-column: 3 / span 2;
+  }
+  .experiences__card:nth-child(3n + 1):nth-last-child(2) {
+    grid-column: 2 / span 2;
+  }
 }
 
 .experiences__media {
@@ -721,7 +736,7 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
 /* Journeys Section */
 
 .journeys__heading {
-  @apply font-secondary mb-8 text-left text-[28px] font-normal leading-9 text-[#02458B];
+  @apply font-secondary mb-6 text-left text-[28px] font-normal leading-9 text-[#02458B];
 }
 
 .journeys__grid {
@@ -804,6 +819,7 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
     padding-top: 0;
   }
 }
+
 /* Why Travel With Us Section */
 
 .why-travel__section {
@@ -941,7 +957,7 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
 }
 
 .favorites__text h3 {
-  @apply font-primary text-trim text-xl font-normal leading-6 tracking-[-0.32px] text-white mb-[11px];
+  @apply font-primary text-trim text-xl font-normal leading-6 tracking-[-0.32px] text-white mb-[9px];
 }
 
 .favorites__text p {
@@ -1195,98 +1211,6 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
 
 /* Itinerary Hero Section */
 
-/* .itinerary-hero__section {
-  @apply pt-6 lg:pt-[31px];
-}
-
-.itinerary-hero__section > .container-med {
-  @apply py-0;
-}
-
-.itinerary-hero__top {
-  @apply flex flex-col gap-6 lg:gap-8;
-}
-
-.itinerary-hero__back {
-  @apply inline-flex h-[34px] w-fit items-center gap-2 rounded-full border border-black/10 bg-white px-3 font-primary text-sm font-medium leading-none text-[#02458B] shadow-[0_1px_1px_rgb(0_0_0/0.08)] transition-colors duration-300 hover:bg-black/5;
-}
-
-.itinerary-hero__head {
-  @apply flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10;
-}
-
-.itinerary-hero__actions {
-  @apply flex shrink-0 items-center gap-[5px];
-}
-
-.itinerary-hero__action {
-  @apply flex h-[38px] w-12 cursor-pointer items-center justify-center rounded-[20px] border border-black/12 bg-white shadow-[0_1px_1px_rgb(0_0_0/0.08)] transition-colors duration-300 hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02458B];
-}
-
-.itinerary-hero__gallery {
-  @apply mt-6 grid grid-cols-2 gap-3 lg:mt-[52px];
-}
-
-.itinerary-hero__image {
-  @apply relative aspect-square w-full overflow-hidden rounded-[8px];
-}
-
-.itinerary-hero__image img {
-  @apply object-cover;
-}
-
-.itinerary-hero__gallery[data-count="1"] {
-  @apply grid-cols-1;
-}
-
-.itinerary-hero__gallery[data-count="1"] > .itinerary-hero__image {
-  @apply aspect-[4/3];
-}
-
-.itinerary-hero__gallery[data-count="3"] > :first-child,
-.itinerary-hero__gallery[data-count="2"] > :first-child {
-  @apply col-span-2 aspect-[4/3];
-}
-
-@media (min-width: 640px) {
-  .itinerary-hero__gallery {
-    @apply gap-4 md:gap-6;
-  }
-
-  .itinerary-hero__image {
-    @apply aspect-[4/3];
-  }
-
-  .itinerary-hero__gallery[data-count="3"] > :first-child,
-  .itinerary-hero__gallery[data-count="2"] > :first-child {
-    @apply aspect-[16/9];
-  }
-}
-
-@media (min-width: 1024px) {
-  .itinerary-hero__gallery[data-count="3"] {
-    grid-template-columns: 621fr 230fr 230fr;
-  }
-
-  .itinerary-hero__gallery[data-count="2"] {
-    grid-template-columns: 621fr 460fr;
-  }
-
-  .itinerary-hero__image,
-  .itinerary-hero__gallery[data-count="3"] > :first-child,
-  .itinerary-hero__gallery[data-count="2"] > :first-child {
-    aspect-ratio: auto;
-    grid-column: span 1;
-    height: clamp(420px, 42vw, 491px);
-  }
-} */
-
-/* Itinerary Hero Section */
-
-/* .itinerary-hero__section {
-  @apply pt-0 lg:pt-[31px];
-} */
-
 .itinerary-hero__section > .container-med {
   @apply pb-0! pt-6;
 }
@@ -1311,96 +1235,120 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
   @apply flex h-[38px] w-12 cursor-pointer items-center justify-center rounded-[20px] border border-black/12 bg-white shadow-[0_1px_1px_rgb(0_0_0/0.08)] transition-colors duration-300 hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02458B];
 }
 
-/* Gallery */
+/* Gallery: 1 large image + stacked thumbnails
+   Figma: 844 / 269 wide, 16px gap, 510px tall
+   Plain CSS (no @apply) for positioning so next/image `fill` is always
+   contained by its box. */
 
 .itinerary-hero__gallery {
-  @apply mt-6 grid grid-cols-2 gap-3 lg:mt-[52px];
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
 }
 
 .itinerary-hero__image {
-  @apply relative aspect-square w-full overflow-hidden rounded-[8px];
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: #ededef;
 }
 
 .itinerary-hero__image img {
-  @apply object-cover;
+  object-fit: cover;
 }
 
-/* Clickable image (button fills the image box) */
+/* Visible hairline edge so pale skies don't blend into the white page */
+.itinerary-hero__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+}
 
 .itinerary-hero__image-btn {
-  @apply absolute inset-0 block size-full cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#02458B];
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
 }
 
-.itinerary-hero__gallery[data-count="1"] {
-  @apply grid-cols-1;
+.itinerary-hero__image-btn:focus-visible {
+  outline: 2px solid #02458b;
+  outline-offset: -2px;
 }
 
-.itinerary-hero__gallery[data-count="1"] > .itinerary-hero__image {
-  @apply aspect-[4/3];
+/* Mobile / tablet: big image on top, thumbnails in a row below */
+.itinerary-hero__image--main {
+  aspect-ratio: 4 / 3;
 }
 
-.itinerary-hero__gallery[data-count="3"] > :first-child,
-.itinerary-hero__gallery[data-count="2"] > :first-child {
-  @apply col-span-2 aspect-[4/3];
+.itinerary-hero__side {
+  display: grid;
+  grid-template-columns: repeat(var(--thumbs, 3), minmax(0, 1fr));
+  gap: 12px;
+}
+
+.itinerary-hero__image--thumb {
+  aspect-ratio: 4 / 3;
+}
+
+.itinerary-hero__image--thumb img {
+  object-position: center 65%;
 }
 
 @media (min-width: 640px) {
   .itinerary-hero__gallery {
-    @apply gap-4 md:gap-6;
+    gap: 16px;
   }
 
-  .itinerary-hero__image {
-    @apply aspect-[4/3];
+  .itinerary-hero__side {
+    gap: 16px;
   }
 
-  .itinerary-hero__gallery[data-count="3"] > :first-child,
-  .itinerary-hero__gallery[data-count="2"] > :first-child {
-    @apply aspect-[16/9];
+  .itinerary-hero__image--main {
+    aspect-ratio: 16 / 9;
   }
 }
 
+/* Desktop: main on the left, thumbnails stacked on the right */
 @media (min-width: 1024px) {
-  .itinerary-hero__image,
-  .itinerary-hero__gallery[data-count="3"] > :first-child,
-  .itinerary-hero__gallery[data-count="2"] > :first-child {
-    aspect-ratio: auto;
-    grid-column: span 1;
-    height: clamp(420px, 42vw, 491px);
-  }
-
-  /* 3 images: the clicked (active) one is wide */
-  .itinerary-hero__gallery[data-count="3"][data-active="0"] {
-    grid-template-columns: minmax(0, 621fr) minmax(0, 230fr) minmax(0, 230fr);
-  }
-
-  .itinerary-hero__gallery[data-count="3"][data-active="1"] {
-    grid-template-columns: minmax(0, 230fr) minmax(0, 621fr) minmax(0, 230fr);
-  }
-
-  .itinerary-hero__gallery[data-count="3"][data-active="2"] {
-    grid-template-columns: minmax(0, 230fr) minmax(0, 230fr) minmax(0, 621fr);
-  }
-
-  /* 2 images */
-  .itinerary-hero__gallery[data-count="2"][data-active="0"] {
-    grid-template-columns: minmax(0, 621fr) minmax(0, 460fr);
-  }
-
-  .itinerary-hero__gallery[data-count="2"][data-active="1"] {
-    grid-template-columns: minmax(0, 460fr) minmax(0, 621fr);
-  }
-
-  /* the open image isn't clickable */
-  .itinerary-hero__gallery[data-active="0"] > :nth-child(1) .itinerary-hero__image-btn,
-  .itinerary-hero__gallery[data-active="1"] > :nth-child(2) .itinerary-hero__image-btn,
-  .itinerary-hero__gallery[data-active="2"] > :nth-child(3) .itinerary-hero__image-btn {
-    cursor: default;
-  }
-}
-
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .itinerary-hero__gallery {
-    transition: grid-template-columns 600ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    display: grid;
+    grid-template-columns: minmax(0, 844fr) minmax(0, 269fr);
+    gap: 16px;
+    margin-top: 52px;
+    aspect-ratio: 1129 / 510;
+  }
+
+  /* only one image: full width */
+  .itinerary-hero__gallery[data-count="1"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .itinerary-hero__image--main {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+
+  .itinerary-hero__side {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .itinerary-hero__image--thumb {
+    aspect-ratio: auto;
+    flex: 1 1 0;
+    min-height: 0;
   }
 }
 
@@ -1474,10 +1422,6 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
 }
 
 .itinerary__main {
-  @apply flex min-w-0 flex-col gap-[40px];
-}
-
-.itinerary__main {
   @apply flex min-w-0 flex-col;
   gap: 40px;
 }
@@ -1486,12 +1430,12 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
   .itinerary__main {
     gap: 48px;
   }
+}
 
-  @media (min-width: 768px) and (max-width: 1023px) {
+@media (min-width: 768px) and (max-width: 1023px) {
   .itinerary__layout {
     padding-top: 80px;
   }
-}
 }
 
 /* Overview Section */
@@ -1618,7 +1562,7 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
 }
 
 .booking__total-value {
-  @apply font-secondary text-trim text-[32px] leading-8 tracking-[-0.5px] text-[#02458B];
+  @apply font-secondary text-trim text-[28px] leading-8 tracking-[-0.5px] text-[#02458B] whitespace-nowrap;
 }
 
 .booking__actions {
@@ -1725,7 +1669,7 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
   }
 }
 
-/* Mobile / tablet sticky booking bar: paste at the end of globals.css */
+/* Mobile / tablet sticky booking bar */
 
 .booking-bar {
   @apply fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 rounded-t-2xl border-t border-black/10 bg-white px-4 pt-3 lg:hidden;
@@ -2346,7 +2290,7 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
 }
 
 .service-trips__tag {
-  @apply inline-flex h-[25px] items-center rounded-full border border-black/10 bg-white px-[10px] font-primary text-trim text-xs font-medium leading-6 text-body;
+  @apply inline-flex h-[25px] items-center rounded-full bg-white border-[#000] px-[10px] font-primary text-trim text-xs font-medium leading-6 text-body;
   box-shadow: 0 1px 1px 0 rgb(0 0 0 / 0.08);
 }
 
@@ -2427,7 +2371,7 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
 }
 
 .service-activities__pattern {
-  @apply pointer-events-none absolute left-[276px] top-[131px] z-0 hidden size-[416px] select-none opacity-60 min-[1200px]:block;
+  @apply pointer-events-none absolute left-[276px] top-[131px] z-0 hidden size-[416px] select-none min-[1200px]:block;
 }
 
 .service-activities__pattern img {
@@ -2936,7 +2880,7 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
 /* Share + read time */
 
 .blog-share {
-  @apply flex flex-col gap-[18px];
+  @apply flex flex-col gap-[14px];
 }
 
 .blog-share__icons {
@@ -3059,6 +3003,10 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
   @apply relative overflow-hidden bg-[#F7F7F8] md:pt-[52px] md:pb-20;
 }
 
+.faq-page__section--contact {
+  @apply md:pt-20;
+}
+
 .faq-page__pattern {
   @apply pointer-events-none absolute -left-[94px] -top-[72px] z-0 hidden size-[342px] select-none opacity-[0.06] min-[1200px]:block;
 }
@@ -3105,26 +3053,18 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
   @apply relative overflow-hidden bg-[#F7F7F8] md:py-[49px];
 }
 
-.contact-hero__pattern {
-  @apply pointer-events-none absolute -left-[94px] -top-[79px] z-0 hidden size-[342px] select-none opacity-[0.06] min-[1200px]:block;
-}
-
-.contact-hero__pattern img {
-  @apply size-full;
-}
-
 .contact-hero__inner {
-  @apply relative z-10 flex flex-col gap-12 lg:flex-row lg:items-center lg:justify-between lg:gap-10;
+  @apply relative z-10 flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-7;
 }
 
 .contact-hero__left {
-  @apply flex w-full flex-col gap-10 lg:max-w-[600px] lg:gap-20;
+  @apply flex w-full flex-col gap-6 lg:max-w-[600px] lg:gap-7;
 }
 
 .contact-hero__list {
   @apply flex w-fit max-w-full flex-col;
 }
-
+.contact-hero__inner
 .contact-hero__list li {
   @apply relative;
 }
@@ -3178,9 +3118,6 @@ a.contact-hero__detail {
 }
 
 /* Form card */
-
-/* Form card
-   In globals.css, replace everything from "Form card" up to "Location Section" with this. */
 
 .contact-form__card {
   @apply flex w-full flex-col gap-10 lg:w-[517px] lg:shrink-0;
@@ -3287,22 +3224,6 @@ a.contact-hero__detail {
   @apply relative overflow-hidden;
 }
 
-.location__pattern {
-  @apply pointer-events-none absolute z-0 hidden select-none min-[1700px]:block;
-}
-
-.location__pattern img {
-  @apply size-full;
-}
-
-.location__pattern--dots {
-  @apply right-0 top-0 size-[433px] opacity-20;
-}
-
-.location__pattern--pin {
-  @apply left-0 top-[420px] h-[565px] w-[568px] opacity-30;
-}
-
 .location__inner {
   @apply relative z-10;
 }
@@ -3328,10 +3249,6 @@ a.contact-hero__detail {
 .about-eyebrow {
   @apply font-primary text-trim text-[11px] font-semibold uppercase leading-7 tracking-[2px] text-body;
 }
-
-/* .about-intro__section > .container {
-  @apply md:pt-20;
-} */
 
 .about-intro__inner {
   @apply flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-10 xl:gap-[160px];
@@ -3786,16 +3703,6 @@ a.contact-hero__detail {
   @apply size-full object-cover object-center;
 }
 
-.footer__overlay {
-  @apply absolute inset-0;
-  background: linear-gradient(
-    180deg,
-    rgb(0 0 0 / 0.15) 0%,
-    rgb(0 0 0 / 0.35) 45%,
-    rgb(10 8 24 / 0.92) 100%
-  );
-}
-
 .footer__container {
   @apply flex flex-col items-center mx-auto px-5 py-10 md:py-20;
 }
@@ -3825,7 +3732,7 @@ a.contact-hero__detail {
 }
 
 .footer__follow {
-  @apply flex shrink-0 flex-col gap-3 md:w-[216px] md:gap-8;
+  @apply flex shrink-0 flex-col gap-3 md:w-[236px] md:gap-8;
 }
 
 .footer__socials {
@@ -3833,7 +3740,7 @@ a.contact-hero__detail {
 }
 
 .footer__socials a {
-  @apply flex size-10 items-center justify-center rounded-lg border border-white/20 bg-white/[0.16] text-white/60 transition-colors duration-300 sm:size-12 sm:rounded-xl;
+  @apply flex size-10 items-center justify-center rounded-lg border border-white/20 bg-white/[0.16] text-white/60 transition-colors duration-300 sm:size-12 sm:rounded-xl md:h-[53px] md:w-[53px];
 }
 
 .footer__socials svg {
@@ -3856,6 +3763,21 @@ a.contact-hero__detail {
 
 .footer__subscribe h3 {
   @apply font-primary text-trim text-base font-normal leading-6 tracking-[-0.32px] md:text-xl;
+}
+
+@media (min-width: 768px) {
+  .footer__follow .footer__label,
+  .footer__subscribe h3 {
+    height: 28px;
+    line-height: 28px;
+    text-box: normal;
+  }
+}
+
+@media (min-width: 768px) {
+  .footer__follow .footer__label {
+    transform: translateY(6px);
+  }
 }
 
 .footer__subscribe-form {
@@ -3989,4 +3911,48 @@ a.contact-hero__detail {
 .footer__overlay {
   @apply pointer-events-none absolute inset-0;
   background: linear-gradient(#00000026 0%, #00000075 45%, #031221 100%);
+}
+
+
+/* Reusable: center an incomplete last row */
+
+.grid-centered-3 {
+  @apply md:grid-cols-4 lg:grid-cols-6;
+}
+
+.grid-centered-3 > * {
+  @apply md:col-span-2;
+}
+
+.grid-centered-4 {
+  @apply md:grid-cols-4 lg:grid-cols-8;
+}
+
+.grid-centered-4 > * {
+  @apply md:col-span-2;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  :is(.grid-centered-3, .grid-centered-4) > *:last-child:nth-child(odd) {
+    grid-column: 2 / span 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-centered-3 > *:nth-child(3n + 1):last-child {
+    grid-column: 3 / span 2;
+  }
+  .grid-centered-3 > *:nth-child(3n + 1):nth-last-child(2) {
+    grid-column: 2 / span 2;
+  }
+
+  .grid-centered-4 > *:nth-child(4n + 1):last-child {
+    grid-column: 4 / span 2;
+  }
+  .grid-centered-4 > *:nth-child(4n + 1):nth-last-child(2) {
+    grid-column: 3 / span 2;
+  }
+  .grid-centered-4 > *:nth-child(4n + 1):nth-last-child(3) {
+    grid-column: 2 / span 2;
+  }
 }

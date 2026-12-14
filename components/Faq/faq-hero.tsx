@@ -37,11 +37,15 @@ const FALLBACK_FAQ: FaqPage = {
 
 interface FaqHeroSectionProps {
   faq?: FaqPage;
+  variant?: "page" | "contact";
 }
 
-export function FaqHeroSection({ faq = FALLBACK_FAQ }: FaqHeroSectionProps) {
+export function FaqHeroSection({ faq = FALLBACK_FAQ, variant = "page",}: FaqHeroSectionProps) {
+  const isContact = variant === "contact";
   return (
-    <section id="faq" className="faq-page__section">
+    <section id="faq" className={`faq-page__section ${isContact ? "faq-page__section--contact" : ""}`}>
+
+      {!isContact && (
       <div className="faq-page__pattern" aria-hidden="true">
         <Image
           src="/images/services/hero-pattern.svg"
@@ -50,6 +54,7 @@ export function FaqHeroSection({ faq = FALLBACK_FAQ }: FaqHeroSectionProps) {
           height={342}
         />
       </div>
+      )}
 
       <div className="container">
         <div className="faq-page__inner">

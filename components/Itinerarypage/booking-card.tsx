@@ -103,11 +103,10 @@ export function BookingCard({ data = FALLBACK_BOOKING }: BookingCardProps) {
                 <p className="booking__note">{data.totalNote}</p>
               </div>
               <div className="booking__total-price">
-                <p className="booking__total-value">
-                  ${total.toLocaleString("en-US")}
-                </p>
-                <p className="booking__eyebrow">{data.currency}</p>
-              </div>
+                  <p className="booking__total-value">
+                   {data.currency} {total.toLocaleString("en-US")}
+                  </p>
+               </div>
             </div>
           </div>
 

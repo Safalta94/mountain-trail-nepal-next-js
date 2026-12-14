@@ -91,15 +91,6 @@ export function ContactHeroSection({
 }: ContactHeroSectionProps) {
   return (
     <Section id="contact" className="contact-hero__section">
-      <div className="contact-hero__pattern" aria-hidden="true">
-        <Image
-          src="/images/services/hero-pattern.svg"
-          alt="hero-pattern"
-          width={342}
-          height={342}
-        />
-      </div>
-
       <div className="contact-hero__inner">
         <div className="contact-hero__left">
           <Reveal>

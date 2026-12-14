@@ -12,8 +12,7 @@ export default function ContactTemplate({ contact }: ContactTemplateProps) {
     <>
       <ContactHeroSection hero={contact?.hero} />
       <ContactLocationSection map={contact?.map} />
-      <FaqHeroSection faq={contact?.faq} />
-
+      <FaqHeroSection faq={contact?.faq} variant="contact" />
     </>
   );
 }

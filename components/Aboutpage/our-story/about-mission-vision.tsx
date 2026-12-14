@@ -1,6 +1,3 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
 import { Reveal } from "@/components/ui/reveal";
 import type { AboutMissionVision } from "@/lib/api/about";
@@ -33,14 +30,13 @@ interface AboutMissionVisionSectionProps {
 export function AboutMissionVisionSection({
   missionVision = FALLBACK_MISSION_VISION,
 }: AboutMissionVisionSectionProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
-
   return (
     <section id="about-mission-vision" className="about-mv__section">
       <div className="container">
         <div className="about-mv__grid">
           {missionVision.items.map((item, index) => {
-            const isActive = index === activeIndex;
+            // First card (Mission) is always blue, the rest stay gray
+            const isActive = index === 0;
 
             return (
               <Reveal
@@ -49,9 +45,6 @@ export function AboutMissionVisionSection({
                 delay={index * 150}
               >
                 <div
-                  tabIndex={0}
-                  onMouseEnter={() => setActiveIndex(index)}
-                  onFocus={() => setActiveIndex(index)}
                   className={`about-mv__card ${
                     isActive ? "about-mv__card--active" : ""
                   }`}

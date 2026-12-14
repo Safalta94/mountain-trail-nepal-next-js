@@ -82,8 +82,7 @@ export function WhyTravelSection({
             />
           </Reveal>
 
-          <div className="why-travel__grid">
-            {whyTravel.items.map((item, index) => {
+            <div className="why-travel__grid grid-centered-3-sm">            {whyTravel.items.map((item, index) => {
               const isActive = index === activeIndex;
 
               return (

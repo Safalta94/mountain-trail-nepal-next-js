@@ -14,16 +14,22 @@ const SHARE_BUTTONS = [
     id: "linkedin",
     label: "Share on LinkedIn",
     icon: "/images/single-blog/linkedin.svg",
+    width: 19,
+    height: 19,
   },
   {
     id: "facebook",
     label: "Share on Facebook",
     icon: "/images/single-blog/facebook.svg",
+    width: 11.11,
+    height: 19,
   },
   {
     id: "x",
     label: "Share on X",
     icon: "/images/single-blog/x.svg",
+    width: 19,
+    height: 19,
   },
 ] as const;
 
@@ -33,15 +39,13 @@ function getPageUrl() {
   return window.location.href.split("#")[0];
 }
 
-
 export function BlogSidebar({ toc, readTime, title }: BlogSidebarProps) {
   const [active, setActive] = useState(toc[0]?.id ?? "");
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Share URL (client only) + highlight the section currently in view
+  // Highlight the section currently in view
   useEffect(() => {
-
     const headings = toc
       .map((item) => document.getElementById(item.id))
       .filter((el): el is HTMLElement => el !== null);
@@ -71,7 +75,8 @@ export function BlogSidebar({ toc, readTime, title }: BlogSidebarProps) {
 
   async function copyLink() {
     try {
-      await navigator.clipboard.writeText(getPageUrl());      setCopied(true);
+      await navigator.clipboard.writeText(getPageUrl());
+      setCopied(true);
       if (timer.current) clearTimeout(timer.current);
       timer.current = setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -124,7 +129,8 @@ export function BlogSidebar({ toc, readTime, title }: BlogSidebarProps) {
           >
             <Image
               src="/images/single-blog/link.svg"
-              alt="Link icon"
+              alt=""
+              aria-hidden="true"
               width={19}
               height={19}
             />
@@ -138,7 +144,13 @@ export function BlogSidebar({ toc, readTime, title }: BlogSidebarProps) {
               className="blog-share__btn"
               aria-label={s.label}
             >
-              <Image src={s.icon} alt="" width={19} height={19} />
+              <Image
+                src={s.icon}
+                alt=""
+                aria-hidden="true"
+                width={s.width}
+                height={s.height}
+              />
             </button>
           ))}
         </div>

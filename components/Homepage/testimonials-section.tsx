@@ -165,23 +165,24 @@ export function TestimonialsSection({
     setCanNext(api.canScrollNext());
   }, []);
 
-  useEffect(() => {
-    if (!emblaApi) return;
-    emblaApi.on("select", onSelect).on("reInit", onSelect);
-    return () => {
-      emblaApi.off("select", onSelect).off("reInit", onSelect);
-    };
-  }, [emblaApi, onSelect]);
+ useEffect(() => {
+  if (!emblaApi) return;
+  onSelect(emblaApi); 
+  emblaApi.on("select", onSelect).on("reInit", onSelect);
+  return () => {
+    emblaApi.off("select", onSelect).off("reInit", onSelect);
+  };
+}, [emblaApi, onSelect]);
 
   if (variant === "grid") {
     return (
       <Section id="testimonials" className={className}>
         <Reveal>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {testimonials.items.map((item, i) => (
-              <TestimonialCard key={`${item.name}-${i}`} item={item} />
-            ))}
-          </div>
+           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 grid-centered-3">
+              {testimonials.items.map((item, i) => (
+                <TestimonialCard key={`${item.name}-${i}`} item={item} />
+              ))}
+            </div>
         </Reveal>
       </Section>
     );

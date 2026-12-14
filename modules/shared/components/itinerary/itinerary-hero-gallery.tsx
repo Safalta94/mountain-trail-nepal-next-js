@@ -1,7 +1,9 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Image from "next/image";
-import { useState } from "react";
+import { Fancybox } from "@fancyapps/ui/dist/fancybox/";
+import "@fancyapps/ui/dist/fancybox/fancybox.css";
 import { Reveal } from "@/components/ui/reveal";
 import type { ItineraryHero } from "@/lib/api/itinerary";
 
@@ -10,37 +12,71 @@ interface ItineraryHeroGalleryProps {
 }
 
 export function ItineraryHeroGallery({ images }: ItineraryHeroGalleryProps) {
-  const [active, setActive] = useState(0);
+  const [main, ...thumbs] = images;
+
+  const openLightbox = (startIndex: number) => {
+    Fancybox.show(
+      images.map((image) => ({
+        src: image.src,
+        type: "image" as const,
+        caption: image.alt,
+      })),
+      { startIndex },
+    );
+  };
+
+  if (!main) return null;
 
   return (
-    <div
-      className="itinerary-hero__gallery"
-      data-count={images.length}
-      data-active={active}
-    >
-      {images.map((image, i) => (
-        <Reveal
-          key={image.src}
-          className="itinerary-hero__image"
-          delay={i * 150}
-        >
+    <Reveal>
+      <div className="itinerary-hero__gallery" data-count={images.length}>
+        {/* Large image */}
+        <div className="itinerary-hero__image itinerary-hero__image--main">
           <button
             type="button"
             className="itinerary-hero__image-btn"
-            onClick={() => setActive(i)}
-            aria-pressed={active === i}
-            aria-label={`Show larger: ${image.alt}`}
+            onClick={() => openLightbox(0)}
+            aria-label={`View full screen: ${main.alt}`}
           >
             <Image
-              src={image.src}
-              alt={image.alt}
+              src={main.src}
+              alt={main.alt}
               fill
-              priority={i === 0}
-              sizes="(min-width: 1024px) 621px, (min-width: 640px) 50vw, 100vw"
+              priority
+              sizes="(min-width: 1024px) 844px, 100vw"
             />
           </button>
-        </Reveal>
-      ))}
-    </div>
+        </div>
+
+        {/* Stacked thumbnails */}
+        {thumbs.length > 0 && (
+          <div
+            className="itinerary-hero__side"
+            style={{ "--thumbs": thumbs.length } as CSSProperties}
+          >
+            {thumbs.map((image, i) => (
+              <div
+                key={image.src}
+                className="itinerary-hero__image itinerary-hero__image--thumb"
+              >
+                <button
+                  type="button"
+                  className="itinerary-hero__image-btn"
+                  onClick={() => openLightbox(i + 1)}
+                  aria-label={`View full screen: ${image.alt}`}
+                >
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    sizes="(min-width: 1024px) 269px, 33vw"
+                  />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </Reveal>
   );
 }

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Section, SectionHeading } from "@/components/layouts/section";
 import { Reveal } from "@/components/ui/reveal";
 import type { ContactMap } from "@/lib/api/contact";
@@ -21,25 +20,6 @@ export function ContactLocationSection({
 }: ContactLocationSectionProps) {
   return (
     <Section id="location" className="location__section">
-      <div className="location__pattern location__pattern--dots">
-        <Image
-          src="/images/contact/location-dots.svg"
-          alt="location-dots"
-          aria-hidden="true"
-          width={433}
-          height={433}
-        />
-      </div>
-      <div className="location__pattern location__pattern--pin">
-        <Image
-          src="/images/contact/location-pin.svg"
-          alt="location-pin"
-          aria-hidden="true"
-          width={568}
-          height={565}
-        />
-      </div>
-
       <div className="location__inner">
         <Reveal>
           <SectionHeading

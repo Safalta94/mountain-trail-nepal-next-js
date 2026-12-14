@@ -76,8 +76,7 @@ export function JourneysSection({
         </Reveal>
       )}
 
-      <div className="journeys__grid">
-        {journeys.items.map((item, i) => (
+      <div className={`journeys__grid ${isCompact ? "" : "grid-centered-4"}`}>        {journeys.items.map((item, i) => (
           <Reveal key={item.href} className="h-full" delay={i * 150}>
             <div className="journeys__card">
               <Link href={item.href}>

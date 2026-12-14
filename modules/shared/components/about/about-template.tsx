@@ -23,6 +23,7 @@ export default function AboutTemplate({ about }: AboutTemplateProps) {
       <AboutMissionVisionSection missionVision={about?.mission_vision} />
       <ServiceGuidesSection
         guides={about?.guides}
+         viewAll={{ label: "View all Guides", href: "/guides" }}
       />
     </>
   );

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useState } from "react";
 import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
 import { Section, SectionHeading } from "@/components/layouts/section";
+import { Button } from "@/components/ui/button"; // adjust to your actual path
 import { Reveal } from "@/components/ui/reveal";
 import type { ServiceGuides } from "@/lib/api/service";
 
@@ -41,10 +42,13 @@ const FALLBACK_GUIDES: ServiceGuides = {
 
 interface ServiceGuidesSectionProps {
   guides?: ServiceGuides;
+  /** When passed, a "view all" button replaces the prev/next arrows */
+  viewAll?: { label: string; href: string };
 }
 
 export function ServiceGuidesSection({
   guides = FALLBACK_GUIDES,
+  viewAll,
 }: ServiceGuidesSectionProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
@@ -82,38 +86,44 @@ export function ServiceGuidesSection({
           />
         </Reveal>
 
-        <div className="service-guides__nav">
-          <button
-            type="button"
-            aria-label="Previous guide"
-            className="service-guides__arrow service-guides__arrow--prev"
-            onClick={() => emblaApi?.scrollPrev()}
-            disabled={!canPrev}
-          >
-            <Image
-              src={ARROW_ICON}
-              alt="Arrow Icon"
-              aria-hidden="true"
-              width={16}
-              height={16}
-            />
-          </button>
-          <button
-            type="button"
-            aria-label="Next guide"
-            className="service-guides__arrow service-guides__arrow--next"
-            onClick={() => emblaApi?.scrollNext()}
-            disabled={!canNext}
-          >
-            <Image
-              src={ARROW_ICON}
-              alt="Arrow Icon"
-              aria-hidden="true"
-              width={16}
-              height={16}
-            />
-          </button>
-        </div>
+        {viewAll ? (
+          <Button href={viewAll.href} className="h-[47px] gap-2">
+            {viewAll.label}
+          </Button>
+        ) : (
+          <div className="service-guides__nav">
+            <button
+              type="button"
+              aria-label="Previous guide"
+              className="service-guides__arrow service-guides__arrow--prev"
+              onClick={() => emblaApi?.scrollPrev()}
+              disabled={!canPrev}
+            >
+              <Image
+                src={ARROW_ICON}
+                alt="Arrow Icon"
+                aria-hidden="true"
+                width={16}
+                height={16}
+              />
+            </button>
+            <button
+              type="button"
+              aria-label="Next guide"
+              className="service-guides__arrow service-guides__arrow--next"
+              onClick={() => emblaApi?.scrollNext()}
+              disabled={!canNext}
+            >
+              <Image
+                src={ARROW_ICON}
+                alt="Arrow Icon"
+                aria-hidden="true"
+                width={16}
+                height={16}
+              />
+            </button>
+          </div>
+        )}
       </div>
 
       <Reveal>
