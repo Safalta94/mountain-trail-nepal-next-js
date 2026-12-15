@@ -2157,11 +2157,11 @@ body:has(.nav-item:has(:focus-visible) > .nav-dropdown)::before {
 /* Service Hero Section */
 
 .service-hero__section {
-  @apply relative overflow-hidden bg-[#F7F7F8] md:pb-[80px] lg:pb-[80px];
+  @apply relative overflow-hidden bg-[#F7F7F8];
 }
 
 .service-hero__section > .container {
-  @apply pt-[24px];
+   @apply py-10 md:py-8;
 }
 
 .service-hero__pattern {
