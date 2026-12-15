@@ -30,7 +30,6 @@ export function ItineraryHeroGallery({ images }: ItineraryHeroGalleryProps) {
   return (
     <Reveal>
       <div className="itinerary-hero__gallery" data-count={images.length}>
-        {/* Large image */}
         <div className="itinerary-hero__image itinerary-hero__image--main">
           <button
             type="button"
@@ -48,32 +47,52 @@ export function ItineraryHeroGallery({ images }: ItineraryHeroGalleryProps) {
           </button>
         </div>
 
-        {/* Stacked thumbnails */}
         {thumbs.length > 0 && (
           <div
             className="itinerary-hero__side"
             style={{ "--thumbs": thumbs.length } as CSSProperties}
           >
-            {thumbs.map((image, i) => (
-              <div
-                key={image.src}
-                className="itinerary-hero__image itinerary-hero__image--thumb"
-              >
-                <button
-                  type="button"
-                  className="itinerary-hero__image-btn"
-                  onClick={() => openLightbox(i + 1)}
-                  aria-label={`View full screen: ${image.alt}`}
+            {thumbs.map((image, i) => {
+              const isLast = i === thumbs.length - 1;
+
+              return (
+                <div
+                  key={image.src}
+                  className="itinerary-hero__image itinerary-hero__image--thumb"
                 >
-                  <Image
-                    src={image.src}
-                    alt={image.alt}
-                    fill
-                    sizes="(min-width: 1024px) 269px, 33vw"
-                  />
-                </button>
-              </div>
-            ))}
+                  <button
+                    type="button"
+                    className="itinerary-hero__image-btn"
+                    onClick={() => openLightbox(i + 1)}
+                    aria-label={`View full screen: ${image.alt}`}
+                  >
+                    <Image
+                      src={image.src}
+                      alt={image.alt}
+                      fill
+                      sizes="(min-width: 1024px) 269px, 33vw"
+                    />
+                  </button>
+
+                  {isLast && (
+                    <button
+                      type="button"
+                      className="itinerary-hero__view-all"
+                      onClick={() => openLightbox(0)}
+                    >
+                      <Image
+                        src="/images/itinerary/gallery.svg"
+                        alt=""
+                        aria-hidden="true"
+                        width={19}
+                        height={17}
+                      />
+                      <span>View all photos</span>
+                    </button>
+                  )}
+                </div>
+              );
+            })}
           </div>
         )}
       </div>
