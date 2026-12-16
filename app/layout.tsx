@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 import { BASE_URL } from "@/lib/config";
 import { SiteHeader } from "@/components/layouts/site-header";
 import { SiteFooter } from "@/components/layouts/site-footer";
+import { ScrollToTopOnReload } from "@/components/layouts/scroll-to-top-on-reload";
 import {
   getHeaderData,
   getViberHref,
@@ -55,6 +56,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geist.variable} h-full antialiased`}>
       <body className="font-primary">
+        <ScrollToTopOnReload />
         <SiteHeader
           navigation={mapHeaderMenu(header?.menu)}
           logo={header?.header_logo || null}

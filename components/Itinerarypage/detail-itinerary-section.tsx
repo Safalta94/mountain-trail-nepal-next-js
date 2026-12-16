@@ -69,8 +69,11 @@ export function DetailItinerarySection({
                   aria-controls={panelId}
                   onClick={() => setOpenIndex(isOpen ? null : index)}
                 >
-                  <span className="itinerary-detail__heading">
-                    <strong>{item.day}:</strong> {item.title}
+                <span className="itinerary-detail__heading"
+                    style={{ display: "flex", alignItems: "flex-start", gap: "6px" }}
+                  >
+                    <strong style={{ flexShrink: 0, whiteSpace: "nowrap" }}>{item.day}:</strong>
+                    <span style={{ minWidth: 0 }}>{item.title}</span>
                   </span>
                   <span className="itinerary-detail__chevron">
                     <Image

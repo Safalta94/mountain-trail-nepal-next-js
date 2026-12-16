@@ -59,7 +59,7 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "mb-2 max-w-[600px] md:mb-[45px] md:mb-9",
+        "mb-7 max-w-[600px] md:mb-[45px] md:mb-9",
         align === "center" ? "mx-auto text-center" : "text-left",
         className,
       )}

@@ -1,7 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
+import useEmblaCarousel from "embla-carousel-react";
+import type { EmblaOptionsType } from "embla-carousel";
+import Autoplay from "embla-carousel-autoplay";
 import { SectionHeading } from "@/components/layouts/section";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
@@ -54,6 +57,15 @@ const FALLBACK_WHY_TRAVEL: HomepageWhyTravel = {
   cta: { label: "Discover Our Story", href: "/about-us/our-story" },
 };
 
+// Same behaviour as the Local Favorites carousel; turned off from lg up (grid).
+const CAROUSEL_OPTIONS: EmblaOptionsType = {
+  loop: true,
+  align: "start",
+  breakpoints: {
+    "(min-width: 1024px)": { active: false },
+  },
+};
+
 interface WhyTravelSectionProps {
   whyTravel?: HomepageWhyTravel;
 }
@@ -65,10 +77,28 @@ export function WhyTravelSection({
 
   const [bloomKeys, setBloomKeys] = useState<Record<number, number>>({});
 
-  const activate = (index: number) => {
+  const activate = useCallback((index: number) => {
     setActiveIndex(index);
     setBloomKeys((prev) => ({ ...prev, [index]: (prev[index] ?? 0) + 1 }));
-  };
+  }, []);
+
+  const [emblaRef, emblaApi] = useEmblaCarousel(CAROUSEL_OPTIONS, [
+    Autoplay({
+      delay: 3500,
+      stopOnInteraction: false,
+      stopOnMouseEnter: true,
+    }),
+  ]);
+
+  // No hover on touch screens: highlight the card the slider lands on.
+  useEffect(() => {
+    if (!emblaApi) return;
+    const onSelect = () => activate(emblaApi.selectedScrollSnap());
+    emblaApi.on("select", onSelect);
+    return () => {
+      emblaApi.off("select", onSelect);
+    };
+  }, [emblaApi, activate]);
 
   return (
     <section id="why-travel" className="why-travel__section">
@@ -82,12 +112,14 @@ export function WhyTravelSection({
             />
           </Reveal>
 
-            <div className="why-travel__grid grid-centered-3-sm">            {whyTravel.items.map((item, index) => {
+          <div ref={emblaRef} className="why-travel__viewport">
+            <div className="why-travel__grid grid-centered-3-sm">
+            {whyTravel.items.map((item, index) => {
               const isActive = index === activeIndex;
 
               return (
+                <div key={item.title} className="why-travel__slide">
                 <Reveal
-                  key={item.title}
                   className="h-full"
                   delay={(index % 3) * 150}
                 >
@@ -117,8 +149,10 @@ export function WhyTravelSection({
                     </div>
                   </div>
                 </Reveal>
+                </div>
               );
             })}
+            </div>
           </div>
 
           <Reveal>

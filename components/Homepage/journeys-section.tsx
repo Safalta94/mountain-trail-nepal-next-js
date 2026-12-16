@@ -15,6 +15,8 @@ const FALLBACK_JOURNEYS: HomepageJourneys = {
     {
       title: "Nagarkot Sunrise & Himalayan Ridge Hike",
       image: "/images/journeys/nagarkot.jpg",
+      description:
+        "Watch the sun rise over the Himalayas and follow a gentle ridge trail through villages and pine forest.",
       duration: "1 Day",
       level: "Easy",
       level_icon: "/images/easy.svg",
@@ -23,6 +25,8 @@ const FALLBACK_JOURNEYS: HomepageJourneys = {
     {
       title: "Shivapuri Forest & Monastery Nature Walk",
       image: "/images/journeys/shivapuri.jpg",
+      description:
+        "Walk quiet forest trails in Shivapuri National Park and spend peaceful moments at a hilltop monastery.",
       duration: "2 Days",
       level: "Moderate",
       level_icon: "/images/moderate.svg",
@@ -31,6 +35,8 @@ const FALLBACK_JOURNEYS: HomepageJourneys = {
     {
       title: "Pokhara Serenity Wellness Escape",
       image: "/images/journeys/pokhara.jpg",
+      description:
+        "Slow down by Phewa Lake with yoga, gentle walks, and restful days framed by Annapurna views.",
       duration: "4 Days",
       level: "Mindful",
       level_icon: "/images/mindful.svg",
@@ -39,6 +45,8 @@ const FALLBACK_JOURNEYS: HomepageJourneys = {
     {
       title: "Kathmandu Himalayan Yoga & Sound Retreat",
       image: "/images/journeys/kathmandu.jpg",
+      description:
+        "Reconnect with yoga, meditation, and sound healing in a calm retreat setting near Kathmandu.",
       duration: "8 Days",
       level: "Meditation",
       level_icon: "/images/meditation.svg",
@@ -114,7 +122,10 @@ export function JourneysSection({
                     </div>
                   </div>
 
-                  <h3>{item.title}</h3>
+                  <div className="journeys__text">
+                    <h3>{item.title}</h3>
+                    {item.description && <p>{item.description}</p>}
+                  </div>
                 </div>
               </Link>
             </div>

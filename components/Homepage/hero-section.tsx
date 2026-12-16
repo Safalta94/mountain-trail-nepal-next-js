@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { SearchForm } from "@/components/ui/search-form";
 import { Reveal } from "@/components/ui/reveal";
 import type { HomepageHero } from "@/lib/api/homepage";
@@ -9,7 +9,50 @@ import BannerVideo from "@/modules/shared/components/homepage/banner-video";
 
 const FALLBACK_IMAGE = "/images/banner.jpg";
 const FALLBACK_VIDEO = "/images/hero-bg.mp4";
-const FULL_STARS = 4;
+
+
+
+const TRUST_BADGES = {
+  rating: {
+    light: "/images/rating.png",
+    dark: "/images/rating-dark.png",
+    width: 218,
+    height: 60,
+  },
+  certification: {
+    light: "/images/certification.png",
+    dark: "/images/certification-dark.png",
+    width: 198,
+    height: 37,
+  },
+};
+
+type TrustBadgeProps = (typeof TRUST_BADGES)[keyof typeof TRUST_BADGES] & {
+  alt: string;
+  className: string;
+};
+
+function TrustBadge({ light, dark, width, height, alt, className }: TrustBadgeProps) {
+  const common = { width, height, sizes: `${width}px` };
+  const {
+    props: { srcSet: lightSrcSet },
+  } = getImageProps({ ...common, src: light, alt: "" });
+  const { props: imgProps } = getImageProps({ ...common, src: dark, alt });
+
+  return (
+    <picture>
+      <source
+        media="(min-width: 568px)"
+        srcSet={lightSrcSet}
+        sizes={common.sizes}
+        width={width}
+        height={height}
+      />
+      {/* eslint-disable-next-line jsx-a11y/alt-text -- alt comes from getImageProps */}
+      <img {...imgProps} className={className} />
+    </picture>
+  );
+}
 
 /** Phrases the search bar rotates through (after the API placeholder). */
 const SEARCH_PLACEHOLDERS = [
@@ -73,48 +116,19 @@ export function BannerSection({ hero = FALLBACK_HERO }: BannerSectionProps) {
 
           <Reveal delay={300}>
             <div className="banner__trust">
-              <div className="banner__trust-item banner__trust-item--rating">
-                <Image src="/images/google.svg" alt="Google logo" width={34} height={35} />
-                <div className="banner__trust-text">
-                  <div className="banner__stars" role="img" aria-label={rating.title}>
-                    {Array.from({ length: FULL_STARS }).map((_, i) => (
-                      <Image
-                        key={i}
-                        src="/images/star.svg"
-                        alt="Star"
-                        width={13}
-                        height={13}
-                      />
-                    ))}
-                    <div className="banner__star-half">
-                      <Image
-                        src="/images/star.svg"
-                        alt="Star background"
-                        width={13}
-                        height={13}
-                      />
-                      <Image
-                        src="/images/star.svg"
-                        alt="Half star"
-                        width={13}
-                        height={13}
-                      />
-                    </div>
-                  </div>
-                  <p>{rating.title}</p>
-                  <p>{rating.subtitle}</p>
-                </div>
-              </div>
+              <TrustBadge
+                {...TRUST_BADGES.rating}
+                alt={`${rating.title} ${rating.subtitle}`}
+                className="banner__trust-img"
+              />
 
               <div className="banner__divider" aria-hidden="true" />
 
-              <div className="banner__trust-item">
-                <Image src="/images/shield.svg" alt="Certification shield badge" width={24} height={24} />
-                <div className="banner__trust-text">
-                  <p>{certification.title}</p>
-                  <p>{certification.subtitle}</p>
-                </div>
-              </div>
+              <TrustBadge
+                {...TRUST_BADGES.certification}
+                alt={`${certification.title} ${certification.subtitle}`}
+                className="banner__trust-img"
+              />
             </div>
           </Reveal>
         </div>

@@ -58,9 +58,9 @@ const ABOUT_CHILDREN: NavItem[] = [
 ];
 
 const MENUS: Record<string, { children: NavItem[]; menuColWidth?: number }> = {
-  experiences: { children: EXPERIENCE_CHILDREN },
+  experiences: { children: EXPERIENCE_CHILDREN, menuColWidth: 250 },
   destinations: { children: DESTINATION_CHILDREN, menuColWidth: 140 },
-  "about us": { children: ABOUT_CHILDREN, menuColWidth: 163 },
+  "about us": { children: ABOUT_CHILDREN, menuColWidth: 180 },
 };
 
 const FALLBACK_NAVIGATION: NavItem[] = [

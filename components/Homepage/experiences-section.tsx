@@ -126,7 +126,7 @@ export function ExperiencesSection({
         />
       </Reveal>
 
-      <div className="experiences__grid">
+      <div className="experiences__grid grid-centered-3">
         {experiences.items.map((item, i) => (
           <Reveal
             as="article"
@@ -134,13 +134,8 @@ export function ExperiencesSection({
             className="experiences__card"
             delay={(i % 3) * 150}
           >
-            <DriftMedia className="experiences__media">
-              <Link
-                href={item.href}
-                className="contents"
-                tabIndex={-1}
-                aria-hidden="true"
-              >
+            <Link href={item.href} className="experiences__card-link">
+              <DriftMedia className="experiences__media">
                 <div className="experiences__drift">
                   <Image
                     src={item.image}
@@ -152,28 +147,22 @@ export function ExperiencesSection({
                 <div className="experiences__badge">
                   {item.trips_count} {item.trips_count === 1 ? "Trip" : "Trips"}
                 </div>
-              </Link>
-            </DriftMedia>
+              </DriftMedia>
 
-            <div className="experiences__body">
-              <div className="experiences__text">
-                <h2>
-                  <Link href={item.href}>{item.title}</Link>
-                </h2>
-                <p>
-                  <Link href={item.href} tabIndex={-1}>
-                    {item.description}
-                  </Link>
-                </p>
-              </div>
+              <div className="experiences__body">
+                <div className="experiences__text">
+                  <h2>{item.title}</h2>
+                  <p>{item.description}</p>
+                </div>
 
-              <div className="experiences__link">
-                <Link href={item.href}>
-                  <span>{item.cta_label}</span>
-                  <ArrowRight />
-                </Link>
+                <div className="experiences__link">
+                  <div className="experiences__link-inner">
+                    <span>{item.cta_label}</span>
+                    <ArrowRight />
+                  </div>
+                </div>
               </div>
-            </div>
+            </Link>
           </Reveal>
         ))}
       </div>

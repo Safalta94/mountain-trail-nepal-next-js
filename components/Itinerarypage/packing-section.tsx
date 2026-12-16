@@ -7,7 +7,7 @@ const POINTER_ICON = "/images/packing/pointer.svg";
 const FALLBACK_PACKING: ItineraryPacking = {
   title: "Packing Essentials for Your Himalayan Wellness Trek",
   description:
-    "Packing smartly for the Wellness Retreat allows you to be comfortable during the trek while making space for rest and wellness practices. The trail will take you through forest paths, stone staircases, mountain villages, and elevated viewing spots where the temperature and weather might vary from morning till afternoon. Packing light clothes, comfortable shoes, and trekking gear makes the walk easy and prepares you for cooler mornings and warmer afternoons and the possibility of rain. As the retreat also comprises yoga, mindfulness exercises, and singing bowl experiences, bring some of your wellness stuff along with the trekking gear. Bellow mentioned is the basic list we have curated for you to help pack:",
+    "Packing smartly for the Wellness Retreat allows you to be comfortable during the trek while making space for rest and wellness practices. The trail will take you through forest paths, stone staircases, mountain villages, and elevated viewing spots where the temperature and weather might vary from morning till afternoon. Packing light clothes, comfortable shoes, and trekking gear makes the walk easy and prepares you for cooler mornings and warmer afternoons and the possibility of rain. As the retreat also comprises yoga, mindfulness exercises, and singing bowl experiences, bring some of your wellness stuff along with the trekking gear. Below mentioned is the basic list we have curated for you to help pack:",
   groups: [
     {
       title: "Head and Face Protection",
@@ -107,7 +107,8 @@ interface PackingSectionProps {
 export function PackingSection({
   packing = FALLBACK_PACKING,
 }: PackingSectionProps) {
-  // Two masonry columns: left = 0, 2, 4, 6 and right = 1, 3, 5, 7
+  // Two masonry columns from 640px up: left = 0, 2, 4, 6 and right = 1, 3, 5, 7.
+  // Below that the columns collapse and `order` restores the original sequence.
   const columns = [
     packing.groups.filter((_, i) => i % 2 === 0),
     packing.groups.filter((_, i) => i % 2 === 1),
@@ -123,40 +124,46 @@ export function PackingSection({
       <div className="packing__grid">
         {columns.map((column, colIndex) => (
           <div key={colIndex} className="packing__column">
-            {column.map((group, i) => (
-              <Reveal key={group.title} delay={(colIndex + i * 2) * 100}>
-                <div className="packing__card">
-                  <div className="packing__card-head">
-                    <span className="packing__card-icon">
-                      <Image
-                        src={group.icon}
-                        alt={`${group.title} icon`}
-                        aria-hidden="true"
-                        width={20}
-                        height={20}
-                      />
-                    </span>
-                    <h3 className="packing__card-title">{group.title}</h3>
-                  </div>
+            {column.map((group, i) => {
+              const index = i * 2 + colIndex; // position in the original list
 
-                  <ul className="packing__list">
-                    {group.items.map((item) => (
-                      <li key={item}>
-                        <Image
-                          src={POINTER_ICON}
-                          alt="Pointer"
-                          aria-hidden="true"
-                          width={19}
-                          height={16}
-                          className="packing__pointer"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+              return (
+                <div key={group.title} style={{ order: index }}>
+                  <Reveal delay={index * 100}>
+                    <div className="packing__card">
+                      <div className="packing__card-head">
+                        <span className="packing__card-icon">
+                          <Image
+                            src={group.icon}
+                            alt=""
+                            aria-hidden="true"
+                            width={20}
+                            height={20}
+                          />
+                        </span>
+                        <h3 className="packing__card-title">{group.title}</h3>
+                      </div>
+
+                      <ul className="packing__list">
+                        {group.items.map((item) => (
+                          <li key={item}>
+                            <Image
+                              src={POINTER_ICON}
+                              alt=""
+                              aria-hidden="true"
+                              width={19}
+                              height={16}
+                              className="packing__pointer"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </Reveal>
                 </div>
-              </Reveal>
-            ))}
+              );
+            })}
           </div>
         ))}
       </div>

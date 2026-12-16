@@ -45,6 +45,37 @@ const FALLBACK_BOOKING: ItineraryBooking = {
   },
 };
 
+interface BookingCustomProps {
+  custom: ItineraryBooking["custom"];
+  className?: string;
+}
+
+function BookingCustom({ custom, className = "" }: BookingCustomProps) {
+  return (
+    <Reveal className={`booking__custom ${className}`}>
+      <div className="booking__custom-text">
+        <h3>{custom.title}</h3>
+        <a href={custom.phoneHref}>{custom.phone}</a>
+      </div>
+
+      <div className="booking__guide">
+        <div className="booking__guide-avatar">
+          <Image
+            src={custom.guide.avatar}
+            alt={custom.guide.name}
+            fill
+            sizes="44px"
+          />
+        </div>
+        <div className="booking__guide-text">
+          <p>{custom.guide.name}</p>
+          <p>{custom.guide.role}</p>
+        </div>
+      </div>
+    </Reveal>
+  );
+}
+
 interface BookingCardProps {
   data?: ItineraryBooking;
 }
@@ -57,144 +88,128 @@ export function BookingCard({ data = FALLBACK_BOOKING }: BookingCardProps) {
 
   return (
     <>
-    <aside id="booking" className="booking__wrap">
-      <Reveal className="booking__card">
-        <div className="booking__main">
-          <div className="booking__price">
-            <p className="booking__eyebrow">{data.priceLabel}</p>
-            <p className="booking__amount">
-              <span className="booking__amount-value">${data.price}</span>
-              <span className="booking__eyebrow">{data.priceUnit}</span>
-            </p>
-          </div>
-
-          <div className="booking__contents">
-            <div className="booking__field">
-              <label htmlFor="booking-travelers" className="booking__label">
-                {data.travelersLabel}
-              </label>
-              <div className="booking__select">
-                <select
-                  id="booking-travelers"
-                  value={selected}
-                  onChange={(e) => setSelected(Number(e.target.value))}
-                >
-                  {data.travelerOptions.map((o) => (
-                    <option key={o.value} value={o.value}>
-                      {o.label}
-                    </option>
-                  ))}
-                </select>
-                <svg
-                  aria-hidden="true"
-                  width="12"
-                  height="8"
-                  viewBox="0 0 12 8"
-                  fill="currentColor"
-                >
-                  <path d="M0 0h12L6 8z" />
-                </svg>
-              </div>
+      <aside id="booking" className="booking__wrap">
+        <Reveal className="booking__card">
+          <div className="booking__main">
+            <div className="booking__price">
+              <p className="booking__eyebrow">{data.priceLabel}</p>
+              <p className="booking__amount">
+                <span className="booking__amount-value">${data.price}</span>
+                <span className="booking__eyebrow">{data.priceUnit}</span>
+              </p>
             </div>
 
-            <div className="booking__total" aria-live="polite">
-              <div className="booking__total-text">
-                <p className="booking__eyebrow">{data.totalLabel}</p>
-                <p className="booking__note">{data.totalNote}</p>
+            <div className="booking__contents">
+              <div className="booking__field">
+                <label htmlFor="booking-travelers" className="booking__label">
+                  {data.travelersLabel}
+                </label>
+                <div className="booking__select">
+                  <select
+                    id="booking-travelers"
+                    value={selected}
+                    onChange={(e) => setSelected(Number(e.target.value))}
+                  >
+                    {data.travelerOptions.map((o) => (
+                      <option key={o.value} value={o.value}>
+                        {o.label}
+                      </option>
+                    ))}
+                  </select>
+                  <svg
+                    aria-hidden="true"
+                    width="12"
+                    height="8"
+                    viewBox="0 0 12 8"
+                    fill="currentColor"
+                  >
+                    <path d="M0 0h12L6 8z" />
+                  </svg>
+                </div>
               </div>
-              <div className="booking__total-price">
+
+              <div className="booking__total" aria-live="polite">
+                <div className="booking__total-text">
+                  <p className="booking__eyebrow">{data.totalLabel}</p>
+                  <p className="booking__note">{data.totalNote}</p>
+                </div>
+                <div className="booking__total-price">
                   <p className="booking__total-value">
-                   {data.currency} {total.toLocaleString("en-US")}
+                    {data.currency} {total.toLocaleString("en-US")}
                   </p>
-               </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="booking__actions">
+              <Button
+                href={data.reserve.href}
+                variant="primary"
+                className="w-full"
+                hideIcon
+              >
+                <Image
+                  src="/images/booking/reserve.svg"
+                  alt=""
+                  aria-hidden="true"
+                  width={20}
+                  height={20}
+                />
+                {data.reserve.label}
+              </Button>
+
+              <Button
+                href={data.inquire.href}
+                variant="secondary"
+                className="w-full"
+                hideIcon
+              >
+                <Image
+                  src="/images/booking/inquire.svg"
+                  alt=""
+                  aria-hidden="true"
+                  width={17}
+                  height={20}
+                />
+                {data.inquire.label}
+              </Button>
             </div>
           </div>
 
-          <div className="booking__actions">
-            <Button
-              href={data.reserve.href}
-              variant="primary"
-              className="w-full"
-              hideIcon
-            >
-              <Image
-                src="/images/booking/reserve.svg"
-                alt="Reserve icon"
-                aria-hidden="true"
-                width={20}
-                height={20}
-              />
-              {data.reserve.label}
-            </Button>
+          <hr className="booking__divider" />
 
-            <Button
-              href={data.inquire.href}
-              variant="secondary"
-              className="w-full"
-              hideIcon
-            >
-              <Image
-                src="/images/booking/inquire.svg"
-                alt="Inquire icon"
-                aria-hidden="true"
-                width={17}
-                height={20}
-              />
-              {data.inquire.label}
-            </Button>
+          <div className="booking__why">
+            <h3>{data.whyTitle}</h3>
+            <ul>
+              {data.whyItems.map((item) => (
+                <li key={item.label}>
+                  <Image
+                    src={item.icon}
+                    alt=""
+                    aria-hidden="true"
+                    width={18}
+                    height={18}
+                  />
+                  <span>{item.label}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
+        </Reveal>
 
-        <hr className="booking__divider" />
+        {/* Desktop: in the sidebar, under the booking card */}
+        <BookingCustom custom={data.custom} className="max-lg:hidden!" />
+      </aside>
 
-        <div className="booking__why">
-          <h3>{data.whyTitle}</h3>
-          <ul>
-            {data.whyItems.map((item) => (
-              <li key={item.label}>
-                <Image
-                  src={item.icon}
-                  alt={`${item.label} icon`}
-                  aria-hidden="true"
-                  width={18}
-                  height={18}
-                />
-                <span>{item.label}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Reveal>
+      {/* Mobile and tablet: last in the section, after the FAQ */}
+      <BookingCustom custom={data.custom} className="lg:hidden!" />
 
-      <Reveal className="booking__custom">
-        <div className="booking__custom-text">
-          <h3>{data.custom.title}</h3>
-          <a href={data.custom.phoneHref}>{data.custom.phone}</a>
-        </div>
-
-        <div className="booking__guide">
-          <div className="booking__guide-avatar">
-            <Image
-              src={data.custom.guide.avatar}
-              alt={data.custom.guide.name}
-              fill
-              sizes="44px"
-            />
-          </div>
-          <div className="booking__guide-text">
-            <p>{data.custom.guide.name}</p>
-            <p>{data.custom.guide.role}</p>
-          </div>
-        </div>
-      </Reveal>
-    </aside>
-
-        <BookingBar
-      price={data.price}
-      currency={data.currency}
-      reserveHref={data.reserve.href}
-      inquireHref={data.inquire.href}
-    />
+      <BookingBar
+        price={data.price}
+        currency={data.currency}
+        reserveHref={data.reserve.href}
+        inquireHref={data.inquire.href}
+      />
     </>
   );
 }

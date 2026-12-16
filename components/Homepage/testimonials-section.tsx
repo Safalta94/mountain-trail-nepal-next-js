@@ -178,7 +178,7 @@ export function TestimonialsSection({
     return (
       <Section id="testimonials" className={className}>
         <Reveal>
-           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 grid-centered-3">
+           <div className="grid grid-cols-1 gap-6 grid-centered-3">
               {testimonials.items.map((item, i) => (
                 <TestimonialCard key={`${item.name}-${i}`} item={item} />
               ))}

@@ -50,6 +50,7 @@ export type HomepageJourneys = {
   description: string;
   items: {
     title: string;
+    description?: string;
     image: string;
     duration: string;
     level: string;

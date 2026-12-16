@@ -27,6 +27,25 @@ export function ItineraryHeroGallery({ images }: ItineraryHeroGalleryProps) {
 
   if (!main) return null;
 
+  // Rendered twice: on the main image below 640px, where the thumbnails are
+  // too narrow for it, and on the last thumbnail from 640px up. CSS hides one.
+  const viewAllButton = (modifier: string) => (
+    <button
+      type="button"
+      className={`itinerary-hero__view-all ${modifier}`}
+      onClick={() => openLightbox(0)}
+    >
+      <Image
+        src="/images/itinerary/gallery.svg"
+        alt=""
+        aria-hidden="true"
+        width={19}
+        height={17}
+      />
+      <span>View all photos</span>
+    </button>
+  );
+
   return (
     <Reveal>
       <div className="itinerary-hero__gallery" data-count={images.length}>
@@ -45,6 +64,8 @@ export function ItineraryHeroGallery({ images }: ItineraryHeroGalleryProps) {
               sizes="(min-width: 1024px) 844px, 100vw"
             />
           </button>
+
+          {thumbs.length > 0 && viewAllButton("itinerary-hero__view-all--main")}
         </div>
 
         {thumbs.length > 0 && (
@@ -74,22 +95,7 @@ export function ItineraryHeroGallery({ images }: ItineraryHeroGalleryProps) {
                     />
                   </button>
 
-                  {isLast && (
-                    <button
-                      type="button"
-                      className="itinerary-hero__view-all"
-                      onClick={() => openLightbox(0)}
-                    >
-                      <Image
-                        src="/images/itinerary/gallery.svg"
-                        alt=""
-                        aria-hidden="true"
-                        width={19}
-                        height={17}
-                      />
-                      <span>View all photos</span>
-                    </button>
-                  )}
+                  {isLast && viewAllButton("itinerary-hero__view-all--thumb")}
                 </div>
               );
             })}

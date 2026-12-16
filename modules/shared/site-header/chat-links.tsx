@@ -10,6 +10,8 @@ interface ChatLinksProps {
 
 const ICON = "size-10 lg:size-[47px]";
 
+const CUTOUT =
+  "[mask-image:radial-gradient(circle_at_var(--cut-x,calc(150%_-_9px))_var(--cut-y,50%),transparent_20px,black_20.5px)] lg:[mask-image:radial-gradient(circle_at_var(--cut-x,calc(150%_-_9px))_var(--cut-y,50%),transparent_23.5px,black_24px)]";
 const STIFFNESS = 220;
 const DAMPING = 2 * Math.sqrt(STIFFNESS); // critical damping: fast, no wobble
 const PULL_PX = 8;
@@ -46,11 +48,26 @@ export default function ChatLinks({ whatsappHref, viberHref }: ChatLinksProps) {
 
     const gap = () => b.offsetLeft - a.offsetLeft;
 
+    const resetCutout = () => {
+      a.style.removeProperty("--cut-x");
+      a.style.removeProperty("--cut-y");
+    };
+
     const draw = () => {
+      const g = gap();
       const lift = Math.sin(Math.PI * clamp01(x));
       const scale = 1 - 0.06 * lift;
-      a.style.transform = `translate(${gap() * x}px, ${-5 * lift}px) scale(${scale})`;
-      b.style.transform = `translate(${-gap() * x}px, ${5 * lift}px) scale(${scale})`;
+      a.style.transform = `translate(${g * x}px, ${-5 * lift}px) scale(${scale})`;
+      b.style.transform = `translate(${-g * x}px, ${5 * lift}px) scale(${scale})`;
+
+      // at rest (or in the hidden header), use the CSS default
+      if (!g || x === 0) {
+        resetCutout();
+        return;
+      }
+      // Viber's centre relative to WhatsApp's centre
+      a.style.setProperty("--cut-x", `calc(50% + ${(g * (1 - 2 * x)) / scale}px)`);
+      a.style.setProperty("--cut-y", `calc(50% + ${(10 * lift) / scale}px)`);
     };
 
     const step = (ts: number) => {
@@ -134,6 +151,7 @@ export default function ChatLinks({ whatsappHref, viberHref }: ChatLinksProps) {
       cancelAnimationFrame(raf);
       a.style.transform = "";
       b.style.transform = "";
+      resetCutout();
     };
   }, [hasBoth]);
 
@@ -146,7 +164,7 @@ export default function ChatLinks({ whatsappHref, viberHref }: ChatLinksProps) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
-          className="shrink-0"
+          className={`shrink-0 ${viberHref ? CUTOUT : ""}`}
         >
           <Image src="/images/whatsapp.svg" alt="whatsapp-icon" width={47} height={47} className={ICON} />
         </a>
@@ -154,7 +172,13 @@ export default function ChatLinks({ whatsappHref, viberHref }: ChatLinksProps) {
 
       {viberHref && (
         <a ref={vbRef} href={viberHref} aria-label="Chat on Viber" className="-ml-[9px] shrink-0">
-          <Image src="/images/viber.svg" alt="viber-icon" width={47} height={47} className={ICON} />
+        <Image
+          src="/images/viber.svg"
+          alt="viber-icon"
+          width={47}
+          height={47}
+          className={`${ICON} [clip-path:circle(42%)]`}
+        />       
         </a>
       )}
     </div>
