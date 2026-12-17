@@ -514,11 +514,27 @@ html[data-menu-closed] body::before {
   /* Trust bar: centred, dark on white */
   .banner__trust {
     align-items: center;
-    margin-top: 28px;
+    gap: 16px;
+    margin-top: 24px;
     padding-bottom: 0;
   }
 
+  /* Smaller badges so the search bar stays the focus. Sized by height so
+     both come out at a similar width (~120px). */
+  .banner__trust-img {
+    width: auto;
+  }
+
+  .banner__trust-img--rating {
+    height: 34px;
+  }
+
+  .banner__trust-img--certification {
+    height: 22px;
+  }
+
   .banner__divider {
+    height: 24px;
     background: rgb(0 0 0 / 0.12);
   }
 }
@@ -1021,8 +1037,10 @@ html[data-menu-closed] body::before {
   @apply flex h-full flex-col gap-8 rounded-[20px] bg-[#EDEDEF] p-6;
 }
 
+/* flex-1: fills the card's spare height so the divider and author line up
+   across cards when one quote is longer */
 .testimonials__content {
-  @apply flex flex-col gap-[30px];
+  @apply flex flex-1 flex-col gap-[30px];
 }
 
 .testimonials__top {
@@ -1544,7 +1562,7 @@ html[data-menu-closed] body::before {
 }
 
 .booking__eyebrow {
-  @apply text-trim text-xs font-semibold uppercase leading-[26px] text-body;
+  @apply text-trim text-[12px] font-semibold uppercase leading-[26px] text-body;
 }
 
 .booking__note {
@@ -1561,6 +1579,15 @@ html[data-menu-closed] body::before {
 
 .booking__amount-value {
   @apply font-secondary text-trim text-[44px] leading-[47px] tracking-[-1px] text-[#02458B];
+}
+
+/* Discount: struck original price stacked above the unit */
+.booking__amount-unit {
+  @apply flex flex-col gap-2;
+}
+
+.booking__amount-original {
+  @apply line-through;
 }
 
 .booking__contents {
@@ -2118,7 +2145,7 @@ html[data-menu-closed] body::before {
 }
 
 .faq__item {
-  @apply border-t border-black/10 py-6 last:border-b;
+  @apply border-t border-black/10 py-6 md:last:border-b;
 }
 
 .faq__trigger {

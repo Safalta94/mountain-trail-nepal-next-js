@@ -119,7 +119,7 @@ export function BannerSection({ hero = FALLBACK_HERO }: BannerSectionProps) {
               <TrustBadge
                 {...TRUST_BADGES.rating}
                 alt={`${rating.title} ${rating.subtitle}`}
-                className="banner__trust-img"
+                className="banner__trust-img banner__trust-img--rating"
               />
 
               <div className="banner__divider" aria-hidden="true" />
@@ -127,7 +127,7 @@ export function BannerSection({ hero = FALLBACK_HERO }: BannerSectionProps) {
               <TrustBadge
                 {...TRUST_BADGES.certification}
                 alt={`${certification.title} ${certification.subtitle}`}
-                className="banner__trust-img"
+                className="banner__trust-img banner__trust-img--certification"
               />
             </div>
           </Reveal>

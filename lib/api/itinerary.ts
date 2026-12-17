@@ -37,6 +37,8 @@ export type ItineraryOverview = {
 export type ItineraryBooking = {
   priceLabel: string;
   price: number;
+  /** When set (and lower than `price`), shown as the main price with `price` struck through. */
+  discountPrice?: number | null;
   priceUnit: string;
   travelersLabel: string;
   travelerOptions: {
@@ -200,6 +202,7 @@ const MOCK_ITINERARIES: Itinerary[] = [
     booking: {
       priceLabel: "Starting from",
       price: 290,
+      // discountPrice: 250,
       priceUnit: "USD / Person",
       travelersLabel: "Number of Travelers",
       travelerOptions: [

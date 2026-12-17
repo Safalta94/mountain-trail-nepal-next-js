@@ -83,8 +83,12 @@ interface BookingCardProps {
 export function BookingCard({ data = FALLBACK_BOOKING }: BookingCardProps) {
   const [selected, setSelected] = useState(data.travelerOptions[0]?.value ?? 1);
 
+  const hasDiscount =
+    data.discountPrice != null && data.discountPrice < data.price;
+  const price = hasDiscount ? data.discountPrice! : data.price;
+
   const option = data.travelerOptions.find((o) => o.value === selected);
-  const total = option?.total ?? data.price * selected;
+  const total = option?.total ?? price * selected;
 
   return (
     <>
@@ -94,8 +98,18 @@ export function BookingCard({ data = FALLBACK_BOOKING }: BookingCardProps) {
             <div className="booking__price">
               <p className="booking__eyebrow">{data.priceLabel}</p>
               <p className="booking__amount">
-                <span className="booking__amount-value">${data.price}</span>
-                <span className="booking__eyebrow">{data.priceUnit}</span>
+                <span className="booking__amount-value">${price}</span>
+                {hasDiscount ? (
+                  <span className="booking__amount-unit">
+                    <del className="booking__eyebrow booking__amount-original">
+                      <span className="sr-only">Original price </span>$
+                      {data.price}
+                    </del>
+                    <span className="booking__eyebrow">{data.priceUnit}</span>
+                  </span>
+                ) : (
+                  <span className="booking__eyebrow">{data.priceUnit}</span>
+                )}
               </p>
             </div>
 
@@ -205,7 +219,7 @@ export function BookingCard({ data = FALLBACK_BOOKING }: BookingCardProps) {
       <BookingCustom custom={data.custom} className="lg:hidden!" />
 
       <BookingBar
-        price={data.price}
+        price={price}
         currency={data.currency}
         reserveHref={data.reserve.href}
         inquireHref={data.inquire.href}
