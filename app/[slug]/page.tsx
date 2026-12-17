@@ -26,7 +26,7 @@ async function SlugContent({
     return <ServiceDetailTemplate service={content.data} />;
   }
 
-  return <ExperienceDetailTemplate experience={content.data} />;
+  return <ExperienceDetailTemplate trip={content.data} />;
 }
 
 function SlugSkeleton() {

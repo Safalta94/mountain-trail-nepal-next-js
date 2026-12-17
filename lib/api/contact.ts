@@ -1,6 +1,4 @@
-import { API_ENDPOINTS } from "./endpoints";
 import type { FaqPage } from "./faq";
-
 
 export type ContactDetail = {
   type: "email" | "phone" | "location";
@@ -15,7 +13,7 @@ export type ContactFormField = {
   type: "text" | "email" | "tel" | "date" | "select" | "textarea";
   placeholder?: string;
   required?: boolean;
-  half?: boolean; 
+  half?: boolean;
   options?: { label: string; value: string }[];
 };
 
@@ -40,34 +38,13 @@ export type ContactMap = {
   map_title: string;
 };
 
-export type FaqItem = {
-  question: string;
-  answer: string;
-};
-
 export type ContactPage = {
   hero?: ContactHero;
   map?: ContactMap;
   faq?: FaqPage;
 };
 
-const USE_MOCK_DATA = true;
-
+// Not in the CMS yet: the page shows its sample content until this returns data.
 export async function getContactPage(): Promise<ContactPage | null> {
-  if (USE_MOCK_DATA) return null;
-
-  try {
-    const response = await fetch(API_ENDPOINTS.contact, { cache: "no-store" });
-
-    if (!response.ok) return null;
-
-    const payload = (await response.json()) as {
-      success: boolean;
-      data: ContactPage;
-    };
-
-    return payload.success ? payload.data : null;
-  } catch {
-    return null;
-  }
+  return null;
 }

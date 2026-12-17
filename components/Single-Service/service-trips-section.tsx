@@ -22,7 +22,7 @@ const FALLBACK_TRIPS: ServiceTrips = {
       level_icon: "/images/services/footsteps.svg",
       tags: ["Boat Meditation", "Ayurvedic Meals"],
       price: 290,
-      href: "/yoga-meditation-retreat-ghandruk",
+      href: "/2-nights-3-days-yoga-meditation-retreat-in-ghandruk",
     },
     {
       title: "Yoga & Meditation Retreat in Ghandruk Village",
@@ -32,7 +32,7 @@ const FALLBACK_TRIPS: ServiceTrips = {
       level_icon: "/images/services/footsteps.svg",
       tags: ["Boat Meditation", "Ayurvedic Meals"],
       price: 290,
-      href: "/yoga-meditation-retreat-ghandruk",
+      href: "/2-nights-3-days-yoga-meditation-retreat-in-ghandruk",
     },
     {
       title: "Yoga & Meditation Retreat in Ghandruk Village",
@@ -42,7 +42,7 @@ const FALLBACK_TRIPS: ServiceTrips = {
       level_icon: "/images/services/footsteps.svg",
       tags: ["Boat Meditation", "Ayurvedic Meals"],
       price: 290,
-      href: "/yoga-meditation-retreat-ghandruk",
+      href: "/2-nights-3-days-yoga-meditation-retreat-in-ghandruk",
     },
     {
       title: "Yoga & Meditation Retreat in Ghandruk Village",
@@ -52,7 +52,7 @@ const FALLBACK_TRIPS: ServiceTrips = {
       level_icon: "/images/services/footsteps.svg",
       tags: ["Boat Meditation", "Ayurvedic Meals"],
       price: 290,
-      href: "/yoga-meditation-retreat-ghandruk",
+      href: "/2-nights-3-days-yoga-meditation-retreat-in-ghandruk",
     },
     {
       title: "Yoga & Meditation Retreat in Ghandruk Village",
@@ -62,7 +62,7 @@ const FALLBACK_TRIPS: ServiceTrips = {
       level_icon: "/images/services/footsteps.svg",
       tags: ["Boat Meditation", "Ayurvedic Meals"],
       price: 290,
-      href: "/yoga-meditation-retreat-ghandruk",
+      href: "/2-nights-3-days-yoga-meditation-retreat-in-ghandruk",
     },
     {
       title: "Yoga & Meditation Retreat in Ghandruk Village",
@@ -72,7 +72,7 @@ const FALLBACK_TRIPS: ServiceTrips = {
       level_icon: "/images/services/footsteps.svg",
       tags: ["Boat Meditation", "Ayurvedic Meals"],
       price: 290,
-      href: "/yoga-meditation-retreat-ghandruk",
+      href: "/2-nights-3-days-yoga-meditation-retreat-in-ghandruk",
     },
   ],
 };

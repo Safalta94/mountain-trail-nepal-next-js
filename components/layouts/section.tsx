@@ -1,3 +1,4 @@
+
 import { cn } from "@/lib/utils";
 import { LettersSlideUp } from "@/components/ui/letters-slide-up";
 import { Reveal } from "@/components/ui/reveal";
@@ -7,6 +8,7 @@ type SectionProps = {
   id?: string;
   className?: string;
   containerClassName?: string;
+  "aria-label"?: string;
   children: React.ReactNode;
 };
 
@@ -15,10 +17,17 @@ export function Section({
   containerClassName,
   children,
   id,
+  "aria-label": ariaLabel,
 }: SectionProps) {
   return (
-    <section id={id} className={cn("md:py-20", className)}>
-      <div className={cn("container", containerClassName)}>{children}</div>
+    <section
+      id={id}
+      aria-label={ariaLabel}
+      className={cn("md:py-20", className)}
+    >
+      <div className={cn("container", containerClassName)}>
+        {children}
+      </div>
     </section>
   );
 }
@@ -68,7 +77,7 @@ export function SectionHeading({
         <Reveal>
           <span
             className={cn(
-              "text-trim mb-3 block font-primary text-[10px] font-semibold uppercase leading-5 tracking-[1.5px] text-body md:mb-5 md:text-[11px] md:leading-7 md:tracking-[2px]",
+              "text-trim mb-2 block font-primary text-[10px] font-semibold uppercase leading-5 tracking-[1.5px] text-body md:mb-3 md:text-[11px] md:leading-7 md:tracking-[2px]",
               textClassName,
             )}
           >
@@ -86,12 +95,14 @@ export function SectionHeading({
           titleClassName,
         )}
       >
-      {lines.map((line, i) => (
-        <Fragment key={i}>
-          {i > 0 ? " " : null}
-          <span className={inlineTitle ? undefined : "block"}>{line}</span>
-        </Fragment>
-      ))}
+        {lines.map((line, i) => (
+          <Fragment key={i}>
+            {i > 0 ? " " : null}
+            <span className={inlineTitle ? undefined : "block"}>
+              {line}
+            </span>
+          </Fragment>
+        ))}
       </LettersSlideUp>
 
       {description ? (
@@ -103,7 +114,11 @@ export function SectionHeading({
               descriptionClassName,
             )}
           >
-            {description}
+            <span
+              dangerouslySetInnerHTML={{
+                __html: description,
+              }}
+            />
           </p>
         </Reveal>
       ) : null}

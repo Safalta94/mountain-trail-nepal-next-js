@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 
 interface BookingBarProps {
   price: number;
-  currency: string;
   reserveHref: string;
   inquireHref?: string; // leave out for a single-button bar
   reserveLabel?: string;
@@ -14,7 +13,6 @@ interface BookingBarProps {
 
 export function BookingBar({
   price,
-  currency,
   reserveHref,
   inquireHref,
   reserveLabel = "Reserve",
@@ -45,9 +43,9 @@ export function BookingBar({
     <div className="booking-bar" data-show={show} inert={!show}>
       <p className="booking-bar__price">
         <span className="booking-bar__amount">
-          {currency} {price.toLocaleString("en-US")}
+          {price ? `USD ${price.toLocaleString("en-US")}` : "Price on request"}
         </span>
-        <span className="booking-bar__unit">{unit}</span>
+        {price > 0 && <span className="booking-bar__unit">{unit}</span>}
       </p>
 
       <div

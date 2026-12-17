@@ -1,4 +1,3 @@
-import { API_ENDPOINTS } from "./endpoints";
 import type { HomepageCta, HomepageTestimonials } from "./homepage";
 
 export type ServiceHero = {
@@ -69,8 +68,6 @@ export type Service = {
   testimonials?: ServiceTestimonials;
 };
 
-const USE_MOCK_DATA = true;
-
 const MOCK_SERVICES: Service[] = [
   {
     slug: "day-hikes-nature-walks",
@@ -105,47 +102,9 @@ const MOCK_SERVICES: Service[] = [
 ];
 
 export async function getServiceBySlug(slug: string): Promise<Service | null> {
-  if (USE_MOCK_DATA) {
-    return MOCK_SERVICES.find((item) => item.slug === slug) ?? null;
-  }
-
-  try {
-    const response = await fetch(`${API_ENDPOINTS.services}/${slug}`, {
-      cache: "no-store",
-    });
-
-    if (!response.ok) return null;
-
-    const payload = (await response.json()) as {
-      success: boolean;
-      data: Service;
-    };
-
-    return payload.success ? payload.data : null;
-  } catch {
-    return null;
-  }
+  return MOCK_SERVICES.find((item) => item.slug === slug) ?? null;
 }
 
 export async function getAllServiceSlugs(): Promise<string[]> {
-  if (USE_MOCK_DATA) {
-    return MOCK_SERVICES.map((item) => item.slug);
-  }
-
-  try {
-    const response = await fetch(API_ENDPOINTS.services, {
-      cache: "no-store",
-    });
-
-    if (!response.ok) return [];
-
-    const payload = (await response.json()) as {
-      success: boolean;
-      data: Service[];
-    };
-
-    return payload.success ? payload.data.map((item) => item.slug) : [];
-  } catch {
-    return [];
-  }
+  return MOCK_SERVICES.map((item) => item.slug);
 }

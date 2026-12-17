@@ -5,45 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { NewsletterForm } from "@/components/ui/newsletter-form";
 import { SectionHeading } from "@/components/layouts/section";
+import { getHomepageData } from "@/lib/api/homepage";
+import { getLink } from "@/lib/utils";
 import FooterBackground from "@/modules/shared/components/homepage/footer-background";
 
-type SocialPlatform = "facebook" | "instagram" | "youtube" | "x";
-
-type FooterColumn = {
-  title: string;
-  links: { label: string; href: string }[];
-};
-
-type SiteFooterSettings = {
-  background_image: string | null;
-  background_video: string | null;
-  eyebrow: string;
-  title: string | string[];
-  description: string;
-  newsletter_title: string;
-  social_links: Partial<Record<SocialPlatform, string | null>>;
-  columns: FooterColumn[];
-  copyright_html: string | null;
-};
-
-const FALLBACK_IMAGE = "/images/footer-bg.jpg";
-const FALLBACK_VIDEO = "/images/footer-bg.mp4";
-const FALLBACK_EYEBROW = "Your next journey starts here";
-const FALLBACK_TITLE = ["Find your way to", "a more meaningful experience"];
-const FALLBACK_DESCRIPTION =
-  "Whether you're looking for a peaceful retreat, a refreshing hike, or a journey through Nepal's beautiful landscapes and culture, we're here to help you plan it.";
-const FALLBACK_NEWSLETTER_TITLE = "Get exclusive updates and adventures.";
-const FALLBACK_SOCIAL_LINKS: Partial<Record<SocialPlatform, string | null>> = {
-  facebook: "#",
-  instagram: "#",
-  youtube: "#",
-  x: "#",
-};
-
-const FALLBACK_COPYRIGHT_HTML = `<p>&copy; {{year}} Mountain Trail. All Rights Reserved.</p>
-<p>Designed &amp; Developed by: <a href="https://www.genesiswtech.com/" target="_blank" rel="noopener noreferrer">Genesis Web Technology</a></p>`;
-
-const FALLBACK_COLUMNS: FooterColumn[] = [
+const FOOTER_COLUMNS = [
   {
     title: "Explore",
     links: [
@@ -66,8 +32,8 @@ const FALLBACK_COLUMNS: FooterColumn[] = [
     title: "About Us",
     links: [
       { label: "Our Story", href: "/about-us/our-story" },
-      { label: "Our Team", href: "/about-us/team" },
-      { label: "Why Choose Us", href: "/about-us/why-choose-us" },
+      { label: "Our Team", href: "/team" },
+      { label: "Why Choose Us", href: "/why-choose-us" },
       { label: "Contact", href: "/contact" },
     ],
   },
@@ -87,10 +53,11 @@ const LEGAL_LINKS = [
   { label: "Terms & Conditions", href: "/terms-and-conditions" },
 ];
 
-const SOCIAL_ICONS: { key: SocialPlatform; label: string; icon: ReactNode }[] = [
+// TODO: replace each "#" with the real profile URL
+const SOCIAL_LINKS: { label: string; href: string; icon: ReactNode }[] = [
   {
-    key: "facebook",
     label: "Facebook",
+    href: "#",
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
@@ -98,8 +65,8 @@ const SOCIAL_ICONS: { key: SocialPlatform; label: string; icon: ReactNode }[] = 
     ),
   },
   {
-    key: "instagram",
     label: "Instagram",
+    href: "#",
     icon: (
       <svg
         width="22"
@@ -119,8 +86,8 @@ const SOCIAL_ICONS: { key: SocialPlatform; label: string; icon: ReactNode }[] = 
     ),
   },
   {
-    key: "youtube",
     label: "YouTube",
+    href: "#",
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M21.6 7.2a2.5 2.5 0 0 0-1.75-1.77C18.3 5 12 5 12 5s-6.3 0-7.85.43A2.5 2.5 0 0 0 2.4 7.2C2 8.76 2 12 2 12s0 3.24.4 4.8a2.5 2.5 0 0 0 1.75 1.77C5.7 19 12 19 12 19s6.3 0 7.85-.43a2.5 2.5 0 0 0 1.75-1.77C22 15.24 22 12 22 12s0-3.24-.4-4.8zM10 15V9l5.2 3-5.2 3z" />
@@ -128,8 +95,8 @@ const SOCIAL_ICONS: { key: SocialPlatform; label: string; icon: ReactNode }[] = 
     ),
   },
   {
-    key: "x",
     label: "X (Twitter)",
+    href: "#",
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -138,84 +105,70 @@ const SOCIAL_ICONS: { key: SocialPlatform; label: string; icon: ReactNode }[] = 
   },
 ];
 
-async function getFooterSettings(): Promise<Partial<SiteFooterSettings> | null> {
-  return null;
-}
-
-async function getCurrentYear() {
-  "use cache";
-  cacheLife("hours");
-  return new Date().getFullYear();
-}
-
 export async function SiteFooter() {
-  const [settings, year] = await Promise.all([
-    getFooterSettings(),
-    getCurrentYear(),
-  ]);
+  "use cache";
+  cacheLife("minutes"); 
 
-  const image = settings?.background_image || FALLBACK_IMAGE;
-  const video = settings?.background_video ?? FALLBACK_VIDEO;
-  const eyebrow = settings?.eyebrow ?? FALLBACK_EYEBROW;
-  const title = settings?.title ?? FALLBACK_TITLE;
-  const description = settings?.description ?? FALLBACK_DESCRIPTION;
-  const newsletterTitle = settings?.newsletter_title ?? FALLBACK_NEWSLETTER_TITLE;
-  const socialLinks = settings?.social_links ?? FALLBACK_SOCIAL_LINKS;
-  const columns = settings?.columns?.length ? settings.columns : FALLBACK_COLUMNS;
-  const copyrightHtml = (
-    settings?.copyright_html || FALLBACK_COPYRIGHT_HTML
-  ).replaceAll("{{year}}", String(year));
+  const homepage = await getHomepageData().catch(() => null);
+  const cta = homepage?.cta_section;
 
   return (
     <footer id="footer" className="footer__section">
-      <FooterBackground video={video || undefined} image={image} />
-
+      <FooterBackground
+        video="/images/footer-bg.mp4"
+        image="/images/footer-bg.jpg"
+      />
 
       <div className="container footer__container">
-        <Reveal>
-          <div className="footer__hero">
-            <SectionHeading
-              eyebrow={eyebrow}
-              title={title}
-              description={description}
-              className="!mb-0"
-              textClassName="!text-white"
-            />
+        {cta && (
+          <Reveal>
+            <div className="footer__hero">
+              <SectionHeading
+                eyebrow={cta.mini_title}
+                title={cta.main_title}
+                description={cta.short_content}
+                className="!mb-0"
+                textClassName="!text-white"
+              />
 
-            <div className="footer__actions">
-              <Button href="/plan-my-journey">Plan My Journey</Button>
-              <Button href="/contact" variant="outline" hideIcon>
-                Talk to Our Team
-              </Button>
+              <div className="footer__actions">
+                <Button href={getLink(cta.click_link_1, "/plan-my-journey")}>
+                  {cta.button_text_1}
+                </Button>
+                <Button
+                  href={getLink(cta.click_link_2, "/contact")}
+                  variant="outline"
+                  hideIcon
+                >
+                  {cta.button_text_2}
+                </Button>
+              </div>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        )}
 
         <Reveal delay={150}>
           <div className="footer__newsletter">
             <div className="footer__follow">
               <p className="footer__label">Follow us for updates</p>
               <ul className="footer__socials">
-                {SOCIAL_ICONS.map(({ key, label, icon }) => {
-                  const href = socialLinks[key];
-                  return href ? (
-                    <li key={key}>
-                      <a
-                        href={href}
-                        aria-label={label}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {icon}
-                      </a>
-                    </li>
-                  ) : null;
-                })}
+                {SOCIAL_LINKS.map(({ label, href, icon }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      aria-label={label}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {icon}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
 
             <div className="footer__subscribe">
-              <h3>{newsletterTitle}</h3>
+              <h3>Get exclusive updates and adventures.</h3>
               <div className="footer__subscribe-form">
                 <NewsletterForm placeholder="Email" buttonLabel="Subscribe" />
                 <p>
@@ -229,7 +182,7 @@ export async function SiteFooter() {
 
         <Reveal delay={250}>
           <nav className="footer__nav" aria-label="Footer">
-            {columns.map((column) => (
+            {FOOTER_COLUMNS.map((column) => (
               <div key={column.title} className="footer__col">
                 <p className="footer__label">{column.title}</p>
                 <ul>
@@ -258,10 +211,22 @@ export async function SiteFooter() {
           </nav>
 
           <div className="footer__bottom">
-            <div
-              className="footer__copyright"
-              dangerouslySetInnerHTML={{ __html: copyrightHtml }}
-            />
+            <div className="footer__copyright">
+              <p>
+                &copy; {new Date().getFullYear()} Mountain Trail. All Rights
+                Reserved.
+              </p>
+              <p>
+                Designed &amp; Developed by:{" "}
+                <a
+                  href="https://www.genesiswtech.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Genesis Web Technology
+                </a>
+              </p>
+            </div>
 
             <ul className="footer__legal">
               {LEGAL_LINKS.map((l) => (

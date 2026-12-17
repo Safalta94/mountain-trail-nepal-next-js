@@ -1,4 +1,3 @@
-import { API_ENDPOINTS } from "./endpoints";
 import type { HomepageCta } from "./homepage";
 
 export type ResponsibleTourismHero = {
@@ -23,6 +22,7 @@ export type ResponsibleTourismValues = {
     description: string;
     image: string;
     image_alt: string;
+    href?: string;
   }[];
 };
 
@@ -59,25 +59,7 @@ export type ResponsibleTourismPage = {
   traveler?: ResponsibleTourismTraveler;
 };
 
-const USE_MOCK_DATA = true;
-
+// Not in the CMS yet: the page shows its sample content until this returns data.
 export async function getResponsibleTourismPageData(): Promise<ResponsibleTourismPage | null> {
-  if (USE_MOCK_DATA) return null;
-
-  try {
-    const response = await fetch(API_ENDPOINTS.responsibleTourism, {
-      cache: "no-store",
-    });
-
-    if (!response.ok) return null;
-
-    const payload = (await response.json()) as {
-      success: boolean;
-      data: ResponsibleTourismPage;
-    };
-
-    return payload.success ? payload.data : null;
-  } catch {
-    return null;
-  }
+  return null;
 }

@@ -7,16 +7,16 @@ interface BlogDetailTemplateProps {
   blog: Blog;
 }
 
-export default async function BlogDetailTemplate({
+export default function BlogDetailTemplate({
   blog,
 }: BlogDetailTemplateProps) {
   return (
     <>
-      <SingleBlogHero hero={blog.hero} />
-       {blog.content && (
+      {blog.hero && <SingleBlogHero hero={blog.hero} />}
+      {blog.content && (
         <SingleBlogContent title={blog.title} content={blog.content} />
       )}
-       {blog.related && <SingleBlogRelated related={blog.related} />}
+      {blog.related && <SingleBlogRelated related={blog.related} />}
     </>
   );
 }

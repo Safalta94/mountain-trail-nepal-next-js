@@ -8,8 +8,6 @@ import type { NavItem } from "@/lib/types/navigation";
 import { MegaMenuCloser } from "@/modules/shared/site-header/mega-menu-closer";
 import { Suspense } from "react";
 
-
-
 const EXPERIENCE_CHILDREN: NavItem[] = [
   { group: "Nature", label: "Day Hikes & Nature Walks", href: "/day-hikes-nature-walks" },
   { group: "Nature", label: "Nature Experiences", href: "/nature-cultural-experiences" },
@@ -25,7 +23,7 @@ const EXPERIENCE_CHILDREN: NavItem[] = [
 ];
 
 const DESTINATION_CHILDREN: NavItem[] = [
-  { group: "Popular Places", label: "Kathmandu", href: "/yoga-meditation-retreat-ghandruk" },
+  { group: "Popular Places", label: "Kathmandu", href: "/2-nights-3-days-yoga-meditation-retreat-in-ghandruk" },
   { group: "Popular Places", label: "Pokhara", href: "/destinations/pokhara" },
   { group: "Popular Places", label: "Chitwan", href: "/destinations/chitwan" },
   { group: "Popular Places", label: "Bhaktapur", href: "/destinations/bhaktapur" },
@@ -45,11 +43,11 @@ const ABOUT_CHILDREN: NavItem[] = [
   { group: "Our Story", label: "Our Story", href: "/about-us/our-story" },
   { group: "Our Story", label: "Our Philosophy", href: "/about-us/our-story" },
   { group: "Our Story", label: "Mission & Vision", href: "/about-us/our-story" },
-  { group: "Our Story", label: "Our Approach", href: "/about-us/why-choose-us" },
+  { group: "Our Story", label: "Our Approach", href: "/why-choose-us" },
 
-  { group: "Our People", label: "Our People", href: "/about-us/team" },
+  { group: "Our People", label: "Our People", href: "/team" },
   { group: "Our People", label: "Meet Our Team", href: "/team" },
-  { group: "Our People", label: "Our Yoga Experts", href: "/about-us/team" },
+  { group: "Our People", label: "Our Yoga Experts", href: "/team" },
 
   { group: "Our Values", label: "Why Choose Us", href: "/why-choose-us" },
   { group: "Our Values", label: "Responsible Tourism", href: "/responsible-tourism" },
@@ -57,25 +55,17 @@ const ABOUT_CHILDREN: NavItem[] = [
   { group: "Our Values", label: "Our Journal", href: "/blogs" },
 ];
 
-const MENUS: Record<string, { children: NavItem[]; menuColWidth?: number }> = {
+const MENUS: Record<string, { children: NavItem[]; menuColWidth: number }> = {
   experiences: { children: EXPERIENCE_CHILDREN, menuColWidth: 250 },
   destinations: { children: DESTINATION_CHILDREN, menuColWidth: 140 },
   "about us": { children: ABOUT_CHILDREN, menuColWidth: 180 },
 };
 
-const FALLBACK_NAVIGATION: NavItem[] = [
-  { label: "Experiences", href: "/experiences" },
-  { label: "Destinations", href: "/destinations" },
-  { label: "About Us", href: "/about-us/our-story" },
-  { label: "Journal", href: "/blogs" },
-  { label: "Contact", href: "/contact" },
-];
-
 interface SiteHeaderProps {
-  navigation?: NavItem[];
-  logo?: { url: string; alt: string } | null;
-  whatsappHref?: string | null;
-  viberHref?: string | null;
+  navigation: NavItem[];
+  logo: { url: string; alt: string } | false;
+  whatsappHref: string | null;
+  viberHref: string | null;
 }
 
 export function SiteHeader({
@@ -84,12 +74,11 @@ export function SiteHeader({
   whatsappHref,
   viberHref,
 }: SiteHeaderProps) {
-  const base = navigation?.length ? navigation : FALLBACK_NAVIGATION;
-
-  const items: NavItem[] = base.map((item) => {
-    const menu = MENUS[item.label.trim().toLowerCase()];
-    return menu && !item.children?.length ? { ...item, ...menu } : item;
-  });
+  // Add the dropdown links to the menu items that have one
+  const items: NavItem[] = navigation.map((item) => ({
+    ...item,
+    ...MENUS[item.label.trim().toLowerCase()],
+  }));
 
   const logoLink = (
     <Link href="/" className="block shrink-0">
@@ -110,11 +99,11 @@ export function SiteHeader({
 
   return (
     <StickyHeaderShell>
-    <Suspense fallback={null}>
-      <MegaMenuCloser />
-    </Suspense>
-    <HeaderDesktop items={items} logo={logoLink} chat={chat} />
-    <HeaderMobile items={items} logo={logoLink} chat={chat} />
-  </StickyHeaderShell>
+      <Suspense fallback={null}>
+        <MegaMenuCloser />
+      </Suspense>
+      <HeaderDesktop items={items} logo={logoLink} chat={chat} />
+      <HeaderMobile items={items} logo={logoLink} chat={chat} />
+    </StickyHeaderShell>
   );
 }

@@ -1,4 +1,3 @@
-import { API_ENDPOINTS } from "./endpoints";
 import type { HomepageCta } from "./homepage";
 
 export type BlogHero = {
@@ -46,23 +45,7 @@ export type BlogPage = {
   articles?: BlogArticles;
 };
 
-const USE_MOCK_DATA = true;
-
+// Not in the CMS yet: the page shows its sample content until this returns data.
 export async function getBlogPageData(): Promise<BlogPage | null> {
-  if (USE_MOCK_DATA) return null;
-
-  try {
-    const response = await fetch(API_ENDPOINTS.blog, { cache: "no-store" });
-
-    if (!response.ok) return null;
-
-    const payload = (await response.json()) as {
-      success: boolean;
-      data: BlogPage;
-    };
-
-    return payload.success ? payload.data : null;
-  } catch {
-    return null;
-  }
+  return null;
 }

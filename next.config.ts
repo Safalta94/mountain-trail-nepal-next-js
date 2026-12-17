@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    // CMS-hosted images (homepage icons, banners, etc.)
+    remotePatterns: [new URL("https://cms.mountaintrailnepal.com/wp-content/uploads/**")],
+  },
   experimental: {
     agentFeedback: true,
   },

@@ -5,53 +5,10 @@ import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
 import { Section, SectionHeading } from "@/components/layouts/section";
 import { Reveal } from "@/components/ui/reveal";
-import type { HomepageTestimonials } from "@/lib/api/homepage";
+import type { HomepageTestimonials, Testimonial } from "@/lib/api/homepage";
 
 const STAR_ICON = "/images/star.svg";
 const QUOTE_ICON = "/images/quote.svg";
-
-const FALLBACK_TESTIMONIALS: HomepageTestimonials = {
-  eyebrow: "Stories from our travelers",
-  title: ["Every journey has a story"],
-  description:
-    "Hear from travelers who have experienced Nepal through our nature, wellness, and adventure journeys.",
-  items: [
-    {
-      quote:
-        "The hiking experience was incredible! Beautiful mountain views, friendly local guides, and a perfectly organized journey. It was exactly the peaceful escape I needed.",
-      rating: 4.5,
-      name: "Daniel Wilson",
-      location: "United Kingdom · Yoga & Wellness Retreat",
-      avatar: "/images/testimonials/avatar-1.jpg",
-    },
-    {
-      quote:
-        "The hiking experience was incredible! Beautiful mountain views, friendly local guides, and a perfectly organized journey. It was exactly the peaceful escape I needed.",
-      rating: 4.5,
-      name: "Daniel Wilson",
-      location: "United Kingdom · Yoga & Wellness Retreat",
-      avatar: "/images/testimonials/avatar-2.jpg",
-    },
-    {
-      quote:
-        "The hiking experience was incredible! Beautiful mountain views, friendly local guides, and a perfectly organized journey. It was exactly the peaceful escape I needed.",
-      rating: 4.5,
-      name: "Daniel Wilson",
-      location: "United Kingdom · Yoga & Wellness Retreat",
-      avatar: "/images/testimonials/avatar-3.jpg",
-    },
-    {
-      quote:
-        "The hiking experience was incredible! Beautiful mountain views, friendly local guides, and a perfectly organized journey. It was exactly the peaceful escape I needed.",
-      rating: 4.5,
-      name: "Daniel Wilson",
-      location: "United Kingdom · Yoga & Wellness Retreat",
-      avatar: "/images/testimonials/avatar-1.jpg",
-    },
-  ],
-};
-
-type Testimonial = HomepageTestimonials["items"][number];
 
 function ArrowIcon({ direction }: { direction: "left" | "right" }) {
   return (
@@ -102,7 +59,7 @@ function TestimonialCard({ item }: { item: Testimonial }) {
     <article className="testimonials__card">
       <div className="testimonials__content">
         <div className="testimonials__top">
-          <Stars rating={item.rating} />
+          <Stars rating={item.review_star} />
           <div className="testimonials__quote-icon">
             <Image
               src={QUOTE_ICON}
@@ -118,23 +75,29 @@ function TestimonialCard({ item }: { item: Testimonial }) {
             />
           </div>
         </div>
-        <p className="testimonials__quote">&ldquo;{item.quote}&rdquo;</p>
+        {/* Content comes from WordPress as HTML, already in quote marks */}
+        <div
+          className="testimonials__quote"
+          dangerouslySetInnerHTML={{ __html: item.content }}
+        />
       </div>
 
       <div className="testimonials__divider" aria-hidden="true" />
 
       <div className="testimonials__author">
         <div className="testimonials__avatar">
-          <Image
-            src={item.avatar}
-            alt={`Portrait of ${item.name}`}
-            fill
-            sizes="44px"
-          />
+          {item.featured_image && (
+            <Image
+              src={item.featured_image}
+              alt={`Portrait of ${item.title}`}
+              fill
+              sizes="44px"
+            />
+          )}
         </div>
         <div className="testimonials__author-text">
-          <p>{item.name}</p>
-          <p>{item.location}</p>
+          <p>{item.title}</p>
+          <p>{item.address}</p>
         </div>
       </div>
     </article>
@@ -142,14 +105,14 @@ function TestimonialCard({ item }: { item: Testimonial }) {
 }
 
 interface TestimonialsSectionProps {
-  testimonials?: HomepageTestimonials;
+  data?: HomepageTestimonials;
   className?: string;
   /** "carousel" = heading + slider (default). "grid" = no heading, all cards in a 3-column grid. */
   variant?: "carousel" | "grid";
 }
 
 export function TestimonialsSection({
-  testimonials = FALLBACK_TESTIMONIALS,
+  data,
   className,
   variant = "carousel",
 }: TestimonialsSectionProps) {
@@ -165,24 +128,28 @@ export function TestimonialsSection({
     setCanNext(api.canScrollNext());
   }, []);
 
- useEffect(() => {
-  if (!emblaApi) return;
-  onSelect(emblaApi); 
-  emblaApi.on("select", onSelect).on("reInit", onSelect);
-  return () => {
-    emblaApi.off("select", onSelect).off("reInit", onSelect);
-  };
-}, [emblaApi, onSelect]);
+  useEffect(() => {
+    if (!emblaApi) return;
+    onSelect(emblaApi);
+    emblaApi.on("select", onSelect).on("reInit", onSelect);
+    return () => {
+      emblaApi.off("select", onSelect).off("reInit", onSelect);
+    };
+  }, [emblaApi, onSelect]);
+
+  const items = data?.testimonials || [];
+
+  if (!data || !items.length) return null;
 
   if (variant === "grid") {
     return (
       <Section id="testimonials" className={className}>
         <Reveal>
-           <div className="grid grid-cols-1 gap-6 grid-centered-3">
-              {testimonials.items.map((item, i) => (
-                <TestimonialCard key={`${item.name}-${i}`} item={item} />
-              ))}
-            </div>
+          <div className="grid grid-cols-1 gap-6 grid-centered-3">
+            {items.map((item) => (
+              <TestimonialCard key={item.id} item={item} />
+            ))}
+          </div>
         </Reveal>
       </Section>
     );
@@ -192,17 +159,17 @@ export function TestimonialsSection({
     <Section id="testimonials" className={className}>
       <Reveal>
         <SectionHeading
-          eyebrow={testimonials.eyebrow}
-          title={testimonials.title}
-          description={testimonials.description}
+          eyebrow={data.mini_title}
+          title={data.main_title}
+          description={data.short_content}
         />
       </Reveal>
 
       <Reveal>
         <div className="testimonials__viewport" ref={emblaRef}>
           <div className="testimonials__track">
-            {testimonials.items.map((item, i) => (
-              <div key={`${item.name}-${i}`} className="testimonials__slide">
+            {items.map((item) => (
+              <div key={item.id} className="testimonials__slide">
                 <TestimonialCard item={item} />
               </div>
             ))}

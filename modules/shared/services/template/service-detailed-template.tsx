@@ -25,18 +25,17 @@ export default async function ServiceDetailTemplate({
       <ServiceActivitiesSection activities={service.activities} />
       <ServiceGuidesSection guides={service.guides} />
       <TestimonialsSection
-        testimonials={service.testimonials ?? homepage?.testimonials}
+        data={service.testimonials ?? homepage.testimonials_section}
         className="md:pt-0!"
       />
 
       {/* Mobile / tablet sticky bar */}
       <BookingBar
-  price={290}
-  currency="USD"
-  unit="from / person"
-  reserveHref="#details"
-  reserveLabel="VIEW DETAILS "
-/>
+        price={290}
+        unit="from / person"
+        reserveHref="#details"
+        reserveLabel="VIEW DETAILS "
+      />
     </>
   );
 }

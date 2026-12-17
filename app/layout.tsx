@@ -49,19 +49,18 @@ export const metadata: Metadata = {
   },
 };
 
-
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-    const header = await getHeaderData();
+  const header = await getHeaderData();
 
   return (
     <html lang="en" className={`${geist.variable} h-full antialiased`}>
       <body className="font-primary">
         <ScrollToTopOnReload />
         <SiteHeader
-          navigation={mapHeaderMenu(header?.menu)}
-          logo={header?.header_logo || null}
-          whatsappHref={getWhatsappHref(header?.whatsapp_number)}
-          viberHref={getViberHref(header?.viber_number)}
+          navigation={mapHeaderMenu(header.menu)}
+          logo={header.header_logo}
+          whatsappHref={getWhatsappHref(header.whatsapp_number)}
+          viberHref={getViberHref(header.viber_number)}
         />
         {children}
         <SiteFooter />

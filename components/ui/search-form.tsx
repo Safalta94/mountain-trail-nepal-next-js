@@ -1,44 +1,26 @@
-
 import Image from "next/image";
-import { cn } from "@/lib/utils";
 import { RotatingPlaceholder } from "@/components/ui/rotating-placeholder";
 
-type SearchFormProps = {
-  placeholder: string;
-  prefix?: string;
-  placeholders?: string[];
-  interval?: number;
-  action?: string;
-  name?: string;
-  className?: string;
-};
+const PREFIX = "Find";
+const ROTATE_SECONDS = 3;
 
-export function SearchForm({
-  placeholder,
-  prefix = "Find",
-  placeholders,
-  interval = 3,
-  action = "/experiences",
-  name = "q",
-  className,
-}: SearchFormProps) {
-  const items = placeholders?.length ? placeholders : [placeholder];
+interface SearchFormProps {
+  placeholders: string[];
+}
 
+export function SearchForm({ placeholders }: SearchFormProps) {
   return (
     <form
-      action={action}
+      action="/experiences"
       method="get"
       role="search"
-      className={cn(
-        "flex h-[51px] w-full items-center rounded-[61px] bg-white/10 px-[18px] backdrop-blur-[27px] backdrop-saturate-150 backdrop-contrast-[105%] shadow-[inset_1px_1px_0_#ffffffff,inset_-1px_-1px_0_#ffffff9c] mx-auto mt-10 max-w-[598px]",
-        className,
-      )}
+      className="flex h-[51px] w-full items-center rounded-[61px] bg-white/10 px-[18px] backdrop-blur-[27px] backdrop-saturate-150 backdrop-contrast-[105%] shadow-[inset_1px_1px_0_#ffffffff,inset_-1px_-1px_0_#ffffff9c] mx-auto mt-10 max-w-[598px]"
     >
       <div className="relative flex h-full min-w-0 flex-1 items-center">
         <input
           type="search"
-          name={name}
-          aria-label={`${prefix} ${items[0]}`}
+          name="q"
+          aria-label={`${PREFIX} ${placeholders[0]}`}
           placeholder=" "
           autoComplete="off"
           className="peer h-full w-full min-w-0 appearance-none bg-transparent text-left font-primary text-base font-normal leading-4 tracking-[-0.32px] text-white outline-none max-[459px]:text-xs [&::-webkit-search-cancel-button]:hidden"
@@ -48,12 +30,12 @@ export function SearchForm({
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 left-0 right-0 flex items-center gap-[0.3em] font-primary text-base font-normal tracking-[-0.32px] text-white max-[459px]:text-xs peer-focus:opacity-0 peer-not-placeholder-shown:opacity-0"
         >
-          <span className="shrink-0">{prefix}</span>
+          <span className="shrink-0">{PREFIX}</span>
 
           <div className="relative h-full min-w-0 flex-1">
             <RotatingPlaceholder
-              items={items}
-              interval={interval}
+              items={placeholders}
+              interval={ROTATE_SECONDS}
               className="left-0 right-0"
             />
           </div>

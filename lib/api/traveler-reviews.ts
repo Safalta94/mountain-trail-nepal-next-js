@@ -1,4 +1,4 @@
-import type { HomepageCta, HomepageTestimonials } from "./homepage";
+import type { HomepageCta } from "./homepage";
 
 export type TravelerReviewsHero = {
   title: string[];
@@ -9,14 +9,3 @@ export type TravelerReviewsHero = {
   video?: string;
   stats: { value: string; label: string; caption: string }[];
 };
-
-export type TravelerReview = HomepageTestimonials["items"][number];
-
-export type TravelerReviewsPage = {
-  hero?: TravelerReviewsHero;
-  reviews?: TravelerReview[];
-};
-
-export async function getTravelerReviewsPage(): Promise<TravelerReviewsPage | null> {
-  return null;
-}

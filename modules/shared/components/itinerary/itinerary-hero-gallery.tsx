@@ -5,10 +5,9 @@ import Image from "next/image";
 import { Fancybox } from "@fancyapps/ui/dist/fancybox/";
 import "@fancyapps/ui/dist/fancybox/fancybox.css";
 import { Reveal } from "@/components/ui/reveal";
-import type { ItineraryHero } from "@/lib/api/itinerary";
 
 interface ItineraryHeroGalleryProps {
-  images: ItineraryHero["images"];
+  images: { src: string; alt: string }[];
 }
 
 export function ItineraryHeroGallery({ images }: ItineraryHeroGalleryProps) {

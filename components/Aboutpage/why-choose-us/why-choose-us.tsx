@@ -16,6 +16,24 @@ const FALLBACK_HERO: AboutHero = {
   image_alt: "Hiker walking along a pine forest trail",
 };
 
+const QUOTE =
+  "<p>“The hiking experience was incredible! Beautiful mountain views, friendly local guides, and a perfectly organized journey. It was exactly the peaceful escape I needed.”</p>";
+
+const FALLBACK_TESTIMONIALS: HomepageTestimonials = {
+  mini_title: "Stories from our travelers",
+  main_title: "Every journey has a story",
+  short_content:
+    "Hear from travelers who have experienced Nepal through our nature, wellness, and adventure journeys.",
+  testimonials: [1, 2, 3, 1].map((n, index) => ({
+    id: index,
+    title: "Daniel Wilson",
+    content: QUOTE,
+    featured_image: `/images/testimonials/avatar-${n}.jpg`,
+    review_star: 4.5,
+    address: "United Kingdom · Yoga & Wellness Retreat",
+  })),
+};
+
 interface WhyChooseUsSectionProps {
   hero?: AboutHero;
   reasons?: HomepageWhyTravel;
@@ -25,13 +43,13 @@ interface WhyChooseUsSectionProps {
 export function WhyChooseUsSection({
   hero = FALLBACK_HERO,
   reasons,
-  testimonials,
+  testimonials = FALLBACK_TESTIMONIALS,
 }: WhyChooseUsSectionProps) {
   return (
     <>
       <AboutHeroSection hero={hero} />
-      <WhyTravelSection whyTravel={reasons} />
-      <TestimonialsSection testimonials={testimonials} />
+      <WhyTravelSection data={reasons} />
+      <TestimonialsSection data={testimonials} />
     </>
   );
 }

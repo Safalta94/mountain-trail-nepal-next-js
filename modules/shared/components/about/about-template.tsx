@@ -7,7 +7,6 @@ import {
   AboutMissionVisionSection,
 } from "@/components/Aboutpage/our-story";
 import { ServiceGuidesSection } from "@/components/Single-Service/service-guides-section";
-   
 
 interface AboutTemplateProps {
   about?: AboutPage | null;
@@ -23,7 +22,7 @@ export default function AboutTemplate({ about }: AboutTemplateProps) {
       <AboutMissionVisionSection missionVision={about?.mission_vision} />
       <ServiceGuidesSection
         guides={about?.guides}
-         viewAll={{ label: "View all Guides", href: "/guides" }}
+        viewAll={{ label: "View all Guides", href: "/guides" }}
       />
     </>
   );

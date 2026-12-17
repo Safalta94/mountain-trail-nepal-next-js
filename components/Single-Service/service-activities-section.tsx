@@ -44,14 +44,12 @@ const FALLBACK_ACTIVITIES: ServiceActivities = {
 
 interface ServiceActivitiesSectionProps {
   activities?: ServiceActivities;
-  defaultOpen?: number | null;
 }
 
 export function ServiceActivitiesSection({
   activities = FALLBACK_ACTIVITIES,
-  defaultOpen = 0,
 }: ServiceActivitiesSectionProps) {
-  const [openIndex, setOpenIndex] = useState<number | null>(defaultOpen);
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
   const baseId = useId();
 
   if (activities.items.length === 0) return null;

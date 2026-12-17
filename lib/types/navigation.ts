@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 export type NavItem = {
   label: string;
   href: string;
-  group?: string; 
+  group?: string;
   menuColWidth?: number;
   children?: NavItem[];
 };

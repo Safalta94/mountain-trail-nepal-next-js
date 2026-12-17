@@ -4,13 +4,8 @@ import { Section, SectionHeading } from "@/components/layouts/section";
 import { Reveal } from "@/components/ui/reveal";
 import type { ResponsibleTourismValues } from "@/lib/api/responsible-tourism";
 
-// Adds `href` to each item. You can move it into the API type instead.
-type Values = Omit<ResponsibleTourismValues, "items"> & {
-  items: (ResponsibleTourismValues["items"][number] & { href?: string })[];
-};
-
 // TODO: replace each "#" with the real page URL
-const FALLBACK_VALUES: Values = {
+const FALLBACK_VALUES: ResponsibleTourismValues = {
   eyebrow: "What we stand for",
   title: ["Travel thoughtfully.", "make a difference."],
   items: [
@@ -66,7 +61,7 @@ const FALLBACK_VALUES: Values = {
 };
 
 interface ResponsibleTourismValuesSectionProps {
-  values?: Values;
+  values?: ResponsibleTourismValues;
 }
 
 export function ResponsibleTourismValuesSection({

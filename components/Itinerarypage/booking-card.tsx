@@ -4,176 +4,140 @@ import { useState } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
+import type { ItineraryPricing } from "@/lib/api/itinerary";
 import { BookingBar } from "./booking-bar";
-import type { ItineraryBooking } from "@/lib/api/itinerary";
 
-const FALLBACK_BOOKING: ItineraryBooking = {
-  priceLabel: "Starting from",
-  price: 290,
-  priceUnit: "USD / Person",
-  travelersLabel: "Number of Travelers",
-  travelerOptions: [
-    { value: 1, label: "1 pax - USD 290", total: 290 },
-    { value: 2, label: "2 pax - USD 580", total: 580 },
-    { value: 3, label: "3 pax - USD 870", total: 870 },
-    { value: 4, label: "4 pax - USD 1,160", total: 1160 },
-  ],
-  totalLabel: "Estimated Trip Total",
-  totalNote: "Inclusive of ACAP permits & taxes",
-  currency: "USD",
-  reserve: { label: "Reserve Retreat Space", href: "/contact" },
-  inquire: { label: "Inquire Trail Guide", href: "/contact" },
-  whyTitle: "Why Travel With Us?",
-  whyItems: [
-    { label: "Expert local guides", icon: "/images/booking/guides.svg" },
-    { label: "Safe and secure journeys", icon: "/images/booking/safe.svg" },
-    { label: "Trips made for you", icon: "/images/booking/tailored.svg" },
-    {
-      label: "Support throughout your journey",
-      icon: "/images/booking/support.svg",
-    },
-  ],
-  custom: {
-    title: "Need custom dates?",
-    phone: "+977 1 4700000",
-    phoneHref: "tel:+97714700000",
-    guide: {
-      name: "Acharya Pasang Gurung",
-      role: "Lead Mindfulness & Sound Master",
-      avatar: "/images/booking/guide.jpg",
-    },
-  },
-};
+// Static Version: not in the API
+const WHY_ITEMS = [
+  { label: "Expert local guides", icon: "/images/booking/guides.svg" },
+  { label: "Safe and secure journeys", icon: "/images/booking/safe.svg" },
+  { label: "Trips made for you", icon: "/images/booking/tailored.svg" },
+  { label: "Support throughout your journey", icon: "/images/booking/support.svg" },
+];
 
-interface BookingCustomProps {
-  custom: ItineraryBooking["custom"];
-  className?: string;
+/** 1110 -> "1,110" */
+function formatPrice(price: number) {
+  return price.toLocaleString("en-US");
 }
 
-function BookingCustom({ custom, className = "" }: BookingCustomProps) {
-  return (
-    <Reveal className={`booking__custom ${className}`}>
-      <div className="booking__custom-text">
-        <h3>{custom.title}</h3>
-        <a href={custom.phoneHref}>{custom.phone}</a>
-      </div>
-
-      <div className="booking__guide">
-        <div className="booking__guide-avatar">
-          <Image
-            src={custom.guide.avatar}
-            alt={custom.guide.name}
-            fill
-            sizes="44px"
-          />
-        </div>
-        <div className="booking__guide-text">
-          <p>{custom.guide.name}</p>
-          <p>{custom.guide.role}</p>
-        </div>
-      </div>
-    </Reveal>
-  );
+/** Largest group size: "4-8 pax" -> 8 */
+function getGroupMax(noOfPerson: string) {
+  return Number(noOfPerson.match(/\d+/g)?.at(-1));
 }
 
 interface BookingCardProps {
-  data?: ItineraryBooking;
+  data: ItineraryPricing;
 }
 
-export function BookingCard({ data = FALLBACK_BOOKING }: BookingCardProps) {
-  const [selected, setSelected] = useState(data.travelerOptions[0]?.value ?? 1);
+export function BookingCard({ data }: BookingCardProps) {
+  const [travelers, setTravelers] = useState(1);
 
-  const hasDiscount =
-    data.discountPrice != null && data.discountPrice < data.price;
-  const price = hasDiscount ? data.discountPrice! : data.price;
+  const groups = data.group_prices;
+  const maxTravelers = groups.map((g) => getGroupMax(g.no_of_person)).at(-1) ?? 4;
+  const travelerOptions = Array.from({ length: maxTravelers }, (_, i) => i + 1);
 
-  const option = data.travelerOptions.find((o) => o.value === selected);
-  const total = option?.total ?? price * selected;
+  const applyDiscount = (price: string | null) =>
+    Math.round(Number(price) * (1 - Number(data.discount_percent) / 100));
+
+  // Price per person for the group size, multiplied by the number of travelers
+  const getTotal = (count: number) => {
+    const group = groups.find((g) => count <= getGroupMax(g.no_of_person));
+    return applyDiscount(group ? group.group_price : data.trip_price) * count;
+  };
+
+  const originalPrice = Number(data.trip_price);
+  const price = applyDiscount(data.trip_price);
 
   return (
     <>
       <aside id="booking" className="booking__wrap">
         <Reveal className="booking__card">
           <div className="booking__main">
-            <div className="booking__price">
-              <p className="booking__eyebrow">{data.priceLabel}</p>
-              <p className="booking__amount">
-                <span className="booking__amount-value">${price}</span>
-                {hasDiscount ? (
-                  <span className="booking__amount-unit">
-                    <del className="booking__eyebrow booking__amount-original">
-                      <span className="sr-only">Original price </span>$
-                      {data.price}
-                    </del>
-                    <span className="booking__eyebrow">{data.priceUnit}</span>
-                  </span>
-                ) : (
-                  <span className="booking__eyebrow">{data.priceUnit}</span>
-                )}
-              </p>
-            </div>
-
-            <div className="booking__contents">
-              <div className="booking__field">
-                <label htmlFor="booking-travelers" className="booking__label">
-                  {data.travelersLabel}
-                </label>
-                <div className="booking__select">
-                  <select
-                    id="booking-travelers"
-                    value={selected}
-                    onChange={(e) => setSelected(Number(e.target.value))}
-                  >
-                    {data.travelerOptions.map((o) => (
-                      <option key={o.value} value={o.value}>
-                        {o.label}
-                      </option>
-                    ))}
-                  </select>
-                  <svg
-                    aria-hidden="true"
-                    width="12"
-                    height="8"
-                    viewBox="0 0 12 8"
-                    fill="currentColor"
-                  >
-                    <path d="M0 0h12L6 8z" />
-                  </svg>
-                </div>
-              </div>
-
-              <div className="booking__total" aria-live="polite">
-                <div className="booking__total-text">
-                  <p className="booking__eyebrow">{data.totalLabel}</p>
-                  <p className="booking__note">{data.totalNote}</p>
-                </div>
-                <div className="booking__total-price">
-                  <p className="booking__total-value">
-                    {data.currency} {total.toLocaleString("en-US")}
+            {price > 0 ? (
+              <>
+                <div className="booking__price">
+                  <p className="booking__eyebrow">Starting from</p>
+                  <p className="booking__amount">
+                    <span className="booking__amount-value">
+                      ${formatPrice(price)}
+                    </span>
+                    <span className="booking__amount-unit">
+                      {price < originalPrice && (
+                        <del className="booking__eyebrow booking__amount-original">
+                          <span className="sr-only">Original price </span>$
+                          {formatPrice(originalPrice)}
+                        </del>
+                      )}
+                      <span className="booking__eyebrow">USD / Person</span>
+                    </span>
                   </p>
                 </div>
-              </div>
-            </div>
 
+                <div className="booking__contents">
+                  <div className="booking__field">
+                    <label htmlFor="booking-travelers" className="booking__label">
+                      Number of Travelers
+                    </label>
+                    <div className="booking__select">
+                      <select
+                        id="booking-travelers"
+                        value={travelers}
+                        onChange={(e) => setTravelers(Number(e.target.value))}
+                      >
+                        {travelerOptions.map((count) => (
+                          <option key={count} value={count}>
+                            {count} pax - USD {formatPrice(getTotal(count))}
+                          </option>
+                        ))}
+                      </select>
+                      <svg
+                        aria-hidden="true"
+                        width="12"
+                        height="8"
+                        viewBox="0 0 12 8"
+                        fill="currentColor"
+                      >
+                        <path d="M0 0h12L6 8z" />
+                      </svg>
+                    </div>
+                  </div>
+
+                  <div className="booking__total" aria-live="polite">
+                    <div className="booking__total-text">
+                      <p className="booking__eyebrow">Estimated Trip Total</p>
+                      {/* Static Version: not in the API */}
+                      <p className="booking__note">
+                        Inclusive of ACAP permits &amp; taxes
+                      </p>
+                    </div>
+                    <div className="booking__total-price">
+                      <p className="booking__total-value">
+                        USD {formatPrice(getTotal(travelers))}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div className="booking__price">
+                <p className="booking__total-value">Price on request</p>
+              </div>
+            )}
+
+            {/* Static Version: not in the API */}
             <div className="booking__actions">
-              <Button
-                href={data.reserve.href}
-                variant="primary"
-                className="w-full"
-                hideIcon
-              >
+              <Button href="/contact" className="w-full" hideIcon>
                 <Image
                   src="/images/booking/reserve.svg"
                   alt=""
-                  aria-hidden="true"
                   width={20}
                   height={20}
                 />
-                {data.reserve.label}
+                Reserve Retreat Space
               </Button>
 
               <Button
-                href={data.inquire.href}
+                href="/contact"
                 variant="secondary"
                 className="w-full"
                 hideIcon
@@ -181,11 +145,10 @@ export function BookingCard({ data = FALLBACK_BOOKING }: BookingCardProps) {
                 <Image
                   src="/images/booking/inquire.svg"
                   alt=""
-                  aria-hidden="true"
                   width={17}
                   height={20}
                 />
-                {data.inquire.label}
+                Inquire Trail Guide
               </Button>
             </div>
           </div>
@@ -193,17 +156,11 @@ export function BookingCard({ data = FALLBACK_BOOKING }: BookingCardProps) {
           <hr className="booking__divider" />
 
           <div className="booking__why">
-            <h3>{data.whyTitle}</h3>
+            <h3>Why Travel With Us?</h3>
             <ul>
-              {data.whyItems.map((item) => (
+              {WHY_ITEMS.map((item) => (
                 <li key={item.label}>
-                  <Image
-                    src={item.icon}
-                    alt=""
-                    aria-hidden="true"
-                    width={18}
-                    height={18}
-                  />
+                  <Image src={item.icon} alt="" width={18} height={18} />
                   <span>{item.label}</span>
                 </li>
               ))}
@@ -212,18 +169,40 @@ export function BookingCard({ data = FALLBACK_BOOKING }: BookingCardProps) {
         </Reveal>
 
         {/* Desktop: in the sidebar, under the booking card */}
-        <BookingCustom custom={data.custom} className="max-lg:hidden!" />
+        <BookingCustom className="max-lg:hidden!" />
       </aside>
 
       {/* Mobile and tablet: last in the section, after the FAQ */}
-      <BookingCustom custom={data.custom} className="lg:hidden!" />
+      <BookingCustom className="lg:hidden!" />
 
-      <BookingBar
-        price={price}
-        currency={data.currency}
-        reserveHref={data.reserve.href}
-        inquireHref={data.inquire.href}
-      />
+      <BookingBar price={price} reserveHref="/contact" inquireHref="/contact" />
     </>
+  );
+}
+
+// Static Version: not in the API
+function BookingCustom({ className }: { className: string }) {
+  return (
+    <Reveal className={`booking__custom ${className}`}>
+      <div className="booking__custom-text">
+        <h3>Need custom dates?</h3>
+        <a href="tel:+97714700000">+977 1 4700000</a>
+      </div>
+
+      <div className="booking__guide">
+        <div className="booking__guide-avatar">
+          <Image
+            src="/images/booking/guide.jpg"
+            alt="Acharya Pasang Gurung"
+            fill
+            sizes="44px"
+          />
+        </div>
+        <div className="booking__guide-text">
+          <p>Acharya Pasang Gurung</p>
+          <p>Lead Mindfulness &amp; Sound Master</p>
+        </div>
+      </div>
+    </Reveal>
   );
 }

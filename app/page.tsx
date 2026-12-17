@@ -8,6 +8,10 @@ import { TestimonialsSection } from "@/components/Homepage/testimonials-section"
 import { BlogSection } from "@/components/Homepage/blog-section";
 import { getHomepageData } from "@/lib/api/homepage";
 
+// Homepage data is fetched per request (no-store), so let this route block
+// on the server instead of requiring an instant static shell.
+export const instant = false;
+
 export default async function Home() {
   const homepage = await getHomepageData();
 
@@ -15,14 +19,14 @@ export default async function Home() {
     <>
       {/* Marker: lets the site header style itself for the homepage via CSS :has() */}
       <span data-home-page hidden />
-      <BannerSection hero={homepage?.hero} />
-      <FeaturesBarSection features={homepage?.features} />
-      <ExperiencesSection experiences={homepage?.experiences} />
-      <JourneysSection journeys={homepage?.journeys} />
-      <WhyTravelSection whyTravel={homepage?.why_travel} />
-      <LocalFavoritesSection localFavorites={homepage?.local_favorites} />
-      <TestimonialsSection testimonials={homepage?.testimonials} />
-      <BlogSection blogs={homepage?.blogs} />
+      <BannerSection data={homepage.banner_section} />
+      <FeaturesBarSection data={homepage.about_us_section} />
+      <ExperiencesSection data={homepage.services_section} />
+      <JourneysSection data={homepage.handpicked_trip_section} />
+      <WhyTravelSection data={homepage.why_choose_us_section} />
+      <LocalFavoritesSection data={homepage.local_favorites_section} />
+      <TestimonialsSection data={homepage.testimonials_section} />
+      <BlogSection data={homepage.blog_section} />
     </>
   );
 }

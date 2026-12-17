@@ -1,4 +1,3 @@
-import { API_ENDPOINTS } from "./endpoints";
 import type { HomepageCta } from "./homepage";
 
 export type BlogHero = {
@@ -16,14 +15,14 @@ export type BlogContentBlock =
   | { type: "quote"; text: string };
 
 export type BlogSection = {
-  id: string; 
-  title: string; 
-  toc_label?: string; 
+  id: string;
+  title: string;
+  toc_label?: string;
   blocks: BlogContentBlock[];
 };
 
 export type BlogContent = {
-  read_time: string; 
+  read_time: string;
   sections: BlogSection[];
 };
 
@@ -48,8 +47,6 @@ export type Blog = {
   content?: BlogContent;
   related?: BlogRelated;
 };
-
-const USE_MOCK_DATA = true;
 
 const SECTION_TITLE =
   "Discover nepal through mindful travel & local experiences";
@@ -151,47 +148,9 @@ const MOCK_BLOG: Omit<Blog, "slug"> = {
 };
 
 export async function getBlogBySlug(slug: string): Promise<Blog | null> {
-
-  if (USE_MOCK_DATA) {
-    return { slug, ...MOCK_BLOG };
-  }
-
-  try {
-    const response = await fetch(
-      `${API_ENDPOINTS.blog}/${encodeURIComponent(slug)}`,
-      { cache: "no-store" },
-    );
-
-    if (!response.ok) return null;
-
-    const payload = (await response.json()) as {
-      success: boolean;
-      data: Blog;
-    };
-
-    return payload.success ? payload.data : null;
-  } catch {
-    return null;
-  }
+  return { slug, ...MOCK_BLOG };
 }
 
 export async function getAllBlogSlugs(): Promise<string[]> {
-  if (USE_MOCK_DATA) {
-    return [MOCK_BLOG.title.toLowerCase().replace(/\s+/g, "-")];
-  }
-
-  try {
-    const response = await fetch(API_ENDPOINTS.blog, { cache: "no-store" });
-
-    if (!response.ok) return [];
-
-    const payload = (await response.json()) as {
-      success: boolean;
-      data: Blog[];
-    };
-
-    return payload.success ? payload.data.map((item) => item.slug) : [];
-  } catch {
-    return [];
-  }
+  return [MOCK_BLOG.title.toLowerCase().replace(/\s+/g, "-")];
 }

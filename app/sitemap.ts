@@ -5,34 +5,26 @@ import { getAllItinerarySlugs } from '@/lib/api/itinerary'
 import { getAllServiceSlugs } from '@/lib/api/service'
 import { getAllBlogSlugs } from '@/lib/api/single-blog'
 
-// One failing fetcher returns [] so it can't break the whole sitemap.
-async function safe(fn: () => Promise<string[]>): Promise<string[]> {
-    try {
-        return await fn()
-    } catch {
-        return []
-    }
-}
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const [services, itineraries, posts] = await Promise.all([
-        safe(getAllServiceSlugs),
-        safe(getAllItinerarySlugs),
-        safe(getAllBlogSlugs),
+        getAllServiceSlugs(),
+        getAllItinerarySlugs(),
+        getAllBlogSlugs(),
     ])
 
-    const url = (path: string) => `${BASE_URL.replace(/\/$/, '')}${path}`
+    const url = (path: string) => `${BASE_URL}${path}`
 
     return [
         { url: url('/'), changeFrequency: 'daily', priority: 1 },
+        { url: url('/experiences'), changeFrequency: 'weekly', priority: 0.9 },
         { url: url('/blogs'), changeFrequency: 'weekly', priority: 0.6 },
         { url: url('/contact'), changeFrequency: 'monthly', priority: 0.5 },
         { url: url('/faq'), changeFrequency: 'monthly', priority: 0.5 },
         { url: url('/about-us/our-story'), changeFrequency: 'monthly', priority: 0.5 },
-        { url: url('/about-us/team'), changeFrequency: 'monthly', priority: 0.4 },
-        { url: url('/about-us/why-choose-us'), changeFrequency: 'monthly', priority: 0.4 },
-        { url: url('/about-us/responsible-tourism'), changeFrequency: 'monthly', priority: 0.4 },
-        { url: url('/about-us/traveler-reviews'), changeFrequency: 'weekly', priority: 0.4 },
+        { url: url('/team'), changeFrequency: 'monthly', priority: 0.4 },
+        { url: url('/why-choose-us'), changeFrequency: 'monthly', priority: 0.4 },
+        { url: url('/responsible-tourism'), changeFrequency: 'monthly', priority: 0.4 },
+        { url: url('/traveler-reviews'), changeFrequency: 'weekly', priority: 0.4 },
         ...services.map((slug) => ({
             url: url(`/${slug}`),
             changeFrequency: 'weekly' as const,
@@ -43,12 +35,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             changeFrequency: 'weekly' as const,
             priority: 0.7,
         })),
-        ...posts
-            .filter((slug) => slug !== 'placeholder')
-            .map((slug) => ({
-                url: url(`/blog/${slug}`),
-                changeFrequency: 'monthly' as const,
-                priority: 0.5,
-            })),
+        ...posts.map((slug) => ({
+            url: url(`/blog/${slug}`),
+            changeFrequency: 'monthly' as const,
+            priority: 0.5,
+        })),
     ]
 }

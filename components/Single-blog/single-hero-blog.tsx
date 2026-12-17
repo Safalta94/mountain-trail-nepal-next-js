@@ -5,25 +5,11 @@ import { Section, SectionHeading } from "@/components/layouts/section";
 import { Reveal } from "@/components/ui/reveal";
 import type { BlogHero } from "@/lib/api/single-blog";
 
-const FALLBACK_HERO: BlogHero = {
-  category: "Adventure & Hiking",
-  date: "May 15",
-  title: ["7 UNESCO World", "Heritage Sights of", "Kathmandu"],
-  description:
-    "Explore travel guides, wellness tips, local stories, and inspiring experiences to help you discover a more meaningful side of Nepal.",
-  image: "/images/single-blog/unesco-sights.jpg",
-  image_alt: "Hiker walking along a stone trail in the Nepal hills",
-};
-
 interface SingleBlogHeroProps {
-  hero?: BlogHero;
-  backHref?: string;
+  hero: BlogHero;
 }
 
-export function SingleBlogHero({
-  hero = FALLBACK_HERO,
-  backHref = "/blogs",
-}: SingleBlogHeroProps) {
+export function SingleBlogHero({ hero }: SingleBlogHeroProps) {
   return (
     <Section
       id="single-blog-hero"
@@ -41,7 +27,7 @@ export function SingleBlogHero({
 
       <div className="single-blog-hero__inner">
         <div className="single-blog-hero__text">
-          <Link href={backHref} className="single-blog-hero__back">
+          <Link href="/blogs" className="single-blog-hero__back">
             <CornerDownLeft aria-hidden="true" size={16} strokeWidth={1.6} />
             Back
           </Link>

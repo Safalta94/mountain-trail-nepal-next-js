@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
 import { Section, SectionHeading } from "@/components/layouts/section";
+import { BlogCard } from "@/components/ui/blog-card";
 import { Reveal } from "@/components/ui/reveal";
 import type { BlogArticles } from "@/lib/api/blog";
 
@@ -84,27 +83,6 @@ const FALLBACK_ARTICLES: BlogArticles = {
   ],
 };
 
-function ArrowRight() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      aria-hidden="true"
-      className="shrink-0"
-    >
-      <path
-        d="M2 8h12m0 0L9 3m5 5-5 5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 interface BlogArticlesSectionProps {
   articles?: BlogArticles;
 }
@@ -156,37 +134,7 @@ export function BlogArticlesSection({
         <div className="blog__grid articles__grid">
           {visibleItems.map((item, i) => (
             <Reveal key={item.href} className="h-full" delay={(i % 3) * 150}>
-              <article className="blog__card">
-                <Link href={item.href}>
-                  <div className="blog__media">
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      sizes="(min-width: 1024px) 437px, (min-width: 768px) 50vw, 100vw"
-                    />
-                  </div>
-
-                  <div className="blog__body">
-                    <div className="blog__text">
-                      <div className="blog__meta">
-                        <p className="blog__category">{item.category}</p>
-                        <p className="blog__date">{item.date}</p>
-                      </div>
-
-                      <div className="blog__content">
-                        <h3>{item.title}</h3>
-                        <p className="blog__excerpt">{item.excerpt}</p>
-                      </div>
-                    </div>
-
-                    <span className="blog__link">
-                      <span>Read more</span>
-                      <ArrowRight />
-                    </span>
-                  </div>
-                </Link>
-              </article>
+              <BlogCard item={item} />
             </Reveal>
           ))}
         </div>

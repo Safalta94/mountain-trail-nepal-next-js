@@ -2,13 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import type { EmblaOptionsType } from "embla-carousel";
 import Autoplay from "embla-carousel-autoplay";
-import type { HomepageLocalFavorites } from "@/lib/api/homepage";
-
-type FavoriteItem = HomepageLocalFavorites["items"][number];
+import type { LocalFavoritePage } from "@/lib/api/homepage";
 
 function ArrowRight() {
   return (
@@ -27,13 +24,12 @@ function ArrowRight() {
 const OPTIONS: EmblaOptionsType = {
   loop: true,
   align: "start",
-  dragFree: false,
 };
 
 export function LocalFavoritesCarousel({
   items,
 }: {
-  items: FavoriteItem[];
+  items: LocalFavoritePage[];
 }) {
   const [emblaRef, emblaApi] = useEmblaCarousel(OPTIONS, [
     Autoplay({
@@ -43,10 +39,7 @@ export function LocalFavoritesCarousel({
     }),
   ]);
 
-  const scrollNext = useCallback(() => {
-    emblaApi?.scrollNext();
-  }, [emblaApi]);
-
+  // The loop needs enough slides to fill wide screens
   const slides = items.length >= 8 ? items : [...items, ...items];
 
   return (
@@ -54,20 +47,23 @@ export function LocalFavoritesCarousel({
       <div ref={emblaRef} className="favorites__embla">
         <div className="favorites__track">
           {slides.map((item, i) => (
-            <div key={`${item.href}-${i}`} className="favorites__slide">
+            <div key={`${item.id}-${i}`} className="favorites__slide">
               <div className="favorites__card">
-                <Link href={item.href} draggable={false}>
-                  <Image
-                    src={item.image}
-                    alt={`${item.title} – ${item.subtitle}`}
-                    fill
-                    sizes="320px"
-                    draggable={false}
-                  />
+                <Link href={`/${item.slug}`} draggable={false}>
+                  {item.featured_image && (
+                    <Image
+                      src={item.featured_image}
+                      alt=""
+                      fill
+                      sizes="320px"
+                      draggable={false}
+                    />
+                  )}
                   <div className="favorites__overlay" />
                   <div className="favorites__text">
-                    <h3>{item.title}</h3>
-                    <p>{item.subtitle}</p>
+                    {/* Title comes from WordPress with HTML entities (e.g. &#038;) */}
+                    <h3 dangerouslySetInnerHTML={{ __html: item.title }} />
+                    {item.subtitle && <p>{item.subtitle}</p>}
                   </div>
                 </Link>
               </div>
@@ -78,7 +74,7 @@ export function LocalFavoritesCarousel({
 
       <button
         type="button"
-        onClick={scrollNext}
+        onClick={() => emblaApi?.scrollNext()}
         aria-label="Next places"
         className="favorites__next"
       >

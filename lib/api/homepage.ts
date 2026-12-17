@@ -1,3 +1,4 @@
+import { fetchApi } from "./client";
 import { API_ENDPOINTS } from "./endpoints";
 
 export type HomepageCta = {
@@ -5,142 +6,149 @@ export type HomepageCta = {
   href: string;
 };
 
-export type HomepageTrustItem = {
-  title: string;
-  subtitle: string;
+export type HomepageBanner = {
+  banner_video?: string | false;
+  banner_image?: string | false;
+  banner_title: string;
+  banner_review_details: { brd_image: string }[] | false;
 };
 
-export type HomepageHero = {
-  section_type: "hero";
-  heading: string;
-  sub_heading: string;
-  search_placeholder: string;
-  banner_image: string;
-  banner_video?: string | null;
-  rating: HomepageTrustItem;
-  certification: HomepageTrustItem;
-};
-
-export type HomepageFeatures = {
-  items: {
-    title: string;
-    description: string;
-    icon: string;
-  }[];
+export type HomepageAboutUs = {
+  about_us_details:
+    | {
+        aud_image_icon: string | false;
+        aud_title: string;
+        aud_short_content: string;
+      }[]
+    | false;
 };
 
 export type HomepageExperiences = {
-  eyebrow: string;
-  title: string[];
-  description: string;
-  items: {
-    title: string;
-    description: string;
-    image: string;
-    trips_count: number;
-    cta_label: string;
-    href: string;
-  }[];
-  cta: HomepageCta;
+  mini_title: string;
+  main_title: string;
+  short_content: string;
+  button_text_1: string;
+  click_link_1: string;
+  select_services:
+    | {
+        page: {
+          id: number;
+          title: string;
+          slug: string;
+          excerpt?: string;
+          link: string;
+          featured_image: string | false;
+        };
+        taxonomy: {
+          count: number;
+        };
+      }[]
+    | false;
 };
 
-export type HomepageJourneys = {
-  eyebrow: string;
-  title: string[];
-  description: string;
-  items: {
-    title: string;
-    description?: string;
-    image: string;
-    duration: string;
-    level: string;
-    level_icon: string;
-    href: string;
-  }[];
+export type HandpickedTrip = {
+  title: string;
+  slug: string;
+  excerpt?: string;
+  featured_image: string | false;
+  duration?: string;
+  trip_levels: { name: string; slug: string; icon: string }[] | false;
+};
+
+export type HomepageHandpickedTrips = {
+  mini_title: string;
+  main_title: string;
+  short_content: string;
+  select_handpicked_trips: HandpickedTrip[] | false;
 };
 
 export type HomepageWhyTravel = {
-  eyebrow: string;
-  title: string[];
-  description: string;
-  items: {
-    title: string;
-    description: string;
-    icon: string;
-  }[];
-  cta: HomepageCta;
+  mini_title: string;
+  main_title: string;
+  short_content: string;
+  button_text_1: string;
+  click_link_1: string;
+  details:
+    | {
+        wcd_image_icon: string | false;
+        wcd_title: string;
+        wcd_short_content: string;
+      }[]
+    | false;
+};
+
+export type LocalFavoritePage = {
+  id: number;
+  title: string;
+  subtitle: string | null;
+  slug: string;
+  link: string;
+  featured_image: string | false;
 };
 
 export type HomepageLocalFavorites = {
-  eyebrow: string;
-  title: string[];
-  description: string;
-  items: {
-    title: string;
-    subtitle: string;
-    image: string;
-    href: string;
-  }[];
+  mini_title: string;
+  main_title: string;
+  short_content: string;
+  pages: LocalFavoritePage[] | false;
+};
+
+export type Testimonial = {
+  id: number;
+  title: string;
+  content: string;
+  featured_image: string | false;
+  review_star: number;
+  address: string;
 };
 
 export type HomepageTestimonials = {
-  eyebrow: string;
-  title: string[];
-  description: string;
-  items: {
-    quote: string;
-    rating: number; 
-    name: string;
-    location: string;
-    avatar: string;
-  }[];
+  mini_title: string;
+  main_title: string;
+  short_content: string;
+  testimonials: Testimonial[] | false;
+};
+
+export type BlogPost = {
+  id: number;
+  title: string;
+  featured_image: string | false;
+  category: string;
+  excerpt: string;
+  date: string;
 };
 
 export type HomepageBlogs = {
-  eyebrow: string;
-  title: string[];
-  description: string;
-  items: {
-    title: string;
-    excerpt: string;
-    image: string;
-    category: string;
-    date: string;
-    href: string;
-  }[];
-  cta: HomepageCta;
+  mini_title: string;
+  main_title: string;
+  short_content: string;
+  button_text_1: string;
+  click_link_1: string;
+  posts: BlogPost[] | false;
+};
+
+export type HomepageCtaSection = {
+  mini_title: string;
+  main_title: string;
+  short_content: string;
+  button_text_1: string;
+  click_link_1: string;
+  button_text_2: string;
+  click_link_2: string;
 };
 
 export type HomepageData = {
-  hero: HomepageHero;
-  features?: HomepageFeatures;
-  experiences?: HomepageExperiences;
-  journeys?: HomepageJourneys;
-  why_travel?: HomepageWhyTravel;
-  local_favorites?: HomepageLocalFavorites;
-  testimonials?: HomepageTestimonials;
-  blogs?: HomepageBlogs;
+  banner_section?: HomepageBanner;
+  about_us_section?: HomepageAboutUs;
+  services_section?: HomepageExperiences;
+  handpicked_trip_section?: HomepageHandpickedTrips;
+  why_choose_us_section?: HomepageWhyTravel;
+  local_favorites_section?: HomepageLocalFavorites;
+  testimonials_section?: HomepageTestimonials;
+  blog_section?: HomepageBlogs;
+  cta_section?: HomepageCtaSection;
 };
 
-const USE_MOCK_DATA = true;
-
-export async function getHomepageData(): Promise<HomepageData | null> {
-  if (USE_MOCK_DATA) return null;
-
-  try {
-    const response = await fetch(API_ENDPOINTS.homepage, {
-      cache: "no-store",
-    });
-
-    if (!response.ok) return null;
-
-    const payload = (await response.json()) as {
-      success: boolean;
-      data: HomepageData;
-    };
-
-    return payload.success ? payload.data : null;
-  } catch {
-    return null;
-  }
+export async function getHomepageData(): Promise<HomepageData> {
+  return fetchApi<HomepageData>(API_ENDPOINTS.homepage);
 }
