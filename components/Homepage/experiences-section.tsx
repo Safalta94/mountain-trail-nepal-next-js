@@ -6,6 +6,7 @@ import { DriftMedia } from "@/components/ui/drift-media";
 import { Reveal } from "@/components/ui/reveal";
 import type { HomepageExperiences } from "@/lib/api/homepage";
 import { getLink } from "@/lib/utils";
+import { CmsImage } from "@/components/ui/cms-image";
 
 interface ExperiencesSectionProps {
   data?: HomepageExperiences;
@@ -57,14 +58,12 @@ export function ExperiencesSection({ data }: ExperiencesSectionProps) {
             <Link href={`/${item.page.slug}`} className="experiences__card-link">
               <DriftMedia className="experiences__media">
                 <div className="experiences__drift">
-                  {item.page.featured_image && (
-                    <Image
-                      src={item.page.featured_image}
-                      alt={item.page.title}
-                      fill
-                      sizes="(min-width: 1024px) 437px, (min-width: 768px) 50vw, 100vw"
-                    />
-                  )}
+                  <CmsImage
+                    src={item.page.featured_image}
+                    alt={item.page.title}
+                    fill
+                    sizes="(min-width: 1024px) 437px, (min-width: 768px) 50vw, 100vw"
+                  />
                 </div>
 
                 <div className="experiences__badge">

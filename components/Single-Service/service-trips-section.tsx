@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { DriftMedia } from "@/components/ui/drift-media";
 import { Reveal } from "@/components/ui/reveal";
 import type { ServiceTrips } from "@/lib/api/service";
-import { decodeHtml, formatPrice } from "@/lib/utils";
+import { formatPrice } from "@/lib/utils";
+import { CmsImage } from "@/components/ui/cms-image";
 
 const CLOCK_ICON = "/images/services/clock.svg";
 // Static Version: not in the API (one icon for every level)
@@ -45,8 +46,6 @@ export function ServiceTripsSection({ data }: ServiceTripsSectionProps) {
 
       <div className="service-trips__grid">
         {trips.map((trip, i) => {
-          // Plain text for the alt and aria-label
-          const title = decodeHtml(trip.title);
           const href = `/${trip.slug}`;
           const image = trip.featured_image;
           const level = (trip.trip_level || [])[0]?.name;
@@ -64,23 +63,21 @@ export function ServiceTripsSection({ data }: ServiceTripsSectionProps) {
               delay={(i % 3) * 150}
             >
               <DriftMedia className="service-trips__media">
-                {image && (
-                  <Link
-                    href={href}
-                    className="contents"
-                    tabIndex={-1}
-                    aria-hidden="true"
-                  >
-                    <div className="service-trips__drift">
-                      <Image
-                        src={image.url}
-                        alt={image.alt || title}
-                        fill
-                        sizes="(min-width: 1024px) 437px, (min-width: 768px) 50vw, 100vw"
-                      />
-                    </div>
-                  </Link>
-                )}
+                <Link
+                  href={href}
+                  className="contents"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                >
+                  <div className="service-trips__drift">
+                    <CmsImage
+                      src={image && image.url}
+                      alt={image ? image.alt : ""}
+                      fill
+                      sizes="(min-width: 1024px) 437px, (min-width: 768px) 50vw, 100vw"
+                    />
+                  </div>
+                </Link>
 
                 <div className="service-trips__badges">
                   {duration && (
@@ -158,9 +155,12 @@ export function ServiceTripsSection({ data }: ServiceTripsSectionProps) {
                   <Button
                     href={href}
                     className="service-trips__btn"
-                    aria-label={`View details: ${title}`}
                   >
                     View Details
+                    <span
+                      className="sr-only"
+                      dangerouslySetInnerHTML={{ __html: `: ${trip.title}` }}
+                    />
                   </Button>
                 </div>
               </div>

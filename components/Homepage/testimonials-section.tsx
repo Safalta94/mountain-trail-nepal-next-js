@@ -6,6 +6,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import { Section, SectionHeading } from "@/components/layouts/section";
 import { Reveal } from "@/components/ui/reveal";
 import type { HomepageTestimonials, Testimonial } from "@/lib/api/homepage";
+import { CmsImage } from "@/components/ui/cms-image";
 
 const STAR_ICON = "/images/star.svg";
 const QUOTE_ICON = "/images/quote.svg";
@@ -86,14 +87,12 @@ function TestimonialCard({ item }: { item: Testimonial }) {
 
       <div className="testimonials__author">
         <div className="testimonials__avatar">
-          {item.featured_image && (
-            <Image
-              src={item.featured_image}
-              alt={`Portrait of ${item.title}`}
-              fill
-              sizes="44px"
-            />
-          )}
+          <CmsImage
+            src={item.featured_image}
+            alt={`Portrait of ${item.title}`}
+            fill
+            sizes="44px"
+          />
         </div>
         <div className="testimonials__author-text">
           <p>{item.title}</p>

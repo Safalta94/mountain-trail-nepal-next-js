@@ -1,32 +1,29 @@
-import Image from "next/image";
 import { Section, SectionHeading } from "@/components/layouts/section";
 import { Reveal } from "@/components/ui/reveal";
 import type { ServiceAbout } from "@/lib/api/service";
-import { decodeHtml } from "@/lib/utils";
+import { CmsImage } from "@/components/ui/cms-image";
 
 interface ServiceIntroSectionProps {
   data?: ServiceAbout | false | null;
 }
 
 export function ServiceIntroSection({ data }: ServiceIntroSectionProps) {
-  if (!data) return null;
+  // Nothing filled in the CMS: hide the whole section
+  if (!data || (!data.main_title && !data.short_content)) return null;
 
   const { image } = data;
 
   return (
     <Section id="intro" className="service-intro__section">
       <div className="service-intro__inner">
-        {image && (
-          <Reveal className="service-intro__image">
-            <Image
-              src={image.url}
-              // The CMS alt is empty, so use the title
-              alt={image.alt || decodeHtml(data.main_title)}
-              fill
-              sizes="(min-width: 1024px) 600px, 100vw"
-            />
-          </Reveal>
-        )}
+        <Reveal className="service-intro__image">
+          <CmsImage
+            src={image && image.url}
+            alt={image ? image.alt : ""}
+            fill
+            sizes="(min-width: 1024px) 600px, 100vw"
+          />
+        </Reveal>
 
         <div className="service-intro__text">
           <SectionHeading

@@ -124,7 +124,15 @@ export async function getServiceBySlug(slug: string): Promise<Service | null> {
   "use cache";
   cacheLife("minutes");
 
-  return fetchApi<Service>(API_ENDPOINTS.service(slug)).catch(() => null);
+  const data = await fetchApi<Service>(API_ENDPOINTS.service(slug)).catch(
+    () => null,
+  );
+
+  // The CMS can answer "success" with a page but no service term (service: null):
+  // treat that as no service so the slug falls through to the other content types
+  if (!data?.page || !data.service) return null;
+
+  return data;
 }
 
 export async function getAllServiceSlugs(): Promise<string[]> {

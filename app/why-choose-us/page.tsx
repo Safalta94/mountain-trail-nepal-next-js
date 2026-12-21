@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getHomepageData } from "@/lib/api/homepage";
+import { getWhyChooseUsPage } from "@/lib/api/why-choose-us";
 import WhyChooseUsTemplate from "@/modules/shared/components/about/why-choose-us-template";
 
 export const metadata: Metadata = {
@@ -13,7 +14,10 @@ export const metadata: Metadata = {
 export const instant = false;
 
 export default async function WhyChooseUs() {
-  const homepage = await getHomepageData();
+  const [page, homepage] = await Promise.all([
+    getWhyChooseUsPage(),
+    getHomepageData(),
+  ]);
 
-  return <WhyChooseUsTemplate homepage={homepage} />;
+  return <WhyChooseUsTemplate page={page} homepage={homepage} />;
 }

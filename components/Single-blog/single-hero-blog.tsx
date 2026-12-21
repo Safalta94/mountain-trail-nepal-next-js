@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CmsImage } from "@/components/ui/cms-image";
 import Link from "next/link";
 import { CornerDownLeft } from "lucide-react";
 import { Section, SectionHeading } from "@/components/layouts/section";
@@ -51,7 +52,7 @@ export function SingleBlogHero({ hero }: SingleBlogHeroProps) {
         </div>
 
         <Reveal className="single-blog-hero__image" delay={150}>
-          <Image
+          <CmsImage
             src={hero.image}
             alt={hero.image_alt}
             fill

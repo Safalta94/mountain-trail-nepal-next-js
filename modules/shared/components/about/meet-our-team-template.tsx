@@ -1,4 +1,5 @@
-import { MeetOurTeamSection } from "@/components/Aboutpage/meet-our-team/meet-our-team";
+import { TeamHero } from "@/components/Aboutpage/meet-our-team/team-hero";
+import { TeamSection } from "@/components/Aboutpage/meet-our-team/team-section";
 import type { MeetOurTeamPage } from "@/lib/api/meet-our-team";
 
 interface MeetOurTeamTemplateProps {
@@ -6,5 +7,10 @@ interface MeetOurTeamTemplateProps {
 }
 
 export default function MeetOurTeamTemplate({ page }: MeetOurTeamTemplateProps) {
-  return <MeetOurTeamSection hero={page?.hero} team={page?.team} />;
+  return (
+    <>
+      <TeamHero page={page} />
+      <TeamSection members={page?.our_team} />
+    </>
+  );
 }

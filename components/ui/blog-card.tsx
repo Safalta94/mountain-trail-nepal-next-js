@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { CmsImage } from "@/components/ui/cms-image";
 
 export interface BlogCardItem {
   title: string;
@@ -15,14 +15,12 @@ export function BlogCard({ item }: { item: BlogCardItem }) {
     <article className="blog__card">
       <Link href={item.href}>
         <div className="blog__media">
-          {item.image && (
-            <Image
-              src={item.image}
-              alt={item.title}
-              fill
-              sizes="(min-width: 1024px) 437px, (min-width: 768px) 50vw, 100vw"
-            />
-          )}
+          <CmsImage
+            src={item.image}
+            alt={item.title}
+            fill
+            sizes="(min-width: 1024px) 437px, (min-width: 768px) 50vw, 100vw"
+          />
         </div>
 
         <div className="blog__body">

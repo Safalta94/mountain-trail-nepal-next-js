@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CmsImage } from "@/components/ui/cms-image";
 import { Section, SectionHeading } from "@/components/layouts/section";
 import { Reveal } from "@/components/ui/reveal";
 import type { ResponsibleTourismPlanet } from "@/lib/api/responsible-tourism";
@@ -32,7 +33,7 @@ export function ResponsibleTourismPlanetSection({
     <Section id="care-for-our-planet" className="planet__section">
       <div className="planet__inner">
         <Reveal className="planet__image">
-          <Image
+          <CmsImage
             src={planet.image}
             alt={planet.image_alt}
             fill

@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import useEmblaCarousel from "embla-carousel-react";
 import type { EmblaOptionsType } from "embla-carousel";
 import Autoplay from "embla-carousel-autoplay";
 import type { LocalFavoritePage } from "@/lib/api/homepage";
 import { getDestinationHref } from "@/lib/utils";
+import { CmsImage } from "@/components/ui/cms-image";
 
 function ArrowRight() {
   return (
@@ -51,15 +51,13 @@ export function LocalFavoritesCarousel({
             <div key={`${item.id}-${i}`} className="favorites__slide">
               <div className="favorites__card">
                 <Link href={getDestinationHref(item.title)} draggable={false}>
-                  {item.featured_image && (
-                    <Image
-                      src={item.featured_image}
-                      alt=""
-                      fill
-                      sizes="320px"
-                      draggable={false}
-                    />
-                  )}
+                  <CmsImage
+                    src={item.featured_image}
+                    alt=""
+                    fill
+                    sizes="320px"
+                    draggable={false}
+                  />
                   <div className="favorites__overlay" />
                   <div className="favorites__text">
                     {/* Title comes from WordPress with HTML entities (e.g. &#038;) */}

@@ -2,41 +2,40 @@ import Image from "next/image";
 import { Reveal } from "@/components/ui/reveal";
 import type { AboutMissionVision } from "@/lib/api/about";
 
-const FALLBACK_MISSION_VISION: AboutMissionVision = {
-  items: [
-    {
-      eyebrow: "Our mission",
-      statement:
-        "To create meaningful travel experiences that connect people with nature, culture, and wellbeing while encouraging responsible exploration.",
-      description:
-        "We pledge uncompromising protection of the Himalayan ecosystem and total fairness toward the Sherpa, Tamang, and Gurung communities who guide our paths.",
-      icon: "/images/about/mission.svg",
-    },
-    {
-      eyebrow: "Our vision",
-      statement:
-        "To inspire a more mindful way of travelling, where every journey brings people closer to themselves, nature, and the world around them.",
-      description:
-        "We aspire to establish the international benchmark for quiet, regenerative alpine tourism—proving that slow, intentional travel builds both stronger humans and more resilient mountain villages.",
-      icon: "/images/about/vision.svg",
-    },
-  ],
-};
+/** Splits the CMS "<h2>statement</h2><p>description</p>" into its two parts. */
+function splitStatement(html: string) {
+  const statement = html.match(/<h2[^>]*>([\s\S]*?)<\/h2>/)?.[1] ?? "";
+  const description = html
+    .replace(/<h2[^>]*>[\s\S]*?<\/h2>/, "")
+    .replace(/<\/?p>/g, "")
+    .trim();
+  return { statement, description };
+}
 
 interface AboutMissionVisionSectionProps {
-  missionVision?: AboutMissionVision;
+  data?: AboutMissionVision;
 }
 
 export function AboutMissionVisionSection({
-  missionVision = FALLBACK_MISSION_VISION,
+  data,
 }: AboutMissionVisionSectionProps) {
+  if (!data) return null;
+
+  // Static Version: the labels and icons are not in the API
+  const items = [
+    { eyebrow: "Our mission", icon: "/images/about/mission.svg", html: data.mission },
+    { eyebrow: "Our vision", icon: "/images/about/vision.svg", html: data.vision },
+  ].filter((item) => item.html?.trim());
+
+  // Nothing filled in the CMS: hide the whole section
+  if (!items.length) return null;
+
   return (
     <section id="about-mission-vision" className="about-mv__section">
       <div className="container">
         <div className="about-mv__grid">
-          {missionVision.items.map((item, index) => {
-            // First card (Mission) is always blue, the rest stay gray
-            const isActive = index === 0;
+          {items.map((item, index) => {
+            const { statement, description } = splitStatement(item.html);
 
             return (
               <Reveal
@@ -44,14 +43,15 @@ export function AboutMissionVisionSection({
                 className="h-full"
                 delay={index * 150}
               >
+                {/* The first card (Mission) is blue, the other stays gray */}
                 <div
                   className={`about-mv__card ${
-                    isActive ? "about-mv__card--active" : ""
+                    index === 0 ? "about-mv__card--active" : ""
                   }`}
                 >
                   <Image
                     src={item.icon}
-                    alt={`${item.eyebrow} icon`}
+                    alt=""
                     aria-hidden="true"
                     width={57}
                     height={51}
@@ -61,9 +61,15 @@ export function AboutMissionVisionSection({
                   <div className="about-mv__body">
                     <div className="about-mv__heading">
                       <h2 className="about-eyebrow">{item.eyebrow}</h2>
-                      <p className="about-mv__statement">{item.statement}</p>
+                      <p
+                        className="about-mv__statement"
+                        dangerouslySetInnerHTML={{ __html: statement }}
+                      />
                     </div>
-                    <p className="about-mv__description">{item.description}</p>
+                    <p
+                      className="about-mv__description"
+                      dangerouslySetInnerHTML={{ __html: description }}
+                    />
                   </div>
                 </div>
               </Reveal>

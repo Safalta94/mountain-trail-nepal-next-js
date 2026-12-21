@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
+import { CmsImage } from "@/components/ui/cms-image";
 import Image from "next/image";
 import { Fancybox } from "@fancyapps/ui/dist/fancybox/";
 import "@fancyapps/ui/dist/fancybox/fancybox.css";
@@ -55,7 +56,7 @@ export function ItineraryHeroGallery({ images }: ItineraryHeroGalleryProps) {
             onClick={() => openLightbox(0)}
             aria-label={`View full screen: ${main.alt}`}
           >
-            <Image
+            <CmsImage
               src={main.src}
               alt={main.alt}
               fill
@@ -86,7 +87,7 @@ export function ItineraryHeroGallery({ images }: ItineraryHeroGalleryProps) {
                     onClick={() => openLightbox(i + 1)}
                     aria-label={`View full screen: ${image.alt}`}
                   >
-                    <Image
+                    <CmsImage
                       src={image.src}
                       alt={image.alt}
                       fill

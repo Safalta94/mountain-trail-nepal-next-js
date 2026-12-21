@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
 import type { EmblaOptionsType } from "embla-carousel";
 import Autoplay from "embla-carousel-autoplay";
@@ -11,6 +10,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { LeafBloom } from "@/components/ui/lotus-bloom";
 import { getLink } from "@/lib/utils";
 import type { HomepageWhyTravel } from "@/lib/api/homepage";
+import { CmsImage } from "@/components/ui/cms-image";
 
 // Same behaviour as the Local Favorites carousel; turned off from lg up (grid).
 const CAROUSEL_OPTIONS: EmblaOptionsType = {
@@ -93,14 +93,12 @@ export function WhyTravelSection({ data }: WhyTravelSectionProps) {
                         </div>
 
                         <div className="why-travel__icon">
-                          {item.wcd_image_icon && (
-                            <Image
-                              src={item.wcd_image_icon}
-                              alt=""
-                              width={24}
-                              height={24}
-                            />
-                          )}
+                          <CmsImage
+                            src={item.wcd_image_icon}
+                            alt=""
+                            width={24}
+                            height={24}
+                          />
                         </div>
 
                         <div className="why-travel__text">

@@ -13,4 +13,8 @@ export const API_ENDPOINTS = {
     `${WP_API_URL}/wp/v2/posts?per_page=100&_embed=wp:featuredmedia,wp:term&destination=${id}`,
   service: (slug: string) =>
     `${API_BASE_URL}/service-single/${encodeURIComponent(slug)}`,
+  whyChooseUs: `${API_BASE_URL}/why-choose-us`,
+  ourStory: `${API_BASE_URL}/our-story`,
+  ourTeam: `${API_BASE_URL}/our-team`,
+  reviews: `${API_BASE_URL}/reviews`,
 } as const;

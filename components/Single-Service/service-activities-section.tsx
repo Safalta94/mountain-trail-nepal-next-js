@@ -5,7 +5,7 @@ import { useId, useState } from "react";
 import { SectionHeading } from "@/components/layouts/section";
 import { Reveal } from "@/components/ui/reveal";
 import type { ServiceActivities } from "@/lib/api/service";
-import { decodeHtml } from "@/lib/utils";
+import { CmsImage } from "@/components/ui/cms-image";
 
 interface ServiceActivitiesSectionProps {
   data?: ServiceActivities | false | null;
@@ -55,16 +55,15 @@ export function ServiceActivitiesSection({
           </Reveal>
 
           <div className="service-activities__layout">
-            {activeImage && (
-              <Reveal className="service-activities__image">
-                <Image
-                  src={activeImage}
-                  alt={decodeHtml(activeItem.title)}
-                  fill
-                  sizes="(min-width: 1024px) 437px, 100vw"
-                />
-              </Reveal>
-            )}
+            <Reveal className="service-activities__image">
+              <CmsImage
+                src={activeImage}
+                // The title is shown in the list next to it
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 437px, 100vw"
+              />
+            </Reveal>
 
             <Reveal delay={150} className="service-activities__list-wrap">
               <ul className="service-activities__list">

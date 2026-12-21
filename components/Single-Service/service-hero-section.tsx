@@ -1,6 +1,6 @@
 import { PageHero } from "@/components/ui/page-hero";
 import type { Service, ServiceHero } from "@/lib/api/service";
-import { decodeHtml, getLink } from "@/lib/utils";
+import { getLink } from "@/lib/utils";
 
 interface ServiceHeroSectionProps {
   data: Pick<Service, "page" | "service">;
@@ -16,9 +16,10 @@ export function ServiceHeroSection({ data }: ServiceHeroSectionProps) {
       label: page.button_text || "Explore All Experiences",
       href: getLink(page["Click Link"]?.trim() ?? "", "#trips"),
     },
-    // Static Version: image fallback when the CMS has no photo
-    image: page.featured_image || "/images/services/yoga-hero.jpg",
-    image_alt: decodeHtml(service.name),
+    // No photo: CmsImage shows the fallback image
+    image: page.featured_image || "",
+    // The service name is the heading next to the image
+    image_alt: "",
   };
 
   return <PageHero id="service-hero" hero={hero} />;

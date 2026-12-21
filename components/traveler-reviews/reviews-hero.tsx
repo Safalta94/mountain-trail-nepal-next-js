@@ -1,14 +1,20 @@
 "use client";
 
 import { useState } from "react";
+import { CmsImage } from "@/components/ui/cms-image";
 import Image from "next/image";
 import { SectionHeading } from "@/components/layouts/section";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
-import type { TravelerReviewsHero } from "@/lib/api/traveler-reviews";
+import type {
+  TravelerReviewsHero,
+  TravelerReviewsPage,
+} from "@/lib/api/traveler-reviews";
+import { getLink } from "@/lib/utils";
 
 const PLAY_ICON = "/images/reviews/play.svg";
 
+// Static Version: shown when the CMS can't be reached
 const FALLBACK_HERO: TravelerReviewsHero = {
   title: ["Every journey", "has a story to tell"],
   description:
@@ -31,26 +37,51 @@ const FALLBACK_HERO: TravelerReviewsHero = {
   ],
 };
 
-function getYouTubeEmbedUrl(url: string) {
-  const match = url.match(
-    /(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([\w-]{11})/,
+function getYouTubeId(url: string) {
+  return (
+    url.match(
+      /(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([\w-]{11})/,
+    )?.[1] ?? null
   );
-  return match
-    ? `https://www.youtube.com/embed/${match[1]}?autoplay=1&rel=0`
-    : null;
+}
+
+/** Builds the hero from the CMS page (the same fields as the other CMS pages). */
+function getHero(page: TravelerReviewsPage | null): TravelerReviewsHero {
+  if (!page) return FALLBACK_HERO;
+
+  return {
+    title: page.page_title || FALLBACK_HERO.title,
+    description: page.content.replace(/<\/?p>/g, "").trim() || undefined,
+    cta: {
+      label: page.button_text_1 || FALLBACK_HERO.cta.label,
+      href: getLink(page.click_link_1?.trim() ?? "", FALLBACK_HERO.cta.href),
+    },
+    // No photo: CmsImage shows the fallback image
+    image: page.featured_image || "",
+    // The title is the heading next to the image
+    image_alt: "",
+    video: page.banner_video || undefined,
+    stats: (page.banner_extra_details || []).map((detail) => ({
+      value: detail.rev_review_number,
+      label: detail.rev_title,
+      caption: detail.rev_short_content,
+    })),
+  };
 }
 
 interface ReviewsHeroSectionProps {
-  hero?: TravelerReviewsHero;
+  page: TravelerReviewsPage | null;
 }
 
-export function ReviewsHeroSection({
-  hero = FALLBACK_HERO,
-}: ReviewsHeroSectionProps) {
+export function ReviewsHeroSection({ page }: ReviewsHeroSectionProps) {
+  const hero = getHero(page);
   const [isPlaying, setIsPlaying] = useState(false);
 
   const video = hero.video;
-  const embedUrl = video ? getYouTubeEmbedUrl(video) : null;
+  const youTubeId = video ? getYouTubeId(video) : null;
+  const embedUrl = youTubeId
+    ? `https://www.youtube.com/embed/${youTubeId}?autoplay=1&rel=0`
+    : null;
 
   return (
     <section
@@ -85,19 +116,40 @@ export function ReviewsHeroSection({
           </div>
 
           <Reveal className="service-hero__image" delay={150}>
-            <Image
-              src={hero.image}
-              alt={hero.image_alt}
-              fill
-              priority
-              sizes="(min-width: 1024px) 523px, 100vw"
-            />
+            {/* No featured image: use the video's thumbnail instead */}
+            {!hero.image && video && !youTubeId ? (
+              // "#t=0.1" makes the browser show the first frame (Safari too)
+              <video
+                src={`${video}#t=0.1`}
+                className="absolute inset-0 size-full object-cover"
+                preload="metadata"
+                muted
+                playsInline
+                aria-hidden="true"
+                tabIndex={-1}
+              />
+            ) : (
+              <CmsImage
+                src={
+                  hero.image ||
+                  (youTubeId
+                    ? `https://i.ytimg.com/vi/${youTubeId}/hqdefault.jpg`
+                    : "")
+                }
+                alt={hero.image_alt}
+                fill
+                priority
+                // The YouTube thumbnail is not on the CMS image host
+                unoptimized={!hero.image && !!youTubeId}
+                sizes="(min-width: 1024px) 523px, 100vw"
+              />
+            )}
 
             {isPlaying && video ? (
               embedUrl ? (
                 <iframe
                   src={embedUrl}
-                  title={hero.image_alt}
+                  title="Traveler video"
                   className="reviews-hero__video"
                   allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                   allowFullScreen
@@ -105,7 +157,7 @@ export function ReviewsHeroSection({
               ) : (
                 <video
                   src={video}
-                  poster={hero.image}
+                  poster={hero.image || undefined}
                   className="reviews-hero__video"
                   autoPlay
                   controls
@@ -131,19 +183,24 @@ export function ReviewsHeroSection({
                   </button>
                 )}
 
-                <div className="reviews-hero__stats">
-                  {hero.stats.map((stat) => (
-                    <div key={stat.value} className="reviews-hero__stat">
-                      <p className="reviews-hero__stat-value">{stat.value}</p>
-                      <div className="reviews-hero__stat-text">
-                        <p className="reviews-hero__stat-label">{stat.label}</p>
-                        <p className="reviews-hero__stat-caption">
-                          {stat.caption}
-                        </p>
+                {/* Nothing filled in the CMS: hide the stats box */}
+                {hero.stats.length > 0 && (
+                  <div className="reviews-hero__stats">
+                    {hero.stats.map((stat) => (
+                      <div key={stat.label} className="reviews-hero__stat">
+                        <p className="reviews-hero__stat-value">{stat.value}</p>
+                        <div className="reviews-hero__stat-text">
+                          <p className="reviews-hero__stat-label">
+                            {stat.label}
+                          </p>
+                          <p className="reviews-hero__stat-caption">
+                            {stat.caption}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                )}
               </>
             )}
           </Reveal>

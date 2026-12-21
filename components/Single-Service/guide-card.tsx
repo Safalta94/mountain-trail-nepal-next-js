@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ServiceGuides } from "@/lib/api/service";
-import { decodeHtml } from "@/lib/utils";
+import { CmsImage } from "@/components/ui/cms-image";
 
 interface GuideCardProps {
   guide: ServiceGuides["items"][number];
@@ -17,23 +17,16 @@ export function GuideCard({
   onToggle,
   sizes,
 }: GuideCardProps) {
-  // Plain text for the alt and aria-label
-  const name = decodeHtml(guide.name);
-
   return (
-    <article
-      className="service-guides__card"
-      data-no-photo={!guide.image || undefined}
-    >
-      {guide.image && (
-        <Image
-          src={guide.image}
-          alt={`Portrait of ${name}`}
-          fill
-          sizes={sizes}
-          className="service-guides__photo"
-        />
-      )}
+    <article className="service-guides__card">
+      <CmsImage
+        src={guide.image}
+        // The name is shown on the card
+        alt=""
+        fill
+        sizes={sizes}
+        className="service-guides__photo"
+      />
 
       {guide.bio && (
         <div
@@ -59,12 +52,15 @@ export function GuideCard({
           type="button"
           aria-expanded={isOpen}
           aria-controls={overlayId}
-          aria-label={
-            isOpen ? `Close bio of ${name}` : `Read bio of ${name}`
-          }
           onClick={onToggle}
           className="service-guides__glass service-guides__toggle"
         >
+          <span
+            className="sr-only"
+            dangerouslySetInnerHTML={{
+              __html: `${isOpen ? "Close" : "Read"} bio of ${guide.name}`,
+            }}
+          />
           {isOpen ? (
             <svg
               width="14"

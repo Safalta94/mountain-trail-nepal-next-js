@@ -4,7 +4,6 @@ import { useCallback, useEffect, useId, useState } from "react";
 import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
 import { Section, SectionHeading } from "@/components/layouts/section";
-import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { GuideCard } from "./guide-card";
 import type { ServiceGuides } from "@/lib/api/service";
@@ -13,14 +12,9 @@ const ARROW_ICON = "/images/services/arrow.svg";
 
 interface ServiceGuidesSectionProps {
   data?: ServiceGuides;
-  /** When passed, a "view all" button replaces the prev/next arrows */
-  viewAll?: { label: string; href: string };
 }
 
-export function ServiceGuidesSection({
-  data,
-  viewAll,
-}: ServiceGuidesSectionProps) {
+export function ServiceGuidesSection({ data }: ServiceGuidesSectionProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
     containScroll: "trimSnaps",
@@ -59,12 +53,7 @@ export function ServiceGuidesSection({
           />
         </Reveal>
 
-        {viewAll ? (
-          <Button href={viewAll.href} className="h-[47px] gap-2">
-            {viewAll.label}
-          </Button>
-        ) : (
-          <div className="service-guides__nav">
+        <div className="service-guides__nav">
             <button
               type="button"
               aria-label="Previous guide"
@@ -95,8 +84,7 @@ export function ServiceGuidesSection({
                 height={16}
               />
             </button>
-          </div>
-        )}
+        </div>
       </div>
 
       <Reveal>

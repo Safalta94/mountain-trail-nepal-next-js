@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/layouts/section";
 import type { HomepageAboutUs } from "@/lib/api/homepage";
+import { CmsImage } from "@/components/ui/cms-image";
 
 interface FeaturesBarSectionProps {
   data?: HomepageAboutUs;
@@ -19,9 +19,12 @@ export function FeaturesBarSection({ data }: FeaturesBarSectionProps) {
           {items.map((item, i) => (
             <Reveal as="li" key={`${item.aud_title}-${i}`} delay={i * 150}>
               <div className="features-bar__icon">
-                {item.aud_image_icon && (
-                  <Image src={item.aud_image_icon} alt="" width={22} height={22} />
-                )}
+                <CmsImage
+                  src={item.aud_image_icon}
+                  alt=""
+                  width={22}
+                  height={22}
+                />
               </div>
 
               <div className="features-bar__text">

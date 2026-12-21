@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Reveal } from "@/components/ui/reveal";
 import type { ItineraryGear } from "@/lib/api/itinerary";
 import { getListItems } from "@/lib/utils";
+import { CmsImage } from "@/components/ui/cms-image";
 
 interface PackingSectionProps {
   data?: ItineraryGear;
@@ -40,14 +41,12 @@ export function PackingSection({ data }: PackingSectionProps) {
                     <div className="packing__card">
                       <div className="packing__card-head">
                         <span className="packing__card-icon">
-                          {gear.featured_image && (
-                            <Image
-                              src={gear.featured_image}
-                              alt=""
-                              width={20}
-                              height={20}
-                            />
-                          )}
+                          <CmsImage
+                            src={gear.featured_image}
+                            alt=""
+                            width={20}
+                            height={20}
+                          />
                         </span>
                         <h3
                           className="packing__card-title"

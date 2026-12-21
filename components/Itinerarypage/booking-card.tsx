@@ -8,8 +8,9 @@ import type {
   ItineraryExtraDetails,
   ItineraryPricing,
 } from "@/lib/api/itinerary";
-import { decodeHtml, formatPrice } from "@/lib/utils";
+import { formatPrice } from "@/lib/utils";
 import { BookingBar } from "./booking-bar";
+import { CmsImage } from "@/components/ui/cms-image";
 
 /** Largest group size: "4-8 pax" -> 8 */
 function getGroupMax(noOfPerson: string) {
@@ -159,7 +160,7 @@ export function BookingCard({ data, extra }: BookingCardProps) {
                 <ul>
                   {whyItems.map((item) => (
                     <li key={item.title}>
-                      <Image src={item.icon} alt="" width={18} height={18} />
+                                            <CmsImage src={item.icon} alt="" width={18} height={18} />
                       <span dangerouslySetInnerHTML={{ __html: item.title }} />
                     </li>
                   ))}
@@ -204,16 +205,15 @@ function BookingCustom({
 
       {expert_name && (
         <div className="booking__guide">
-          {expert_image && (
-            <div className="booking__guide-avatar">
-              <Image
-                src={expert_image}
-                alt={decodeHtml(expert_name)}
-                fill
-                sizes="44px"
-              />
-            </div>
-          )}
+          <div className="booking__guide-avatar">
+            <CmsImage
+              src={expert_image}
+              // The name is shown next to the photo
+              alt=""
+              fill
+              sizes="44px"
+            />
+          </div>
           <div className="booking__guide-text">
             <p dangerouslySetInnerHTML={{ __html: expert_name }} />
             {expert_designation && (

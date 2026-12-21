@@ -8,6 +8,10 @@ export const metadata: Metadata = {
     "Meet the passionate local people who make every Mountain Trail journey meaningful.",
 };
 
+// The CMS data is fetched per request (no-store), so let this route block
+// on the server instead of requiring an instant static shell.
+export const instant = false;
+
 export default async function MeetOurTeam() {
   const page = await getMeetOurTeamPage();
 

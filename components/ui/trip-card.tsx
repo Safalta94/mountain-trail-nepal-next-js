@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { HandpickedTrip } from "@/lib/api/homepage";
+import { CmsImage } from "@/components/ui/cms-image";
 
 /** Local icons used when a CMS trip level has no icon of its own. */
 const LEVEL_ICONS: Record<string, string> = {
@@ -18,14 +19,12 @@ export function TripCard({ trip }: { trip: HandpickedTrip }) {
   return (
     <Link href={trip.href ?? `/${trip.slug}`}>
       <div className="journeys__media">
-        {trip.featured_image && (
-          <Image
-            src={trip.featured_image}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 322px, (min-width: 768px) 50vw, 100vw"
-          />
-        )}
+        <CmsImage
+          src={trip.featured_image}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 322px, (min-width: 768px) 50vw, 100vw"
+        />
       </div>
 
       <div className="journeys__body">

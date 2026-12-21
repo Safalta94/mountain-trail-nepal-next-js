@@ -1,29 +1,26 @@
-import type { AboutPage } from "@/lib/api/about";
 import {
-  AboutHeroSection,
   AboutIntroSection,
   AboutStorySection,
   AboutPhilosophySection,
   AboutMissionVisionSection,
+  AboutGuidesSection,
 } from "@/components/Aboutpage/our-story";
-import { ServiceGuidesSection } from "@/components/Single-Service/service-guides-section";
+import { CmsPageHero } from "@/components/ui/cms-page-hero";
+import type { OurStoryPage } from "@/lib/api/about";
 
 interface AboutTemplateProps {
-  about?: AboutPage | null;
+  page: OurStoryPage | null;
 }
 
-export default function AboutTemplate({ about }: AboutTemplateProps) {
+export default function AboutTemplate({ page }: AboutTemplateProps) {
   return (
     <>
-      <AboutHeroSection hero={about?.hero} />
-      <AboutIntroSection intro={about?.intro} />
-      <AboutStorySection story={about?.story} />
-      <AboutPhilosophySection philosophy={about?.philosophy} />
-      <AboutMissionVisionSection missionVision={about?.mission_vision} />
-      <ServiceGuidesSection
-        data={about?.guides}
-        viewAll={{ label: "View all Guides", href: "/guides" }}
-      />
+      <CmsPageHero id="about-hero" page={page} />
+      <AboutIntroSection data={page?.get_to_know_section} />
+      <AboutStorySection data={page?.our_journy_section} />
+      <AboutPhilosophySection data={page?.philosophy_section} />
+      <AboutMissionVisionSection data={page?.vision_mission_section} />
+      <AboutGuidesSection data={page?.expert_section} />
     </>
   );
 }

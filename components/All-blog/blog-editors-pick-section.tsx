@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { CmsImage } from "@/components/ui/cms-image";
 import Link from "next/link";
 import { Section, SectionHeading } from "@/components/layouts/section";
 import { Reveal } from "@/components/ui/reveal";
@@ -84,7 +84,7 @@ export function BlogEditorsPickSection({
               tabIndex={-1}
               aria-hidden="true"
             >
-              <Image
+              <CmsImage
                 src={item.image}
                 alt={item.image_alt}
                 fill

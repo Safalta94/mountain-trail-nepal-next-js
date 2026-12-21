@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CmsImage } from "@/components/ui/cms-image";
 import { SectionHeading } from "@/components/layouts/section";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
@@ -46,7 +47,7 @@ export function PageHero({ id, hero }: PageHeroProps) {
           </div>
 
           <Reveal className="service-hero__image" delay={150}>
-            <Image
+            <CmsImage
               src={hero.image}
               alt={hero.image_alt}
               fill

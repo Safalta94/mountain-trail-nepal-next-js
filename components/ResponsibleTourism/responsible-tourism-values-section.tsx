@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { CmsImage } from "@/components/ui/cms-image";
 import Link from "next/link";
 import { Section, SectionHeading } from "@/components/layouts/section";
 import { Reveal } from "@/components/ui/reveal";
@@ -85,7 +85,7 @@ export function ResponsibleTourismValuesSection({
           >
             <Link href={item.href ?? "#"}>
               <div className="values__media">
-                <Image
+                <CmsImage
                   src={item.image}
                   alt={item.image_alt}
                   fill

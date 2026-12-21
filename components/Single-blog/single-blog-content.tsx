@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CmsImage } from "@/components/ui/cms-image";
 import { Reveal } from "@/components/ui/reveal";
 import { BlogSidebar } from "@/components/Single-blog/blog-sidebar";
 import type { BlogContent, BlogContentBlock } from "@/lib/api/single-blog";
@@ -66,7 +67,7 @@ export function SingleBlogContent({ title, content }: SingleBlogContentProps) {
                       return (
                         <figure key={i} className="blog-content__figure">
                           <div className="blog-content__image">
-                            <Image
+                            <CmsImage
                               src={group.src}
                               alt={group.alt}
                               fill

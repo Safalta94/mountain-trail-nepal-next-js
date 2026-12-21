@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Reveal } from "@/components/ui/reveal";
 import { Fancybox } from "@/components/ui/fancybox";
 import type { ItineraryDays } from "@/lib/api/itinerary";
+import { CmsImage } from "@/components/ui/cms-image";
 
 interface DetailItinerarySectionProps {
   data?: ItineraryDays;
@@ -120,9 +121,9 @@ export function DetailItinerarySection({ data }: DetailItinerarySectionProps) {
         </div>
       </Reveal>
 
-      {data.map_image && (
-        <Reveal className="itinerary-detail__map">
-          <h2 className="overview__title">Map</h2>
+      <Reveal className="itinerary-detail__map">
+        <h2 className="overview__title">Map</h2>
+        {data.map_image ? (
           <Fancybox className="itinerary-detail__map-frame">
             <a
               href={data.map_image}
@@ -141,8 +142,16 @@ export function DetailItinerarySection({ data }: DetailItinerarySectionProps) {
               />
             </a>
           </Fancybox>
-        </Reveal>
-      )}
+        ) : (
+          <CmsImage
+            src={data.map_image}
+            alt=""
+            width={750}
+            height={537}
+            className="itinerary-detail__map-image"
+          />
+        )}
+      </Reveal>
     </section>
   );
 }

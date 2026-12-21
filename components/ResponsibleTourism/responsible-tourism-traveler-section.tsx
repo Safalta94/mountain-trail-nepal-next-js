@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import Image from "next/image";
+import { CmsImage } from "@/components/ui/cms-image";
 import { Section, SectionHeading } from "@/components/layouts/section";
 import { Reveal } from "@/components/ui/reveal";
 import type { ResponsibleTourismTraveler } from "@/lib/api/responsible-tourism";
@@ -98,7 +99,7 @@ export function ResponsibleTourismTravelerSection({
           />
 
           <Reveal className="traveler__image" delay={150}>
-            <Image
+            <CmsImage
               src={traveler.image}
               alt={traveler.image_alt}
               fill
