@@ -1,21 +1,25 @@
 import { PageHero } from "@/components/ui/page-hero";
-import type { ServiceHero } from "@/lib/api/service";
-
-const FALLBACK_HERO: ServiceHero = {
-  title: ["Yoga, meditation", "& spirituality"],
-  description:
-    "Want to reconnect with yourself in the Himalayas? Experience a 3-day mindful sanctuary high in the Annapurna foothills with ancient stone alleys, sunrise pranayama, singing bowl resonance, and warm Gurung hospitality.",
-  cta: { label: "Explore All Experiences", href: "#trips" },
-  image: "/images/services/yoga-hero.jpg",
-  image_alt: "Woman meditating in a peaceful mountain setting",
-};
+import type { Service, ServiceHero } from "@/lib/api/service";
+import { decodeHtml, getLink } from "@/lib/utils";
 
 interface ServiceHeroSectionProps {
-  hero?: ServiceHero;
+  data: Pick<Service, "page" | "service">;
 }
 
-export function ServiceHeroSection({
-  hero = FALLBACK_HERO,
-}: ServiceHeroSectionProps) {
+export function ServiceHeroSection({ data }: ServiceHeroSectionProps) {
+  const { page, service } = data;
+  const hero: ServiceHero = {
+    title: service.name,
+    // The hero text is the page content in the CMS (empty until it is filled in)
+    description: page.content.replace(/<\/?p>/g, "").trim() || undefined,
+    cta: {
+      label: page.button_text || "Explore All Experiences",
+      href: getLink(page["Click Link"]?.trim() ?? "", "#trips"),
+    },
+    // Static Version: image fallback when the CMS has no photo
+    image: page.featured_image || "/images/services/yoga-hero.jpg",
+    image_alt: decodeHtml(service.name),
+  };
+
   return <PageHero id="service-hero" hero={hero} />;
 }

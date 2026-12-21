@@ -125,7 +125,7 @@ const MOCK_BLOG: Omit<Blog, "slug"> = {
         image: "/images/blogs/hiking.jpg",
         category: "Adventure & Hiking",
         date: "May 15",
-        href: "/blog/weekend-wellness-retreats",
+        href: "/weekend-wellness-retreats-1",
       },
       {
         title: "Weekend Wellness Retreats",
@@ -133,7 +133,7 @@ const MOCK_BLOG: Omit<Blog, "slug"> = {
         image: "/images/blogs/meditation.jpg",
         category: "Adventure & Hiking",
         date: "May 15",
-        href: "/blog/weekend-wellness-retreats-2",
+        href: "/weekend-wellness-retreats-2",
       },
       {
         title: "Weekend Wellness Retreats",
@@ -141,16 +141,30 @@ const MOCK_BLOG: Omit<Blog, "slug"> = {
         image: "/images/blogs/valley.jpg",
         category: "Adventure & Hiking",
         date: "May 15",
-        href: "/blog/weekend-wellness-retreats-3",
+        href: "/weekend-wellness-retreats-3",
       },
     ],
   },
 };
 
+// The blog slugs the site links to. They all show the mock blog for now.
+// Blogs share the /{slug} URL, so any other slug must stay a 404.
+const BLOG_SLUGS = [
+  "7-unesco-world-heritage-sights-of-kathmandu",
+  "weekend-wellness-retreats-1",
+  "weekend-wellness-retreats-2",
+  "weekend-wellness-retreats-3",
+  "weekend-wellness-retreats-4",
+  "weekend-wellness-retreats-5",
+  "weekend-wellness-retreats-6",
+  "discover-nepal-beyond-the-mountains",
+  "discover-nepal-beyond-the-mountains-2",
+];
+
 export async function getBlogBySlug(slug: string): Promise<Blog | null> {
-  return { slug, ...MOCK_BLOG };
+  return BLOG_SLUGS.includes(slug) ? { slug, ...MOCK_BLOG } : null;
 }
 
 export async function getAllBlogSlugs(): Promise<string[]> {
-  return [MOCK_BLOG.title.toLowerCase().replace(/\s+/g, "-")];
+  return BLOG_SLUGS;
 }

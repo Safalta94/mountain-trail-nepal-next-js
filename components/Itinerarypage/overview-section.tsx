@@ -4,7 +4,7 @@ import type { Itinerary } from "@/lib/api/itinerary";
 import { getListItems } from "@/lib/utils";
 
 interface OverviewSectionProps {
-  data: Itinerary;
+  data: Pick<Itinerary, "content" | "highlights">;
 }
 
 export function OverviewSection({ data }: OverviewSectionProps) {

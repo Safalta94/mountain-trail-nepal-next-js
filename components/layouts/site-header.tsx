@@ -23,20 +23,20 @@ const EXPERIENCE_CHILDREN: NavItem[] = [
 ];
 
 const DESTINATION_CHILDREN: NavItem[] = [
-  { group: "Popular Places", label: "Kathmandu", href: "/2-nights-3-days-yoga-meditation-retreat-in-ghandruk" },
-  { group: "Popular Places", label: "Pokhara", href: "/destinations/pokhara" },
-  { group: "Popular Places", label: "Chitwan", href: "/destinations/chitwan" },
-  { group: "Popular Places", label: "Bhaktapur", href: "/destinations/bhaktapur" },
+  { group: "Popular Places", label: "Kathmandu", href: "/kathmandu" },
+  { group: "Popular Places", label: "Pokhara", href: "/pokhara" },
+  { group: "Popular Places", label: "Chitwan", href: "/chitwan" },
+  { group: "Popular Places", label: "Bhaktapur", href: "/bhaktapur" },
 
-  { group: "Nature & Hills", label: "Nagarkot", href: "/destinations/nagarkot" },
-  { group: "Nature & Hills", label: "Shivapuri", href: "/destinations/shivapuri" },
-  { group: "Nature & Hills", label: "Champadevi", href: "/destinations/champadevi" },
-  { group: "Nature & Hills", label: "Phulchowki", href: "/destinations/phulchowki" },
+  { group: "Nature & Hills", label: "Nagarkot", href: "/nagarkot" },
+  { group: "Nature & Hills", label: "Shivapuri", href: "/shivapuri" },
+  { group: "Nature & Hills", label: "Champadevi", href: "/champadevi" },
+  { group: "Nature & Hills", label: "Phulchowki", href: "/phulchowki" },
 
-  { group: "Wellness Locations", label: "Pokhara", href: "/destinations/wellness/pokhara" },
-  { group: "Wellness Locations", label: "Dhulikhel", href: "/destinations/dhulikhel" },
-  { group: "Wellness Locations", label: "Namo Buddha", href: "/destinations/namo-buddha" },
-  { group: "Wellness Locations", label: "Kaskikot", href: "/destinations/kaskikot" },
+  { group: "Wellness Locations", label: "Pokhara", href: "/pokhara" },
+  { group: "Wellness Locations", label: "Dhulikhel", href: "/dhulikhel" },
+  { group: "Wellness Locations", label: "Namo Buddha", href: "/namo-buddha" },
+  { group: "Wellness Locations", label: "Kaskikot", href: "/kaskikot" },
 ];
 
 const ABOUT_CHILDREN: NavItem[] = [

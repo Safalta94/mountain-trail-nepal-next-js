@@ -16,7 +16,7 @@ const FALLBACK_EDITORS_PICK: BlogEditorsPick = {
       image: "/images/blog/editors-pick-1.jpg",
       image_alt: "Woman meditating on a grassy hillside",
       cta_label: "Read more",
-      href: "/blog/discover-nepal-beyond-the-mountains",
+      href: "/discover-nepal-beyond-the-mountains",
     },
     {
       title: "Discover nepal beyond the mountains",
@@ -27,7 +27,7 @@ const FALLBACK_EDITORS_PICK: BlogEditorsPick = {
       image: "/images/blog/editors-pick-2.jpg",
       image_alt: "Woman practising a yoga arm balance",
       cta_label: "Read more",
-      href: "/blog/discover-nepal-beyond-the-mountains-2",
+      href: "/discover-nepal-beyond-the-mountains-2",
     },
   ],
 };

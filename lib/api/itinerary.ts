@@ -7,6 +7,8 @@ export type ItineraryFacts = {
   route: string | null;
   accommodations: string | null;
   meals: string | null;
+  activity: string | null;
+  difficulty: string | null;
 };
 
 export type ItineraryPricing = {
@@ -45,6 +47,14 @@ export type ItineraryFaq = {
   content: string;
 };
 
+export type ItineraryExtraDetails = {
+  expert_image: string | null;
+  expert_name: string | null;
+  expert_designation: string | null;
+  expert_phone: string | null;
+  travel_with_us: { icon: string; title: string }[];
+};
+
 export type Itinerary = {
   title: string;
   content: string;
@@ -63,6 +73,7 @@ export type Itinerary = {
   gear_and_equipment: ItineraryGear;
   additional_information: string | null;
   faqs: ItineraryFaq[];
+  itinerary_extra_details: ItineraryExtraDetails | null;
 };
 
 export async function getItineraryBySlug(

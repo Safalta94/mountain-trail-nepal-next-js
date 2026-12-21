@@ -21,7 +21,7 @@ export default function AboutTemplate({ about }: AboutTemplateProps) {
       <AboutPhilosophySection philosophy={about?.philosophy} />
       <AboutMissionVisionSection missionVision={about?.mission_vision} />
       <ServiceGuidesSection
-        guides={about?.guides}
+        data={about?.guides}
         viewAll={{ label: "View all Guides", href: "/guides" }}
       />
     </>

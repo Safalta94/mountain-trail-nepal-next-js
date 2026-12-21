@@ -28,7 +28,7 @@ const FALLBACK_ARTICLES: BlogArticles = {
       category: "Adventure & Hiking",
       category_slug: "hiking",
       date: "May 15",
-      href: "/blog/weekend-wellness-retreats",
+      href: "/weekend-wellness-retreats-1",
     },
     {
       title: "Weekend Wellness Retreats",
@@ -38,7 +38,7 @@ const FALLBACK_ARTICLES: BlogArticles = {
       category: "Adventure & Hiking",
       category_slug: "meditation",
       date: "May 15",
-      href: "/blog/weekend-wellness-retreats-2",
+      href: "/weekend-wellness-retreats-2",
     },
     {
       title: "Weekend Wellness Retreats",
@@ -48,7 +48,7 @@ const FALLBACK_ARTICLES: BlogArticles = {
       category: "Adventure & Hiking",
       category_slug: "culture",
       date: "May 15",
-      href: "/blog/weekend-wellness-retreats-3",
+      href: "/weekend-wellness-retreats-3",
     },
     {
       title: "Weekend Wellness Retreats",
@@ -58,7 +58,7 @@ const FALLBACK_ARTICLES: BlogArticles = {
       category: "Adventure & Hiking",
       category_slug: "hiking",
       date: "May 15",
-      href: "/blog/weekend-wellness-retreats-4",
+      href: "/weekend-wellness-retreats-4",
     },
     {
       title: "Weekend Wellness Retreats",
@@ -68,7 +68,7 @@ const FALLBACK_ARTICLES: BlogArticles = {
       category: "Adventure & Hiking",
       category_slug: "yoga",
       date: "May 15",
-      href: "/blog/weekend-wellness-retreats-5",
+      href: "/weekend-wellness-retreats-5",
     },
     {
       title: "Weekend Wellness Retreats",
@@ -78,7 +78,7 @@ const FALLBACK_ARTICLES: BlogArticles = {
       category: "Adventure & Hiking",
       category_slug: "wellness",
       date: "May 15",
-      href: "/blog/weekend-wellness-retreats-6",
+      href: "/weekend-wellness-retreats-6",
     },
   ],
 };

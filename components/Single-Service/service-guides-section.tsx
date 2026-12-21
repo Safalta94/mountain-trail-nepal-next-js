@@ -11,43 +11,14 @@ import type { ServiceGuides } from "@/lib/api/service";
 
 const ARROW_ICON = "/images/services/arrow.svg";
 
-const FALLBACK_BIO =
-  "Raised in the Annapurna shadows, Pasang studied at the classic ashrams of Rishikesh and Haridwar before returning to his ancestral valleys. He specializes in acoustic chakra resonance and adaptive yoga for trekkers.";
-
-const FALLBACK_GUIDES: ServiceGuides = {
-  title: "Meet Your Yoga Experts",
-  description:
-    "Learn from experienced yoga instructors who guide you through mindful practices, meditation, and a more balanced way of living.",
-  items: [
-    {
-      name: "Acharya Pasang Gurung",
-      role: "Lead Yogacharya",
-      bio: FALLBACK_BIO,
-      image: "/images/services/guide-1.jpg",
-    },
-    {
-      name: "Acharya Pasang Gurung",
-      role: "Lead Yogacharya",
-      bio: FALLBACK_BIO,
-      image: "/images/services/guide-1.jpg",
-    },
-    {
-      name: "Acharya Pasang Gurung",
-      role: "Lead Yogacharya",
-      bio: FALLBACK_BIO,
-      image: "/images/services/guide-2.jpg",
-    },
-  ],
-};
-
 interface ServiceGuidesSectionProps {
-  guides?: ServiceGuides;
+  data?: ServiceGuides;
   /** When passed, a "view all" button replaces the prev/next arrows */
   viewAll?: { label: string; href: string };
 }
 
 export function ServiceGuidesSection({
-  guides = FALLBACK_GUIDES,
+  data,
   viewAll,
 }: ServiceGuidesSectionProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({
@@ -72,7 +43,9 @@ export function ServiceGuidesSection({
     };
   }, [emblaApi, onSelect]);
 
-  if (guides.items.length === 0) return null;
+  const items = data?.items || [];
+
+  if (!data || !items.length) return null;
 
   return (
     <Section id="guides" className="service-guides__section">
@@ -80,8 +53,8 @@ export function ServiceGuidesSection({
         <Reveal>
           <SectionHeading
             align="left"
-            title={guides.title}
-            description={guides.description || undefined}
+            title={data.title}
+            description={data.description || undefined}
             className="mb-0 md:mb-0 max-md:mb-0!"
           />
         </Reveal>
@@ -101,7 +74,7 @@ export function ServiceGuidesSection({
             >
               <Image
                 src={ARROW_ICON}
-                alt="Arrow Icon"
+                alt=""
                 aria-hidden="true"
                 width={16}
                 height={16}
@@ -116,7 +89,7 @@ export function ServiceGuidesSection({
             >
               <Image
                 src={ARROW_ICON}
-                alt="Arrow Icon"
+                alt=""
                 aria-hidden="true"
                 width={16}
                 height={16}
@@ -129,7 +102,7 @@ export function ServiceGuidesSection({
       <Reveal>
         <div className="service-guides__viewport" ref={emblaRef}>
           <div className="service-guides__track">
-            {guides.items.map((guide, index) => {
+            {items.map((guide, index) => {
               const isOpen = openIndex === index;
 
               return (

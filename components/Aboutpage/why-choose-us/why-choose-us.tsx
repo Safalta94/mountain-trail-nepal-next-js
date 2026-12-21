@@ -7,7 +7,8 @@ import type {
   HomepageWhyTravel,
 } from "@/lib/api/homepage";
 
-const FALLBACK_HERO: AboutHero = {
+// Static Version: not in the API
+const HERO: AboutHero = {
   title: ["More than a journey,", "it’s a way to reconnect"],
   description:
     "Mountain Trail brings together wellness, nature, culture, and adventure to create meaningful experiences in the heart of Nepal.",
@@ -16,38 +17,18 @@ const FALLBACK_HERO: AboutHero = {
   image_alt: "Hiker walking along a pine forest trail",
 };
 
-const QUOTE =
-  "<p>“The hiking experience was incredible! Beautiful mountain views, friendly local guides, and a perfectly organized journey. It was exactly the peaceful escape I needed.”</p>";
-
-const FALLBACK_TESTIMONIALS: HomepageTestimonials = {
-  mini_title: "Stories from our travelers",
-  main_title: "Every journey has a story",
-  short_content:
-    "Hear from travelers who have experienced Nepal through our nature, wellness, and adventure journeys.",
-  testimonials: [1, 2, 3, 1].map((n, index) => ({
-    id: index,
-    title: "Daniel Wilson",
-    content: QUOTE,
-    featured_image: `/images/testimonials/avatar-${n}.jpg`,
-    review_star: 4.5,
-    address: "United Kingdom · Yoga & Wellness Retreat",
-  })),
-};
-
 interface WhyChooseUsSectionProps {
-  hero?: AboutHero;
   reasons?: HomepageWhyTravel;
   testimonials?: HomepageTestimonials;
 }
 
 export function WhyChooseUsSection({
-  hero = FALLBACK_HERO,
   reasons,
-  testimonials = FALLBACK_TESTIMONIALS,
+  testimonials,
 }: WhyChooseUsSectionProps) {
   return (
     <>
-      <AboutHeroSection hero={hero} />
+      <AboutHeroSection hero={HERO} />
       <WhyTravelSection data={reasons} />
       <TestimonialsSection data={testimonials} />
     </>

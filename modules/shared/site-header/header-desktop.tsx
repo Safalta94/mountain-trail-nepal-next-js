@@ -30,8 +30,9 @@ export default function HeaderDesktop({ items, logo, chat }: HeaderProps) {
 
               return (
                 <div key={item.href} className="nav-item">
-                 <Link
-                    href={item.href}
+                  {/* A menu with a dropdown links to "#": it only opens the dropdown */}
+                  <Link
+                    href={groups ? "#" : item.href}
                     className={`nav-trigger font-primary text-base font-medium leading-4 tracking-[-0.32px] text-heading hover:text-primary ${
                       groups ? "nav-trigger--has-menu" : ""
                     }`}

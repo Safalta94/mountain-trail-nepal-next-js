@@ -10,13 +10,13 @@ const LEVEL_ICONS: Record<string, string> = {
   meditation: "/images/meditation.svg",
 };
 
-/** Trip card shared by the homepage, trip and experiences pages. */
+/** Trip card shared by the homepage, trip, experiences and destinations pages. */
 export function TripCard({ trip }: { trip: HandpickedTrip }) {
   const level = trip.trip_levels ? trip.trip_levels[0] : undefined;
   const levelIcon = level && (level.icon || LEVEL_ICONS[level.slug]);
 
   return (
-    <Link href={`/${trip.slug}`}>
+    <Link href={trip.href ?? `/${trip.slug}`}>
       <div className="journeys__media">
         {trip.featured_image && (
           <Image

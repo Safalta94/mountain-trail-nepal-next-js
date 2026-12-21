@@ -5,6 +5,7 @@ import { LettersSlideUp } from "@/components/ui/letters-slide-up";
 import BannerVideo from "@/modules/shared/components/homepage/banner-video";
 import type { HomepageBanner } from "@/lib/api/homepage";
 
+// Static Version: used only when the CMS has no banner video or image
 const FALLBACK_IMAGE = "/images/banner.jpg";
 const FALLBACK_VIDEO = "/images/hero-bg.mp4";
 

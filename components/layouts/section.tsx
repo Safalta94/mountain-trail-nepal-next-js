@@ -98,9 +98,10 @@ export function SectionHeading({
         {lines.map((line, i) => (
           <Fragment key={i}>
             {i > 0 ? " " : null}
-            <span className={inlineTitle ? undefined : "block"}>
-              {line}
-            </span>
+            <span
+              className={inlineTitle ? undefined : "block"}
+              dangerouslySetInnerHTML={{ __html: line }}
+            />
           </Fragment>
         ))}
       </LettersSlideUp>

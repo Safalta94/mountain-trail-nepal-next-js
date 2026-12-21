@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getWhyChooseUsPage } from "@/lib/api/why-choose-us";
+import { getHomepageData } from "@/lib/api/homepage";
 import WhyChooseUsTemplate from "@/modules/shared/components/about/why-choose-us-template";
 
 export const metadata: Metadata = {
@@ -8,8 +8,12 @@ export const metadata: Metadata = {
     "Meaningful experiences, guided by local knowledge. Discover why travellers choose Mountain Trail Nepal.",
 };
 
-export default async function WhyChooseUs() {
-  const page = await getWhyChooseUsPage();
+// Homepage data is fetched per request (no-store), so let this route block
+// on the server instead of requiring an instant static shell.
+export const instant = false;
 
-  return <WhyChooseUsTemplate page={page} />;
+export default async function WhyChooseUs() {
+  const homepage = await getHomepageData();
+
+  return <WhyChooseUsTemplate homepage={homepage} />;
 }

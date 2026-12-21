@@ -12,13 +12,13 @@ export function TripFactsSection({ data }: TripFactsSectionProps) {
   const items = [
     { label: "Duration", icon: "duration", value: data.duration },
     { label: "Route", icon: "route", value: data.route },
-    // Static Version: not in the API
-    { label: "Activity", icon: "activity", value: "Wellness & Rafting" },
+    { label: "Activity", icon: "activity", value: data.activity },
     { label: "Accommodations", icon: "accommodations", value: data.accommodations },
     { label: "Meals", icon: "meals", value: data.meals },
-    // Static Version: not in the API
-    { label: "Difficulty", icon: "difficulty", value: "Moderate Grade" },
-  ].filter((item) => item.value);
+    { label: "Difficulty", icon: "difficulty", value: data.difficulty },
+  ]
+  .map((item) => ({ ...item, value: item.value?.trim() }))
+  .filter((item) => item.value);
 
   return (
     <section id="trip-facts" className="trip-facts__section">
@@ -27,22 +27,23 @@ export function TripFactsSection({ data }: TripFactsSectionProps) {
 
         <dl className="trip-facts__list">
           {items.map((item) => (
-            <div key={item.label} className="trip-facts__item">
-              <div className="trip-facts__icon">
-                <Image
-                  src={`/images/trip-facts/${item.icon}.svg`}
-                  alt={`${item.label} icon`}
-                  aria-hidden="true"
-                  width={21}
-                  height={21}
-                />
-              </div>
-
-              <div className="trip-facts__text">
-                <dt>{item.label}</dt>
-                <dd>{item.value}</dd>
-              </div>
+           <div key={item.label} className="trip-facts__item">
+            <div className="trip-facts__icon">
+              <Image
+                src={`/images/trip-facts/${item.icon}.svg`}
+                alt=""
+                aria-hidden="true"
+                width={21}
+                height={21}
+                className="block"
+              />
             </div>
+
+            <div className="trip-facts__text">
+              <dt>{item.label}</dt>
+              <dd>{item.value}</dd>
+            </div>
+          </div>
           ))}
         </dl>
       </Reveal>

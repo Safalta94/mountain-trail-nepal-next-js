@@ -11,7 +11,6 @@ interface Props {
   as?: ElementType;
   children: ReactNode;
   className?: string;
-  delay?: number;
 }
 
 function groupCharsByLine(words: HTMLElement[]): HTMLElement[][] {
@@ -36,7 +35,6 @@ export function LettersSlideUp({
   as: Tag = "h2",
   children,
   className,
-  delay = 0,
 }: Props) {
   const ref = useRef<HTMLElement>(null);
 
@@ -74,7 +72,6 @@ export function LettersSlideUp({
       const lines = groupCharsByLine(split.words ?? []);
 
       tl = gsap.timeline({
-        delay,
         scrollTrigger: { trigger: el, start: "top 88%", once: true },
         onComplete: () => {
           played = true;
@@ -124,7 +121,7 @@ export function LettersSlideUp({
       ro.disconnect();
       teardown();
     };
-  }, [delay]);
+  }, []);
 
   return (
     <Tag ref={ref} className={`letters-slide-up ${className ?? ""}`}>

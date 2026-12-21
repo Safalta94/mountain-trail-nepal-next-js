@@ -2,22 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { formatPrice } from "@/lib/utils";
 
 interface BookingBarProps {
   price: number;
   reserveHref: string;
-  inquireHref?: string; // leave out for a single-button bar
-  reserveLabel?: string;
-  unit?: string;
+  inquireHref: string;
 }
 
-export function BookingBar({
-  price,
-  reserveHref,
-  inquireHref,
-  reserveLabel = "Reserve",
-  unit = "per person",
-}: BookingBarProps) {
+export function BookingBar({ price, reserveHref, inquireHref }: BookingBarProps) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -43,33 +36,25 @@ export function BookingBar({
     <div className="booking-bar" data-show={show} inert={!show}>
       <p className="booking-bar__price">
         <span className="booking-bar__amount">
-          {price ? `USD ${price.toLocaleString("en-US")}` : "Price on request"}
+          {price ? `USD ${formatPrice(price)}` : "Price on request"}
         </span>
-        {price > 0 && <span className="booking-bar__unit">{unit}</span>}
+        {price > 0 && <span className="booking-bar__unit">per person</span>}
       </p>
 
-      <div
-        className={
-          inquireHref
-            ? "booking-bar__actions"
-            : "booking-bar__actions booking-bar__actions--single"
-        }
-      >
-        {inquireHref && (
-          <Button
-            href={inquireHref}
-            variant="secondary"
-            className="booking-bar__btn"
-          >
-            Inquire
-          </Button>
-        )}
+      <div className="booking-bar__actions">
+        <Button
+          href={inquireHref}
+          variant="secondary"
+          className="booking-bar__btn"
+        >
+          Inquire
+        </Button>
         <Button
           href={reserveHref}
           variant="primary"
           className="booking-bar__btn"
         >
-          {reserveLabel}
+          Reserve
         </Button>
       </div>
     </div>

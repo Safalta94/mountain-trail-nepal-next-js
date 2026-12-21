@@ -4,21 +4,12 @@ import { useState } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
-import type { ItineraryPricing } from "@/lib/api/itinerary";
+import type {
+  ItineraryExtraDetails,
+  ItineraryPricing,
+} from "@/lib/api/itinerary";
+import { decodeHtml, formatPrice } from "@/lib/utils";
 import { BookingBar } from "./booking-bar";
-
-// Static Version: not in the API
-const WHY_ITEMS = [
-  { label: "Expert local guides", icon: "/images/booking/guides.svg" },
-  { label: "Safe and secure journeys", icon: "/images/booking/safe.svg" },
-  { label: "Trips made for you", icon: "/images/booking/tailored.svg" },
-  { label: "Support throughout your journey", icon: "/images/booking/support.svg" },
-];
-
-/** 1110 -> "1,110" */
-function formatPrice(price: number) {
-  return price.toLocaleString("en-US");
-}
 
 /** Largest group size: "4-8 pax" -> 8 */
 function getGroupMax(noOfPerson: string) {
@@ -27,14 +18,21 @@ function getGroupMax(noOfPerson: string) {
 
 interface BookingCardProps {
   data: ItineraryPricing;
+  extra: ItineraryExtraDetails | null;
 }
 
-export function BookingCard({ data }: BookingCardProps) {
+export function BookingCard({ data, extra }: BookingCardProps) {
   const [travelers, setTravelers] = useState(1);
 
   const groups = data.group_prices;
-  const maxTravelers = groups.map((g) => getGroupMax(g.no_of_person)).at(-1) ?? 4;
+  const maxTravelers =
+    groups.map((g) => getGroupMax(g.no_of_person)).at(-1) ?? 4;
   const travelerOptions = Array.from({ length: maxTravelers }, (_, i) => i + 1);
+
+  // Skip entries with an empty title (the CMS can send blank ones)
+  const whyItems = (extra?.travel_with_us ?? []).filter((item) =>
+    item.title.trim(),
+  );
 
   const applyDiscount = (price: string | null) =>
     Math.round(Number(price) * (1 - Number(data.discount_percent) / 100));
@@ -75,7 +73,10 @@ export function BookingCard({ data }: BookingCardProps) {
 
                 <div className="booking__contents">
                   <div className="booking__field">
-                    <label htmlFor="booking-travelers" className="booking__label">
+                    <label
+                      htmlFor="booking-travelers"
+                      className="booking__label"
+                    >
                       Number of Travelers
                     </label>
                     <div className="booking__select">
@@ -105,10 +106,6 @@ export function BookingCard({ data }: BookingCardProps) {
                   <div className="booking__total" aria-live="polite">
                     <div className="booking__total-text">
                       <p className="booking__eyebrow">Estimated Trip Total</p>
-                      {/* Static Version: not in the API */}
-                      <p className="booking__note">
-                        Inclusive of ACAP permits &amp; taxes
-                      </p>
                     </div>
                     <div className="booking__total-price">
                       <p className="booking__total-value">
@@ -153,56 +150,78 @@ export function BookingCard({ data }: BookingCardProps) {
             </div>
           </div>
 
-          <hr className="booking__divider" />
+          {whyItems.length > 0 && (
+            <>
+              <hr className="booking__divider" />
 
-          <div className="booking__why">
-            <h3>Why Travel With Us?</h3>
-            <ul>
-              {WHY_ITEMS.map((item) => (
-                <li key={item.label}>
-                  <Image src={item.icon} alt="" width={18} height={18} />
-                  <span>{item.label}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+              <div className="booking__why">
+                <h3>Why Travel With Us?</h3>
+                <ul>
+                  {whyItems.map((item) => (
+                    <li key={item.title}>
+                      <Image src={item.icon} alt="" width={18} height={18} />
+                      <span dangerouslySetInnerHTML={{ __html: item.title }} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </>
+          )}
         </Reveal>
 
         {/* Desktop: in the sidebar, under the booking card */}
-        <BookingCustom className="max-lg:hidden!" />
+        <BookingCustom extra={extra} className="max-lg:hidden!" />
       </aside>
 
       {/* Mobile and tablet: last in the section, after the FAQ */}
-      <BookingCustom className="lg:hidden!" />
+      <BookingCustom extra={extra} className="lg:hidden!" />
 
       <BookingBar price={price} reserveHref="/contact" inquireHref="/contact" />
     </>
   );
 }
 
-// Static Version: not in the API
-function BookingCustom({ className }: { className: string }) {
+function BookingCustom({
+  extra,
+  className,
+}: {
+  extra: ItineraryExtraDetails | null;
+  className: string;
+}) {
+  if (!extra) return null;
+
+  const { expert_name, expert_image, expert_designation, expert_phone } = extra;
+  if (!expert_name && !expert_phone) return null;
+
+  const tel = expert_phone?.replace(/[^\d+]/g, "");
+
   return (
     <Reveal className={`booking__custom ${className}`}>
       <div className="booking__custom-text">
         <h3>Need custom dates?</h3>
-        <a href="tel:+97714700000">+977 1 4700000</a>
+        {expert_phone && <a href={`tel:${tel}`}>{expert_phone}</a>}
       </div>
 
-      <div className="booking__guide">
-        <div className="booking__guide-avatar">
-          <Image
-            src="/images/booking/guide.jpg"
-            alt="Acharya Pasang Gurung"
-            fill
-            sizes="44px"
-          />
+      {expert_name && (
+        <div className="booking__guide">
+          {expert_image && (
+            <div className="booking__guide-avatar">
+              <Image
+                src={expert_image}
+                alt={decodeHtml(expert_name)}
+                fill
+                sizes="44px"
+              />
+            </div>
+          )}
+          <div className="booking__guide-text">
+            <p dangerouslySetInnerHTML={{ __html: expert_name }} />
+            {expert_designation && (
+              <p dangerouslySetInnerHTML={{ __html: expert_designation }} />
+            )}
+          </div>
         </div>
-        <div className="booking__guide-text">
-          <p>Acharya Pasang Gurung</p>
-          <p>Lead Mindfulness &amp; Sound Master</p>
-        </div>
-      </div>
+      )}
     </Reveal>
   );
 }

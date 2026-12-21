@@ -44,7 +44,7 @@ export function BlogSection({ data }: BlogSectionProps) {
                 category: post.category,
                 date: formatDate(post.date),
                 // Static Version: the API has no slug yet.
-                // When it does, use: `/blog/${post.slug}`
+                // When it does, use: `/${post.slug}`
                 href: "/blogs",
               }}
             />

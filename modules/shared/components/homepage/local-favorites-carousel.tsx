@@ -6,6 +6,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import type { EmblaOptionsType } from "embla-carousel";
 import Autoplay from "embla-carousel-autoplay";
 import type { LocalFavoritePage } from "@/lib/api/homepage";
+import { getDestinationHref } from "@/lib/utils";
 
 function ArrowRight() {
   return (
@@ -49,7 +50,7 @@ export function LocalFavoritesCarousel({
           {slides.map((item, i) => (
             <div key={`${item.id}-${i}`} className="favorites__slide">
               <div className="favorites__card">
-                <Link href={`/${item.slug}`} draggable={false}>
+                <Link href={getDestinationHref(item.title)} draggable={false}>
                   {item.featured_image && (
                     <Image
                       src={item.featured_image}

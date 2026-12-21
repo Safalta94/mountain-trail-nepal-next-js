@@ -53,6 +53,8 @@ export type HandpickedTrip = {
   featured_image: string | false;
   duration?: string;
   trip_levels: { name: string; slug: string; icon: string }[] | false;
+  /** Where the card links to. Defaults to the trip page. */
+  href?: string;
 };
 
 export type HomepageHandpickedTrips = {

@@ -4,12 +4,14 @@ import { BASE_URL } from '@/lib/config'
 import { getAllItinerarySlugs } from '@/lib/api/itinerary'
 import { getAllServiceSlugs } from '@/lib/api/service'
 import { getAllBlogSlugs } from '@/lib/api/single-blog'
+import { getAllDestinationSlugs } from '@/lib/api/single-destination'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    const [services, itineraries, posts] = await Promise.all([
+    const [services, itineraries, posts, destinations] = await Promise.all([
         getAllServiceSlugs(),
         getAllItinerarySlugs(),
         getAllBlogSlugs(),
+        getAllDestinationSlugs(),
     ])
 
     const url = (path: string) => `${BASE_URL}${path}`
@@ -35,8 +37,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             changeFrequency: 'weekly' as const,
             priority: 0.7,
         })),
+        ...destinations.map((slug) => ({
+            url: url(`/${slug}`),
+            changeFrequency: 'weekly' as const,
+            priority: 0.7,
+        })),
         ...posts.map((slug) => ({
-            url: url(`/blog/${slug}`),
+            url: url(`/${slug}`),
             changeFrequency: 'monthly' as const,
             priority: 0.5,
         })),

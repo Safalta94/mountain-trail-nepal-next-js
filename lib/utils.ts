@@ -8,7 +8,12 @@ export function getLink(link: string, fallback: string) {
   return link && link !== "#" ? link : fallback;
 }
 
-/** Turns CMS codes such as "&#038;" into normal characters. */
+/** 1110 -> "1,110" */
+export function formatPrice(price: number) {
+  return price.toLocaleString("en-US");
+}
+
+/** Turns CMS codes such as "&#038;" into normal characters (for alt and aria-label text). */
 export function decodeHtml(text: string) {
   return text
     .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
@@ -20,4 +25,9 @@ export function getListItems(html: string | null) {
   return [...(html ?? "").matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map(
     (match) => match[1].trim(),
   );
+}
+
+/** The URL of a destination page, from its name (e.g. "Shivapuri"). */
+export function getDestinationHref(name: string) {
+  return `/${name.trim().toLowerCase().replace(/\s+/g, "-")}`;
 }

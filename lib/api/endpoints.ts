@@ -8,4 +8,9 @@ export const API_ENDPOINTS = {
   tripSlugs: `${WP_API_URL}/wp/v2/posts?_fields=slug&per_page=100`,
   trips: (search: string) =>
     `${WP_API_URL}/wp/v2/posts?per_page=100&_embed=wp:featuredmedia,wp:term&search=${encodeURIComponent(search)}`,
+  destinations: `${WP_API_URL}/wp/v2/destination?per_page=100&_fields=id,name,slug,description`,
+  destinationTrips: (id: number) =>
+    `${WP_API_URL}/wp/v2/posts?per_page=100&_embed=wp:featuredmedia,wp:term&destination=${id}`,
+  service: (slug: string) =>
+    `${API_BASE_URL}/service-single/${encodeURIComponent(slug)}`,
 } as const;

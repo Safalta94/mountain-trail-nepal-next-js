@@ -5,7 +5,7 @@ import type { Itinerary } from "@/lib/api/itinerary";
 import { getListItems } from "@/lib/utils";
 
 interface InclusionsSectionProps {
-  data: Itinerary;
+  data: Pick<Itinerary, "includes" | "excludes">;
 }
 
 export function InclusionsSection({ data }: InclusionsSectionProps) {

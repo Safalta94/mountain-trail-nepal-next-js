@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { resolveSlug } from "@/lib/api/resolve-slug";
+import BlogDetailTemplate from "@/modules/shared/blog/template/blog-detail-template";
+import DestinationDetailTemplate from "@/modules/shared/destinations/template/destination-detail-template";
 import ExperienceDetailTemplate from "@/modules/shared/experiences/template/experience-detail-template";
 import ServiceDetailTemplate from "@/modules/shared/services/template/service-detailed-template";
 
@@ -24,6 +26,14 @@ async function SlugContent({
 
   if (content.type === "service") {
     return <ServiceDetailTemplate service={content.data} />;
+  }
+
+  if (content.type === "destination") {
+    return <DestinationDetailTemplate destination={content.data} />;
+  }
+
+  if (content.type === "blog") {
+    return <BlogDetailTemplate blog={content.data} />;
   }
 
   return <ExperienceDetailTemplate trip={content.data} />;

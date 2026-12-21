@@ -465,10 +465,9 @@ html[data-menu-closed] body::before {
     position: static;
     width: 100%;
     height: auto;
-    aspect-ratio: auto 16 / 9; /* 16:9 only until the video's real size loads */
+    aspect-ratio: auto 16 / 9;
   }
 
-  /* Content sits below the video */
   .banner__content {
     height: auto;
     background: var(--background);
@@ -494,8 +493,6 @@ html[data-menu-closed] body::before {
     filter: drop-shadow(0 2px 8px rgb(0 0 0 / 0.14));
   }
 
-  /* The search bar is see-through white over the video; on the white
-     background here it needs a solid fill, an outline and dark text. */
   .banner__search form {
     background: #fff;
     box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
@@ -516,7 +513,6 @@ html[data-menu-closed] body::before {
     opacity: 0.75;
   }
 
-  /* Trust bar: centred, dark on white */
   .banner__trust {
     align-items: center;
     gap: 16px;
@@ -524,8 +520,6 @@ html[data-menu-closed] body::before {
     padding-bottom: 0;
   }
 
-  /* Smaller badges so the search bar stays the focus. Sized by height so
-     both come out at a similar width (~120px). */
   .banner__trust-img {
     width: auto;
   }
@@ -752,10 +746,6 @@ html[data-menu-closed] body::before {
 
 /* Journeys Section */
 
-.journeys__heading {
-  @apply font-secondary mb-6 text-[28px] font-normal leading-9 text-[#02458B];
-}
-
 .journeys__grid {
   @apply grid w-full grid-cols-1 items-start gap-10 md:grid-cols-2 md:gap-10 lg:grid-cols-4;
 }
@@ -773,7 +763,7 @@ html[data-menu-closed] body::before {
 }
 
 .journeys__media img {
-  object-position: center; /* or top, bottom, left, right */
+  object-position: center;
 }
 
 .journeys__card:hover .journeys__media img {
@@ -790,10 +780,6 @@ html[data-menu-closed] body::before {
 
 .journeys__text p {
   @apply text-trim text-base font-normal leading-6 text-body;
-  /* At most 2 lines, ending with "…". Only the top is trimmed here: a bottom trim
-     ends the box at the baseline, so the clip would cut off g, y and p. The
-     negative margin takes back the space below line 2 (half-leading + descent
-     of Geist at 16px/24px), so the card keeps the same height as with text-trim. */
   text-box: trim-start cap alphabetic;
   margin-bottom: -7px;
   display: -webkit-box;
@@ -871,7 +857,6 @@ html[data-menu-closed] body::before {
   @apply mx-auto flex w-full max-w-[1086px] flex-col items-center;
 }
 
-/* Slider below lg (same behaviour as Local Favorites), grid from lg up */
 .why-travel__viewport {
   @apply mb-[32px] w-full cursor-grab select-none overflow-hidden active:cursor-grabbing md:mb-[52px] lg:cursor-auto lg:select-auto lg:overflow-visible;
 }
@@ -1048,8 +1033,6 @@ html[data-menu-closed] body::before {
   @apply flex h-full flex-col gap-8 rounded-[20px] bg-[#EDEDEF] p-6;
 }
 
-/* flex-1: fills the card's spare height so the divider and author line up
-   across cards when one quote is longer */
 .testimonials__content {
   @apply flex flex-1 flex-col gap-[30px];
 }
@@ -1277,14 +1260,6 @@ html[data-menu-closed] body::before {
   @apply flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10;
 }
 
-.itinerary-hero__actions {
-  @apply flex shrink-0 items-center gap-[5px];
-}
-
-.itinerary-hero__action {
-  @apply flex h-[38px] w-12 cursor-pointer items-center justify-center rounded-[20px] border border-black/12 bg-white shadow-[0_1px_1px_rgb(0_0_0/0.08)] transition-colors duration-300 hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#02458B];
-}
-
 .itinerary-hero__gallery {
   display: flex;
   flex-direction: column;
@@ -1302,16 +1277,6 @@ html[data-menu-closed] body::before {
 
 .itinerary-hero__image img {
   object-fit: cover;
-}
-
-.itinerary-hero__image::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border-radius: inherit;
-  pointer-events: none;
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
 }
 
 .itinerary-hero__image-btn {
@@ -1371,8 +1336,6 @@ html[data-menu-closed] body::before {
   }
 }
 
-/* Below 640px the thumbnails are narrower than the button, so it sits on the
-   main image instead. From 640px up it stays on the last thumbnail. */
 .itinerary-hero__view-all--thumb {
   display: none;
 }
@@ -1472,7 +1435,13 @@ html[data-menu-closed] body::before {
 }
 
 .trip-facts__item {
-  @apply flex min-w-0 items-center gap-3 rounded-xl p-2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 10px;
+  border-radius: 12px;
 }
 
 .trip-facts__icon {
@@ -1484,21 +1453,40 @@ html[data-menu-closed] body::before {
 }
 
 .trip-facts__text {
-  @apply flex min-w-0 flex-col gap-2.5;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
 }
 
 .trip-facts__text dt {
-  @apply font-primary text-trim text-xs font-semibold uppercase leading-none tracking-[0.3px] text-[#424B55];
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: #424b55;
+  text-box: trim-both cap alphabetic;
 }
 
 .trip-facts__text dd {
-  @apply font-primary text-[15px] font-normal leading-5 text-[#1C1C1C];
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #1c1c1c;
+  text-box: trim-both cap alphabetic;
 }
 
 /* Itinerary Layout */
 
 .itinerary__layout {
-  @apply flex flex-col gap-8 pb-0 md:pt-20 lg:grid lg:grid-cols-[minmax(0,1fr)_346px] lg:items-start lg:gap-[33px] lg:pt-[52px];
+  @apply flex flex-col gap-8 pb-0 md:pt-20 lg:grid lg:grid-cols-[minmax(0,1fr)_346px] lg:items-start lg:gap-[33px] lg:p-[52px];
 }
 
 .itinerary__main {
@@ -1570,10 +1558,6 @@ html[data-menu-closed] body::before {
   @apply text-trim text-[12px] font-semibold uppercase leading-[26px] text-body;
 }
 
-.booking__note {
-  @apply text-trim text-xs font-normal leading-4 text-body;
-}
-
 .booking__price {
   @apply flex flex-col gap-3;
 }
@@ -1586,7 +1570,6 @@ html[data-menu-closed] body::before {
   @apply font-secondary text-trim text-[44px] leading-[47px] tracking-[-1px] text-[#02458B];
 }
 
-/* Discount: struck original price stacked above the unit */
 .booking__amount-unit {
   @apply flex flex-col gap-2;
 }
@@ -1795,19 +1778,6 @@ html[data-menu-closed] body::before {
   .booking-bar {
     transition: none;
   }
-}
-
-.booking-bar__actions--single {
-  display: flex;
-  flex: 0 0 auto;
-  max-width: none;
-  justify-content: flex-end;
-}
-
-.booking-bar__actions--single .booking-bar__btn {
-  width: auto;
-  min-width: 150px;
-  padding-inline: 28px;
 }
 
 /* Detail Itinerary Section */
@@ -3040,7 +3010,6 @@ html[data-menu-closed] body::before {
   box-shadow: 0 1px 1px #ffffff;
 }
 
-/* Bottom divider on the last item: desktop only (matches itinerary FAQ) */
 @media (min-width: 768px) {
   .faq-page__list .faq__item:last-child::after {
     content: "";
@@ -3362,7 +3331,7 @@ a.contact-hero__detail {
 /* About Mission & Vision Section */
 
 .about-mv__section > .container {
-  @apply md:pt-20;
+  @apply md:pt-20 md:pb-20;
 }
 
 .about-mv__grid {
@@ -3938,7 +3907,6 @@ a.contact-hero__detail {
 
 /* Mobile and tablet heroes */
 @media (max-width: 1023px) {
-  /* Less space on top only */
   .service-hero__section > .container {
     padding-top: 0;
     padding-bottom: 32px;
@@ -3960,7 +3928,6 @@ a.contact-hero__detail {
     padding-top: 16px !important;
   }
 
-  /* Image first, keeps side padding, no radius */
     .service-hero__image,
   .single-blog-hero__image {
     order: -1;
@@ -3973,7 +3940,6 @@ a.contact-hero__detail {
     aspect-ratio: 4 / 3;
   }
 
-  /* Tighter text spacing */
   .service-hero__inner,
   .single-blog-hero__inner {
     gap: 24px;
@@ -3994,7 +3960,6 @@ a.contact-hero__detail {
     line-height: 24px;
   }
 
-  /* Smaller button, still easy to tap */
   .service-hero__text .btn-fx {
     height: 44px;
     padding: 0 20px;
@@ -4009,7 +3974,6 @@ a.contact-hero__detail {
     aspect-ratio: 16 / 9;
   }
 
-  /* Keeps the head from being cropped */
   .service-hero__image img {
     object-position: center top;
   }

@@ -6,19 +6,13 @@ import type { Itinerary } from "@/lib/api/itinerary";
 import { decodeHtml } from "@/lib/utils";
 import { ItineraryHeroGallery } from "@/modules/shared/components/itinerary/itinerary-hero-gallery";
 
-// Static Version: not in the API, and the buttons don't do anything yet
-const ACTIONS = [
-  { name: "download", label: "Download itinerary" },
-  { name: "heart", label: "Save to favorites" },
-  { name: "share", label: "Share this trip" },
-];
-
 interface ItineraryHeroSectionProps {
-  data: Itinerary;
+  data: Pick<Itinerary, "title" | "banner" | "featured_image">;
 }
 
 export function ItineraryHeroSection({ data }: ItineraryHeroSectionProps) {
   const { banner } = data;
+  // Plain text for the photo alt text
   const title = decodeHtml(data.title);
 
   // Use the featured image when the banner has no photos
@@ -51,30 +45,11 @@ export function ItineraryHeroSection({ data }: ItineraryHeroSectionProps) {
               as="h1"
               align="left"
               eyebrow={banner.mini_title ?? undefined}
-              title={title}
+              title={data.title}
               description={banner.short_description ?? undefined}
               inlineTitle
               className="max-w-[750px] mb-0!"
             />
-
-            <Reveal className="itinerary-hero__actions" delay={250}>
-              {ACTIONS.map(({ name, label }) => (
-                <button
-                  key={name}
-                  type="button"
-                  className="itinerary-hero__action"
-                  aria-label={label}
-                >
-                  <Image
-                    src={`/images/itinerary/${name}.svg`}
-                    alt={`${label} icon`}
-                    aria-hidden="true"
-                    width={18}
-                    height={16}
-                  />
-                </button>
-              ))}
-            </Reveal>
           </div>
         </div>
 
