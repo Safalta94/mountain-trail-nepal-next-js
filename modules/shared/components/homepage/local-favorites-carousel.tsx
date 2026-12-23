@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import useEmblaCarousel from "embla-carousel-react";
-import type { EmblaOptionsType } from "embla-carousel";
 import Autoplay from "embla-carousel-autoplay";
 import type { LocalFavoritePage } from "@/lib/api/homepage";
 import { getDestinationHref } from "@/lib/utils";
@@ -22,17 +21,12 @@ function ArrowRight() {
   );
 }
 
-const OPTIONS: EmblaOptionsType = {
-  loop: true,
-  align: "start",
-};
-
 export function LocalFavoritesCarousel({
   items,
 }: {
   items: LocalFavoritePage[];
 }) {
-  const [emblaRef, emblaApi] = useEmblaCarousel(OPTIONS, [
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start" }, [
     Autoplay({
       delay: 3500,
       stopOnInteraction: false,
@@ -40,7 +34,6 @@ export function LocalFavoritesCarousel({
     }),
   ]);
 
-  // The loop needs enough slides to fill wide screens
   const slides = items.length >= 8 ? items : [...items, ...items];
 
   return (
@@ -60,7 +53,6 @@ export function LocalFavoritesCarousel({
                   />
                   <div className="favorites__overlay" />
                   <div className="favorites__text">
-                    {/* Title comes from WordPress with HTML entities (e.g. &#038;) */}
                     <h3 dangerouslySetInnerHTML={{ __html: item.title }} />
                     {item.subtitle && <p>{item.subtitle}</p>}
                   </div>

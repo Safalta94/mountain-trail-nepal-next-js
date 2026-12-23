@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
 import { Section, SectionHeading } from "@/components/layouts/section";
@@ -76,7 +76,6 @@ function TestimonialCard({ item }: { item: Testimonial }) {
             />
           </div>
         </div>
-        {/* Content comes from WordPress as HTML, already in quote marks */}
         <div
           className="testimonials__quote"
           dangerouslySetInnerHTML={{ __html: item.content }}
@@ -106,7 +105,6 @@ function TestimonialCard({ item }: { item: Testimonial }) {
 interface TestimonialsSectionProps {
   data?: HomepageTestimonials;
   className?: string;
-  /** "carousel" = heading + slider (default). "grid" = no heading, all cards in a 3-column grid. */
   variant?: "carousel" | "grid";
 }
 
@@ -119,22 +117,19 @@ export function TestimonialsSection({
     align: "start",
     containScroll: "trimSnaps",
   });
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(true);
-
-  const onSelect = useCallback((api: NonNullable<typeof emblaApi>) => {
-    setCanPrev(api.canScrollPrev());
-    setCanNext(api.canScrollNext());
-  }, []);
+  const [, rerender] = useState(0);
 
   useEffect(() => {
     if (!emblaApi) return;
-    onSelect(emblaApi);
-    emblaApi.on("select", onSelect).on("reInit", onSelect);
+    const update = () => rerender((n) => n + 1);
+    emblaApi.on("select", update).on("reInit", update);
     return () => {
-      emblaApi.off("select", onSelect).off("reInit", onSelect);
+      emblaApi.off("select", update).off("reInit", update);
     };
-  }, [emblaApi, onSelect]);
+  }, [emblaApi]);
+
+  const canPrev = emblaApi?.canScrollPrev() ?? false;
+  const canNext = emblaApi?.canScrollNext() ?? true;
 
   const items = data?.testimonials || [];
 

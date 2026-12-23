@@ -11,7 +11,7 @@ import { Suspense } from "react";
 const EXPERIENCE_CHILDREN: NavItem[] = [
   { group: "Nature", label: "Day Hikes & Nature Walks", href: "/day-hikes-nature-walks" },
   { group: "Nature", label: "Nature Experiences", href: "/nature-cultural-experiences" },
-  { group: "Nature", label: "Forest & Nature Escapes", href: "/experiences/forest-escapes" },
+  { group: "Nature", label: "Forest & Nature Escapes", href: "/experiences" },
 
   { group: "Wellness", label: "Weekend Wellness Retreats", href: "/weekend-wellness-retreats" },
   { group: "Wellness", label: "Yoga & Meditation", href: "/yoga-meditation-spirituality" },
@@ -74,14 +74,17 @@ export function SiteHeader({
   whatsappHref,
   viberHref,
 }: SiteHeaderProps) {
-  // Add the dropdown links to the menu items that have one
   const items: NavItem[] = navigation.map((item) => ({
     ...item,
     ...MENUS[item.label.trim().toLowerCase()],
   }));
 
   const logoLink = (
-    <Link href="/" className="block shrink-0">
+    <Link
+      href="/"
+      className="block shrink-0"
+      aria-label={logo ? undefined : "Mountain Trail Nepal home"}
+    >
       {logo && (
         <Image
           src={logo.url}
@@ -89,7 +92,7 @@ export function SiteHeader({
           width={115}
           height={79}
           priority
-          className="h-auto w-20 transition-[filter] duration-300 md:w-24 lg:w-[115px] group-has-[[data-nav]:hover]/header:brightness-0 group-has-[[data-nav]:hover]/header:invert"
+          className="h-auto w-20 md:w-24 lg:w-[115px]"
         />
       )}
     </Link>

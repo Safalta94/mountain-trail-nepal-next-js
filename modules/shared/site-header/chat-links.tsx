@@ -13,12 +13,12 @@ const ICON = "size-10 lg:size-[47px]";
 const CUTOUT =
   "[mask-image:radial-gradient(circle_at_var(--cut-x,calc(150%_-_9px))_var(--cut-y,50%),transparent_20px,black_20.5px)] lg:[mask-image:radial-gradient(circle_at_var(--cut-x,calc(150%_-_9px))_var(--cut-y,50%),transparent_23.5px,black_24px)]";
 const STIFFNESS = 220;
-const DAMPING = 2 * Math.sqrt(STIFFNESS); // critical damping: fast, no wobble
+const DAMPING = 2 * Math.sqrt(STIFFNESS);
 const PULL_PX = 8;
 const DELAY_MS = 90;
 const ZONE_PX = 34;
-const RETURN_POS = 0.985; // return starts when this close to the swapped spot...
-const RETURN_VEL = 0.35; // ...and nearly at rest, so there's no jerk
+const RETURN_POS = 0.985;
+const RETURN_VEL = 0.35;
 
 const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
 
@@ -60,18 +60,15 @@ export default function ChatLinks({ whatsappHref, viberHref }: ChatLinksProps) {
       a.style.transform = `translate(${g * x}px, ${-5 * lift}px) scale(${scale})`;
       b.style.transform = `translate(${-g * x}px, ${5 * lift}px) scale(${scale})`;
 
-      // at rest (or in the hidden header), use the CSS default
       if (!g || x === 0) {
         resetCutout();
         return;
       }
-      // Viber's centre relative to WhatsApp's centre
       a.style.setProperty("--cut-x", `calc(50% + ${(g * (1 - 2 * x)) / scale}px)`);
       a.style.setProperty("--cut-y", `calc(50% + ${(10 * lift) / scale}px)`);
     };
 
     const step = (ts: number) => {
-      // fixed sub-steps keep the spring stable even if a frame is slow
       let dt = Math.min((ts - last) / 1000, 0.05);
       last = ts;
       while (dt > 0) {
@@ -81,7 +78,6 @@ export default function ChatLinks({ whatsappHref, viberHref }: ChatLinksProps) {
         dt -= h;
       }
 
-      // swap is nearly done and nearly at rest → flow straight into the return
       if (playing && target === 1 && x >= RETURN_POS && Math.abs(v) < RETURN_VEL) {
         playing = false;
         target = 0;
@@ -172,13 +168,13 @@ export default function ChatLinks({ whatsappHref, viberHref }: ChatLinksProps) {
 
       {viberHref && (
         <a ref={vbRef} href={viberHref} aria-label="Chat on Viber" className="-ml-[9px] shrink-0">
-        <Image
-          src="/images/viber.svg"
-          alt="viber-icon"
-          width={47}
-          height={47}
-          className={`${ICON} [clip-path:circle(42%)]`}
-        />       
+          <Image
+            src="/images/viber.svg"
+            alt="viber-icon"
+            width={47}
+            height={47}
+            className={`${ICON} [clip-path:circle(42%)]`}
+          />
         </a>
       )}
     </div>

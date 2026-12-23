@@ -17,8 +17,8 @@ export function TripFactsSection({ data }: TripFactsSectionProps) {
     { label: "Meals", icon: "meals", value: data.meals },
     { label: "Difficulty", icon: "difficulty", value: data.difficulty },
   ]
-  .map((item) => ({ ...item, value: item.value?.trim() }))
-  .filter((item) => item.value);
+    .map((item) => ({ ...item, value: item.value?.trim() }))
+    .filter((item) => item.value);
 
   return (
     <section id="trip-facts" className="trip-facts__section">
@@ -27,23 +27,23 @@ export function TripFactsSection({ data }: TripFactsSectionProps) {
 
         <dl className="trip-facts__list">
           {items.map((item) => (
-           <div key={item.label} className="trip-facts__item">
-            <div className="trip-facts__icon">
-              <Image
-                src={`/images/trip-facts/${item.icon}.svg`}
-                alt=""
-                aria-hidden="true"
-                width={21}
-                height={21}
-                className="block"
-              />
-            </div>
+            <div key={item.label} className="trip-facts__item">
+              <div className="trip-facts__icon">
+                <Image
+                  src={`/images/trip-facts/${item.icon}.svg`}
+                  alt=""
+                  aria-hidden="true"
+                  width={21}
+                  height={21}
+                  className="block"
+                />
+              </div>
 
-            <div className="trip-facts__text">
-              <dt>{item.label}</dt>
-              <dd>{item.value}</dd>
+              <div className="trip-facts__text">
+                <dt>{item.label}</dt>
+                <dd>{item.value}</dd>
+              </div>
             </div>
-          </div>
           ))}
         </dl>
       </Reveal>

@@ -1,5 +1,5 @@
 import { cacheLife } from "next/cache";
-import { fetchApi } from "./client";
+import { fetchApi, fetchJson } from "./client";
 import { API_ENDPOINTS } from "./endpoints";
 import type { HomepageCta } from "./homepage";
 
@@ -22,7 +22,7 @@ export type ServiceGuides = {
   }[];
 };
 
-export type ServicePage = {
+type ServicePage = {
   id: number;
   title: string;
   button_text: string | null;
@@ -31,13 +31,13 @@ export type ServicePage = {
   featured_image: string | false | null;
 };
 
-export type ServiceInfo = {
+type ServiceInfo = {
   id: number;
   name: string;
   slug: string;
 };
 
-export type ServiceImage = {
+type ServiceImage = {
   id: number;
   url: string;
   alt: string;
@@ -49,22 +49,21 @@ export type ServiceAbout = {
   short_content: string;
 };
 
-/** Taxonomy term returned by WordPress (level, activity, destination) */
-export type ServiceTerm = {
+type ServiceTerm = {
   id: number;
   name: string;
   slug: string;
 };
 
-export type ServiceTripItem = {
+type ServiceTripItem = {
   id: number;
   title: string;
   slug: string;
   excerpt: string;
   featured_image: ServiceImage | false | null;
-  trip_duration: string; // can be "" when empty
+  trip_duration: string;
   trip_level: ServiceTerm[] | false;
-  price: number | string | null; // API sends "" when empty
+  price: number | string | null;
   trip_activities?: ServiceTerm[] | false | null;
 };
 
@@ -74,7 +73,7 @@ export type ServiceTrips = {
   trips: ServiceTripItem[] | false;
 };
 
-export type ServiceActivityItem = {
+type ServiceActivityItem = {
   image: string | false | null;
   title: string;
   short_content: string;
@@ -86,7 +85,7 @@ export type ServiceActivities = {
   items: ServiceActivityItem[] | false;
 };
 
-export type ServiceExpert = {
+type ServiceExpert = {
   id: number;
   title: string;
   slug: string;
@@ -95,7 +94,7 @@ export type ServiceExpert = {
   featured_image: string | ServiceImage | false | null;
 };
 
-export type ServiceExperts = {
+type ServiceExperts = {
   main_title: string;
   short_content: string;
   team: ServiceExpert[] | false;
@@ -110,8 +109,8 @@ export type Service = {
   experts: ServiceExperts | false | null;
 };
 
-// Static Version: not in the API (used for routing and the sitemap)
-const SERVICE_SLUGS = [
+// Used only when the service list can't be loaded from WordPress.
+const FALLBACK_SERVICE_SLUGS = [
   "day-hikes-nature-walks",
   "nature-cultural-experiences",
   "wellness-treks-journeys",
@@ -128,18 +127,41 @@ export async function getServiceBySlug(slug: string): Promise<Service | null> {
     () => null,
   );
 
-  // The CMS can answer "success" with a page but no service term (service: null):
-  // treat that as no service so the slug falls through to the other content types
   if (!data?.page || !data.service) return null;
 
   return data;
 }
 
-export async function getAllServiceSlugs(): Promise<string[]> {
-  return SERVICE_SLUGS;
+// A service can exist in WordPress without a page. Other errors don't mean
+// the page is missing, so the service is kept.
+async function hasServicePage(slug: string): Promise<boolean> {
+  try {
+    await fetchApi<Service>(API_ENDPOINTS.service(slug));
+    return true;
+  } catch (error) {
+    return !(
+      error instanceof Error &&
+      error.message.startsWith("API request failed: 404")
+    );
+  }
 }
 
-/** Turns the service experts into guide cards (the same shape the about page uses). */
+export async function getAllServiceSlugs(): Promise<string[]> {
+  "use cache";
+  cacheLife("minutes");
+
+  const services = await fetchJson<{ slug: string }[]>(
+    API_ENDPOINTS.serviceSlugs,
+  ).catch(() => null);
+
+  if (!services?.length) return FALLBACK_SERVICE_SLUGS;
+
+  const slugs = services.map((service) => service.slug);
+  const hasPage = await Promise.all(slugs.map(hasServicePage));
+
+  return slugs.filter((_, i) => hasPage[i]);
+}
+
 export function mapExperts(
   experts: Service["experts"],
 ): ServiceGuides | undefined {
@@ -149,7 +171,6 @@ export function mapExperts(
     title: experts.main_title,
     description: experts.short_content,
     items: experts.team.map((member) => {
-      // The CMS sends a URL string or an { url } object, and sometimes nothing
       const photo = member.featured_image;
       const image = typeof photo === "string" ? photo : photo ? photo.url : "";
 

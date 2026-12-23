@@ -8,7 +8,6 @@ interface ServiceIntroSectionProps {
 }
 
 export function ServiceIntroSection({ data }: ServiceIntroSectionProps) {
-  // Nothing filled in the CMS: hide the whole section
   if (!data || (!data.main_title && !data.short_content)) return null;
 
   const { image } = data;
@@ -32,7 +31,6 @@ export function ServiceIntroSection({ data }: ServiceIntroSectionProps) {
             className="mb-0! md:mb-0!"
           />
           <Reveal delay={150} className="service-intro__body">
-            {/* "contents" keeps the <p> tags as direct children for the CSS */}
             <div
               className="contents"
               dangerouslySetInnerHTML={{ __html: data.short_content }}

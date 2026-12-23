@@ -13,7 +13,6 @@ export function NewsletterForm({ placeholder, buttonLabel }: NewsletterFormProps
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    // TODO: connect to newsletter endpoint
     setEmail("");
   }
 

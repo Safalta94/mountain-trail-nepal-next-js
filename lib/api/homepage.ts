@@ -1,5 +1,7 @@
+import { cacheLife } from "next/cache";
 import { fetchApi } from "./client";
 import { API_ENDPOINTS } from "./endpoints";
+import { getBlogSlugsById } from "./single-blog";
 
 export type HomepageCta = {
   label: string;
@@ -53,7 +55,6 @@ export type HandpickedTrip = {
   featured_image: string | false;
   duration?: string;
   trip_levels: { name: string; slug: string; icon: string }[] | false;
-  /** Where the card links to. Defaults to the trip page. */
   href?: string;
 };
 
@@ -113,6 +114,7 @@ export type HomepageTestimonials = {
 
 export type BlogPost = {
   id: number;
+  slug?: string;
   title: string;
   featured_image: string | false;
   category: string;
@@ -129,7 +131,7 @@ export type HomepageBlogs = {
   posts: BlogPost[] | false;
 };
 
-export type HomepageCtaSection = {
+type HomepageCtaSection = {
   mini_title: string;
   main_title: string;
   short_content: string;
@@ -152,5 +154,17 @@ export type HomepageData = {
 };
 
 export async function getHomepageData(): Promise<HomepageData> {
-  return fetchApi<HomepageData>(API_ENDPOINTS.homepage);
+  "use cache";
+  cacheLife("minutes");
+
+  const [data, slugs] = await Promise.all([
+    fetchApi<HomepageData>(API_ENDPOINTS.homepage),
+    getBlogSlugsById(),
+  ]);
+
+  for (const post of data.blog_section?.posts || []) {
+    post.slug ??= slugs.get(post.id);
+  }
+
+  return data;
 }

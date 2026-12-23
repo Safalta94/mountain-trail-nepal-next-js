@@ -1,6 +1,7 @@
 import { fetchApi } from "./client";
 import type { CmsPage } from "./cms-page";
 import { API_ENDPOINTS } from "./endpoints";
+import type { TeamMember } from "./meet-our-team";
 
 export type AboutIntro = {
   mini_title: string;
@@ -32,14 +33,7 @@ export type AboutExperts = {
   short_content: string;
   button_text_1: string | null;
   click_link_1: string | null;
-  our_team: {
-    id: number;
-    title: string;
-    short_content: string;
-    slug: string;
-    featured_image: string | false | null;
-    designation: string | null;
-  }[];
+  our_team: TeamMember[];
 };
 
 export type OurStoryPage = CmsPage & {
@@ -50,8 +44,7 @@ export type OurStoryPage = CmsPage & {
   expert_section?: AboutExperts;
 };
 
-/** The "Our Story" page (null if the CMS can't be reached). */
 export async function getOurStoryPage(): Promise<OurStoryPage | null> {
   return fetchApi<OurStoryPage>(API_ENDPOINTS.ourStory).catch(() => null);
 }
-
+

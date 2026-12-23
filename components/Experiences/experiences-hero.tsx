@@ -1,6 +1,5 @@
 import { PageHero } from "@/components/ui/page-hero";
 
-// Static Version: not in the API
 const HERO = {
   title: ["Find the experience", "that suits you"],
   description:

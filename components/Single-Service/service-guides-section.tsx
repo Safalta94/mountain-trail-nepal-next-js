@@ -54,36 +54,36 @@ export function ServiceGuidesSection({ data }: ServiceGuidesSectionProps) {
         </Reveal>
 
         <div className="service-guides__nav">
-            <button
-              type="button"
-              aria-label="Previous guide"
-              className="service-guides__arrow service-guides__arrow--prev"
-              onClick={() => emblaApi?.scrollPrev()}
-              disabled={!canPrev}
-            >
-              <Image
-                src={ARROW_ICON}
-                alt=""
-                aria-hidden="true"
-                width={16}
-                height={16}
-              />
-            </button>
-            <button
-              type="button"
-              aria-label="Next guide"
-              className="service-guides__arrow service-guides__arrow--next"
-              onClick={() => emblaApi?.scrollNext()}
-              disabled={!canNext}
-            >
-              <Image
-                src={ARROW_ICON}
-                alt=""
-                aria-hidden="true"
-                width={16}
-                height={16}
-              />
-            </button>
+          <button
+            type="button"
+            aria-label="Previous guide"
+            className="service-guides__arrow service-guides__arrow--prev"
+            onClick={() => emblaApi?.scrollPrev()}
+            disabled={!canPrev}
+          >
+            <Image
+              src={ARROW_ICON}
+              alt=""
+              aria-hidden="true"
+              width={16}
+              height={16}
+            />
+          </button>
+          <button
+            type="button"
+            aria-label="Next guide"
+            className="service-guides__arrow service-guides__arrow--next"
+            onClick={() => emblaApi?.scrollNext()}
+            disabled={!canNext}
+          >
+            <Image
+              src={ARROW_ICON}
+              alt=""
+              aria-hidden="true"
+              width={16}
+              height={16}
+            />
+          </button>
         </div>
       </div>
 

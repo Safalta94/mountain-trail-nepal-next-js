@@ -7,6 +7,7 @@ import { GuideCard } from "@/components/Single-Service/guide-card";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import type { AboutExperts } from "@/lib/api/about";
+import { toGuide } from "@/lib/api/meet-our-team";
 import { getLink } from "@/lib/utils";
 
 interface AboutGuidesSectionProps {
@@ -38,7 +39,7 @@ export function AboutGuidesSection({ data }: AboutGuidesSectionProps) {
         </Reveal>
 
         <Button
-          href={getLink(data.click_link_1?.trim() ?? "", "/guides")}
+          href={getLink(data.click_link_1?.trim() ?? "", "/team")}
           className="h-[47px] gap-2"
         >
           {data.button_text_1 || "View all Guides"}
@@ -54,15 +55,7 @@ export function AboutGuidesSection({ data }: AboutGuidesSectionProps) {
               return (
                 <div key={member.id} className="service-guides__slide">
                   <GuideCard
-                    guide={{
-                      name: member.title,
-                      role: member.designation || undefined,
-                      // The bio is shown inside a <p>, so drop the CMS <p> tags
-                      bio:
-                        member.short_content.replace(/<\/?p>/g, "").trim() ||
-                        undefined,
-                      image: member.featured_image || undefined,
-                    }}
+                    guide={toGuide(member)}
                     overlayId={`${baseId}-bio-${index}`}
                     isOpen={isOpen}
                     onToggle={() => setOpenIndex(isOpen ? null : index)}

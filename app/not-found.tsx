@@ -1,9 +1,6 @@
 import { Section, SectionHeading } from "@/components/layouts/section";
 import { Button } from "@/components/ui/button";
 
-// Next renders this for any notFound() call and returns a real 404 status,
-// which keeps unmatched slugs out of search results instead of getting
-// indexed as soft-404 200 pages.
 export const metadata = {
   title: "Page Not Found",
   robots: { index: false, follow: false },

@@ -24,10 +24,9 @@ export default async function ServiceDetailTemplate({
       <ServiceActivitiesSection data={service.activities} />
       <ServiceGuidesSection data={mapExperts(service.experts)} />
 
-      {/* Testimonials are not in the service API, so use the homepage ones */}
       <TestimonialsSection
         data={homepage.testimonials_section}
-        className="md:pt-0!"
+       className="max-md:[&>.container]:py-[60px]!"
       />
     </>
   );

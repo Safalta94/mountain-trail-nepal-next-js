@@ -12,11 +12,11 @@ export default function BlogDetailTemplate({
 }: BlogDetailTemplateProps) {
   return (
     <>
-      {blog.hero && <SingleBlogHero hero={blog.hero} />}
+      <SingleBlogHero blog={blog} />
       {blog.content && (
         <SingleBlogContent title={blog.title} content={blog.content} />
       )}
-      {blog.related && <SingleBlogRelated related={blog.related} />}
+      <SingleBlogRelated posts={blog.related_blogs || []} />
     </>
   );
 }

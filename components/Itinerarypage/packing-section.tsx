@@ -13,8 +13,6 @@ export function PackingSection({ data }: PackingSectionProps) {
 
   if (!data || !items.length) return null;
 
-  // Two masonry columns from 640px up: left = 0, 2, 4, 6 and right = 1, 3, 5, 7.
-  // Below that the columns collapse and `order` restores the original sequence.
   const columns = [
     items.filter((_, i) => i % 2 === 0),
     items.filter((_, i) => i % 2 === 1),
@@ -33,7 +31,7 @@ export function PackingSection({ data }: PackingSectionProps) {
         {columns.map((column, colIndex) => (
           <div key={colIndex} className="packing__column">
             {column.map(({ gear, short_description }, i) => {
-              const index = i * 2 + colIndex; // position in the original list
+              const index = i * 2 + colIndex;
 
               return (
                 <div key={gear.id} style={{ order: index }}>

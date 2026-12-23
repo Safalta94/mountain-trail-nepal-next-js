@@ -13,8 +13,19 @@ export const API_ENDPOINTS = {
     `${WP_API_URL}/wp/v2/posts?per_page=100&_embed=wp:featuredmedia,wp:term&destination=${id}`,
   service: (slug: string) =>
     `${API_BASE_URL}/service-single/${encodeURIComponent(slug)}`,
+  serviceSlugs: `${WP_API_URL}/wp/v2/service?_fields=slug&per_page=100`,
   whyChooseUs: `${API_BASE_URL}/why-choose-us`,
   ourStory: `${API_BASE_URL}/our-story`,
   ourTeam: `${API_BASE_URL}/our-team`,
   reviews: `${API_BASE_URL}/reviews`,
+  faqs: `${API_BASE_URL}/faqs`,
+  blogs: `${API_BASE_URL}/blogs`,
+  blog: (id: number) => `${WP_API_URL}/blog/v1/blog/${id}`,
+  blogIdBySlug: (slug: string) =>
+    `${WP_API_URL}/wp/v2/blog?_fields=id&slug=${encodeURIComponent(slug)}`,
+  blogCategories: (ids: number[]) =>
+    `${WP_API_URL}/wp/v2/blog?_embed=wp:term&_fields=id,_links,_embedded&per_page=100&include=${ids.join(",")}`,
+  blogSlugs: `${WP_API_URL}/wp/v2/blog?_fields=id,slug&per_page=100`,
+  responsibleTourism: `${API_BASE_URL}/responsible-tourism`,
+  contactUs: `${API_BASE_URL}/contact-us`,
 } as const;

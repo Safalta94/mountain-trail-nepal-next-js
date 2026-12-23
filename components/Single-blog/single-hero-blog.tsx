@@ -4,13 +4,14 @@ import Link from "next/link";
 import { CornerDownLeft } from "lucide-react";
 import { Section, SectionHeading } from "@/components/layouts/section";
 import { Reveal } from "@/components/ui/reveal";
-import type { BlogHero } from "@/lib/api/single-blog";
+import type { Blog } from "@/lib/api/single-blog";
+import { decodeHtml, formatDate } from "@/lib/utils";
 
 interface SingleBlogHeroProps {
-  hero: BlogHero;
+  blog: Blog;
 }
 
-export function SingleBlogHero({ hero }: SingleBlogHeroProps) {
+export function SingleBlogHero({ blog }: SingleBlogHeroProps) {
   return (
     <Section
       id="single-blog-hero"
@@ -34,18 +35,22 @@ export function SingleBlogHero({ hero }: SingleBlogHeroProps) {
           </Link>
 
           <div className="single-blog-hero__meta">
-            <span className="single-blog-hero__category">{hero.category}</span>
-            <span
-              className="single-blog-hero__date"
-              dangerouslySetInnerHTML={{ __html: hero.date }}
-            />
+            {blog.blog_category_name && (
+              <span
+                className="single-blog-hero__category"
+                dangerouslySetInnerHTML={{ __html: blog.blog_category_name }}
+              />
+            )}
+            <span className="single-blog-hero__date">
+              {formatDate(blog.date)}
+            </span>
           </div>
 
           <SectionHeading
             as="h1"
             align="left"
-            title={hero.title}
-            description={hero.description}
+            title={blog.title}
+            description={blog.excerpt}
             className="max-w-[600px] mb-0!"
             descriptionClassName="mt-8!"
           />
@@ -53,8 +58,8 @@ export function SingleBlogHero({ hero }: SingleBlogHeroProps) {
 
         <Reveal className="single-blog-hero__image" delay={150}>
           <CmsImage
-            src={hero.image}
-            alt={hero.image_alt}
+            src={blog.featured_image}
+            alt={decodeHtml(blog.title)}
             fill
             priority
             sizes="(min-width: 1024px) 523px, 100vw"

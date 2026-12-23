@@ -12,7 +12,6 @@ import { formatPrice } from "@/lib/utils";
 import { BookingBar } from "./booking-bar";
 import { CmsImage } from "@/components/ui/cms-image";
 
-/** Largest group size: "4-8 pax" -> 8 */
 function getGroupMax(noOfPerson: string) {
   return Number(noOfPerson.match(/\d+/g)?.at(-1));
 }
@@ -30,7 +29,6 @@ export function BookingCard({ data, extra }: BookingCardProps) {
     groups.map((g) => getGroupMax(g.no_of_person)).at(-1) ?? 4;
   const travelerOptions = Array.from({ length: maxTravelers }, (_, i) => i + 1);
 
-  // Skip entries with an empty title (the CMS can send blank ones)
   const whyItems = (extra?.travel_with_us ?? []).filter((item) =>
     item.title.trim(),
   );
@@ -38,7 +36,6 @@ export function BookingCard({ data, extra }: BookingCardProps) {
   const applyDiscount = (price: string | null) =>
     Math.round(Number(price) * (1 - Number(data.discount_percent) / 100));
 
-  // Price per person for the group size, multiplied by the number of travelers
   const getTotal = (count: number) => {
     const group = groups.find((g) => count <= getGroupMax(g.no_of_person));
     return applyDiscount(group ? group.group_price : data.trip_price) * count;
@@ -122,7 +119,6 @@ export function BookingCard({ data, extra }: BookingCardProps) {
               </div>
             )}
 
-            {/* Static Version: not in the API */}
             <div className="booking__actions">
               <Button href="/contact" className="w-full" hideIcon>
                 <Image
@@ -160,7 +156,7 @@ export function BookingCard({ data, extra }: BookingCardProps) {
                 <ul>
                   {whyItems.map((item) => (
                     <li key={item.title}>
-                                            <CmsImage src={item.icon} alt="" width={18} height={18} />
+                      <CmsImage src={item.icon} alt="" width={18} height={18} />
                       <span dangerouslySetInnerHTML={{ __html: item.title }} />
                     </li>
                   ))}
@@ -170,11 +166,11 @@ export function BookingCard({ data, extra }: BookingCardProps) {
           )}
         </Reveal>
 
-        {/* Desktop: in the sidebar, under the booking card */}
+        {/* Desktop */}
         <BookingCustom extra={extra} className="max-lg:hidden!" />
       </aside>
 
-      {/* Mobile and tablet: last in the section, after the FAQ */}
+      {/* Mobile and tablet */}
       <BookingCustom extra={extra} className="lg:hidden!" />
 
       <BookingBar price={price} reserveHref="/contact" inquireHref="/contact" />
@@ -208,7 +204,6 @@ function BookingCustom({
           <div className="booking__guide-avatar">
             <CmsImage
               src={expert_image}
-              // The name is shown next to the photo
               alt=""
               fill
               sizes="44px"

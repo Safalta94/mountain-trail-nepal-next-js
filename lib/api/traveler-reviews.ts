@@ -13,7 +13,7 @@ export type TravelerReviewsHero = {
   stats: { value: string; label: string; caption: string }[];
 };
 
-export type TravelerReviewsStat = {
+type TravelerReviewsStat = {
   rev_review_number: string;
   rev_title: string;
   rev_short_content: string;
@@ -21,12 +21,10 @@ export type TravelerReviewsStat = {
 
 export type TravelerReviewsPage = CmsPage & {
   banner_video: string | null;
-  /** The stats shown on the hero image */
   banner_extra_details: TravelerReviewsStat[] | false | null;
   reviews?: Testimonial[] | false;
 };
 
-/** The "Traveler Reviews" page (null if the CMS can't be reached). */
 export async function getTravelerReviewsPage(): Promise<TravelerReviewsPage | null> {
   return fetchApi<TravelerReviewsPage>(API_ENDPOINTS.reviews).catch(() => null);
 }

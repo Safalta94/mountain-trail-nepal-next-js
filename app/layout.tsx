@@ -39,13 +39,13 @@ export const metadata: Metadata = {
     "Nepal Trekking, Wellness Retreats, Yoga and Meditation, Ayurveda, Mountain Trail Nepal",
 
   openGraph: {
-    title: "Mindful Treks & Wellness Journeys in Nepal",
-    description:
-      "Join guided day hikes, wellness treks, yoga and meditation retreats, and Ayurveda and sound healing experiences across Nepal.",
-    url: BASE_URL,
     siteName: "Mountain Trail Nepal",
     locale: "en_US",
     type: "website",
+  },
+
+  twitter: {
+    card: "summary_large_image",
   },
 };
 

@@ -14,7 +14,6 @@ export function BookingBar({ price, reserveHref, inquireHref }: BookingBarProps)
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    // Hide while the card's own buttons or the footer are on screen
     const targets = document.querySelectorAll(
       ".booking__actions, .footer__section",
     );

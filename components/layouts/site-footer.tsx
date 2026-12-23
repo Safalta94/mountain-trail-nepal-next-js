@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { NewsletterForm } from "@/components/ui/newsletter-form";
 import { SectionHeading } from "@/components/layouts/section";
+import { getContactInfo, type ContactInfo } from "@/lib/api/contact";
 import { getHomepageData } from "@/lib/api/homepage";
 import { getLink } from "@/lib/utils";
 import FooterBackground from "@/modules/shared/components/homepage/footer-background";
@@ -53,11 +54,14 @@ const LEGAL_LINKS = [
   { label: "Terms & Conditions", href: "/terms-and-conditions" },
 ];
 
-// TODO: replace each "#" with the real profile URL
-const SOCIAL_LINKS: { label: string; href: string; icon: ReactNode }[] = [
+const SOCIAL_LINKS: {
+  label: string;
+  key: keyof NonNullable<ContactInfo["social"]>;
+  icon: ReactNode;
+}[] = [
   {
     label: "Facebook",
-    href: "#",
+    key: "facebook",
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
@@ -66,7 +70,7 @@ const SOCIAL_LINKS: { label: string; href: string; icon: ReactNode }[] = [
   },
   {
     label: "Instagram",
-    href: "#",
+    key: "instagram",
     icon: (
       <svg
         width="22"
@@ -87,7 +91,7 @@ const SOCIAL_LINKS: { label: string; href: string; icon: ReactNode }[] = [
   },
   {
     label: "YouTube",
-    href: "#",
+    key: "youtube",
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M21.6 7.2a2.5 2.5 0 0 0-1.75-1.77C18.3 5 12 5 12 5s-6.3 0-7.85.43A2.5 2.5 0 0 0 2.4 7.2C2 8.76 2 12 2 12s0 3.24.4 4.8a2.5 2.5 0 0 0 1.75 1.77C5.7 19 12 19 12 19s6.3 0 7.85-.43a2.5 2.5 0 0 0 1.75-1.77C22 15.24 22 12 22 12s0-3.24-.4-4.8zM10 15V9l5.2 3-5.2 3z" />
@@ -96,7 +100,7 @@ const SOCIAL_LINKS: { label: string; href: string; icon: ReactNode }[] = [
   },
   {
     label: "X (Twitter)",
-    href: "#",
+    key: "x_twiiter",
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -107,9 +111,12 @@ const SOCIAL_LINKS: { label: string; href: string; icon: ReactNode }[] = [
 
 export async function SiteFooter() {
   "use cache";
-  cacheLife("minutes"); 
+  cacheLife("minutes");
 
-  const homepage = await getHomepageData().catch(() => null);
+  const [homepage, contact] = await Promise.all([
+    getHomepageData().catch(() => null),
+    getContactInfo(),
+  ]);
   const cta = homepage?.cta_section;
 
   return (
@@ -152,10 +159,10 @@ export async function SiteFooter() {
             <div className="footer__follow">
               <p className="footer__label">Follow us for updates</p>
               <ul className="footer__socials">
-                {SOCIAL_LINKS.map(({ label, href, icon }) => (
+                {SOCIAL_LINKS.map(({ label, key, icon }) => (
                   <li key={label}>
                     <a
-                      href={href}
+                      href={contact?.social?.[key] || "#"}
                       aria-label={label}
                       target="_blank"
                       rel="noopener noreferrer"

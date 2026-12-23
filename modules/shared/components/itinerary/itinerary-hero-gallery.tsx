@@ -27,8 +27,6 @@ export function ItineraryHeroGallery({ images }: ItineraryHeroGalleryProps) {
 
   if (!main) return null;
 
-  // Rendered twice: on the main image below 640px, where the thumbnails are
-  // too narrow for it, and on the last thumbnail from 640px up. CSS hides one.
   const viewAllButton = (modifier: string) => (
     <button
       type="button"

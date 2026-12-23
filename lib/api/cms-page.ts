@@ -1,4 +1,3 @@
-/** The fields every CMS page sends (used for the page hero). */
 export type CmsPage = {
   id: number;
   title: string;

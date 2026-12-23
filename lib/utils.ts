@@ -1,26 +1,45 @@
-/** Joins class names and skips empty ones. */
 export function cn(...classes: (string | undefined)[]) {
   return classes.filter(Boolean).join(" ");
 }
 
-/** The CMS sends "#" until a link is set; use the fallback page until then. */
 export function getLink(link: string, fallback: string) {
   return link && link !== "#" ? link : fallback;
 }
 
-/** 1110 -> "1,110" */
+export function stripParagraphs(html: string | null | undefined) {
+  return (html ?? "").replace(/<\/?p>/g, "").trim();
+}
+
 export function formatPrice(price: number) {
   return price.toLocaleString("en-US");
 }
 
-/** Turns a CMS "<ul><li>...</li></ul>" into an array of items. */
 export function getListItems(html: string | null) {
   return [...(html ?? "").matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map(
     (match) => match[1].trim(),
   );
 }
 
-/** The URL of a destination page, from its name (e.g. "Shivapuri"). */
 export function getDestinationHref(name: string) {
   return `/${name.trim().toLowerCase().replace(/\s+/g, "-")}`;
+}
+
+export function getBlogHref(slug: string | undefined) {
+  return slug ? `/${slug}` : "/blogs";
+}
+
+export function formatDate(date: string) {
+  return new Date(date).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+export function decodeHtml(text: string) {
+  return text
+    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&amp;/g, "&");
 }

@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import type { ContactFormField, ContactHero } from "@/lib/api/contact";
+import type { ContactFormContent, ContactFormField } from "@/lib/api/contact";
 
 const CONTROL_CLASS = "contact-form__control";
 
@@ -19,7 +19,6 @@ function Caret() {
   );
 }
 
-/** "2027-11-01" -> "01/11/27" */
 function formatDate(value: string) {
   const [year, month, day] = value.split("-");
   return `${day}/${month}/${year.slice(-2)}`;
@@ -37,7 +36,6 @@ function DateControl({ field, id }: { field: ContactFormField; id: string }) {
         height={16}
         className="contact-form__date-icon"
       />
-      {/* The native input stays on top (invisible) so the picker and form data still work */}
       <input
         id={id}
         name={field.name}
@@ -59,7 +57,6 @@ function DateControl({ field, id }: { field: ContactFormField; id: string }) {
 }
 
 function SelectControl({ field, id }: { field: ContactFormField; id: string }) {
-  // Starts on the first option ("Wellness Retreats")
   const [value, setValue] = useState(field.options?.[0]?.value ?? "");
 
   return (
@@ -134,14 +131,12 @@ function Field({ field }: { field: ContactFormField }) {
   );
 }
 
-export function ContactForm({ form }: { form: ContactHero["form"] }) {
+export function ContactForm({ form }: { form: ContactFormContent }) {
   const [sent, setSent] = useState(false);
-  // Changing the key remounts the fields, which clears them (including the date text)
   const [resetKey, setResetKey] = useState(0);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    // TODO: POST new FormData(e.currentTarget) to the enquiry endpoint
     setSent(true);
     setResetKey((key) => key + 1);
   }

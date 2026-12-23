@@ -1,4 +1,3 @@
-
 import { cn } from "@/lib/utils";
 import { LettersSlideUp } from "@/components/ui/letters-slide-up";
 import { Reveal } from "@/components/ui/reveal";
@@ -37,7 +36,6 @@ type SectionHeadingProps = {
   title: string | string[];
   description?: string;
   align?: "center" | "left";
-  /** Which heading tag to render. Use "h1" once per page. */
   as?: "h1" | "h2";
   className?: string;
   textClassName?: string;
@@ -68,7 +66,7 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "mb-7 max-w-[600px] md:mb-[45px] md:mb-9",
+        "mb-7 max-w-[600px] md:mb-[45px]",
         align === "center" ? "mx-auto text-center" : "text-left",
         className,
       )}

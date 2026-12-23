@@ -34,7 +34,6 @@ export function ServiceActivitiesSection({
   return (
     <section id="activities" className="service-activities__section">
       <div className="container-extra-small">
-        {/* Static Version: decoration, not in the API */}
         <div className="service-activities__pattern">
           <Image
             src="/images/services/mandala.svg"
@@ -58,7 +57,6 @@ export function ServiceActivitiesSection({
             <Reveal className="service-activities__image">
               <CmsImage
                 src={activeImage}
-                // The title is shown in the list next to it
                 alt=""
                 fill
                 sizes="(min-width: 1024px) 437px, 100vw"

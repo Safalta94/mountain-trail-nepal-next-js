@@ -9,16 +9,13 @@ import { formatPrice } from "@/lib/utils";
 import { CmsImage } from "@/components/ui/cms-image";
 
 const CLOCK_ICON = "/images/services/clock.svg";
-// Static Version: not in the API (one icon for every level)
 const LEVEL_ICON = "/images/services/footsteps.svg";
 
-/** The API sends a number, a numeric string, or "" when empty */
 function parsePrice(price: number | string | null): number | null {
   const value = typeof price === "number" ? price : Number(price);
   return Number.isFinite(value) && value > 0 ? value : null;
 }
 
-/** "4" -> "4 Days", "1" -> "1 Day" */
 function formatDuration(duration: string) {
   const days = Number(duration);
   if (!days) return duration;
@@ -44,7 +41,7 @@ export function ServiceTripsSection({ data }: ServiceTripsSectionProps) {
         />
       </Reveal>
 
-      <div className="service-trips__grid">
+      <div className="service-trips__grid grid-centered-3">
         {trips.map((trip, i) => {
           const href = `/${trip.slug}`;
           const image = trip.featured_image;

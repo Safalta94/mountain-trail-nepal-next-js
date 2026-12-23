@@ -3,8 +3,7 @@ import { fetchJson } from "./client";
 import { API_ENDPOINTS } from "./endpoints";
 import type { HandpickedTrip } from "./homepage";
 
-/** A destination term as WordPress sends it. */
-export type WpDestination = {
+type WpDestination = {
   id: number;
   name: string;
   slug: string;
@@ -13,7 +12,6 @@ export type WpDestination = {
 
 export type Destination = HandpickedTrip & { href: string };
 
-// Static Version: not in the API (destination photos)
 export const DESTINATION_IMAGES: Record<string, string> = {
   chandragiri: "/images/favorites/chandragiri.jpg",
   hattiban: "/images/favorites/hattiban.jpg",
@@ -25,7 +23,6 @@ export const DESTINATION_IMAGES: Record<string, string> = {
 };
 export const FALLBACK_DESTINATION_IMAGE = "/images/banner.jpg";
 
-/** All destination terms. Also used by the single destination page. */
 export async function getDestinationTerms(): Promise<WpDestination[]> {
   "use cache";
   cacheLife("minutes");
@@ -33,7 +30,6 @@ export async function getDestinationTerms(): Promise<WpDestination[]> {
   return fetchJson<WpDestination[]>(API_ENDPOINTS.destinations);
 }
 
-/** All destinations as cards, each opening its own /{slug} page. */
 export async function getAllDestinations(): Promise<Destination[]> {
   const terms = await getDestinationTerms();
 
@@ -46,4 +42,4 @@ export async function getAllDestinations(): Promise<Destination[]> {
     trip_levels: false,
   }));
 }
-
+

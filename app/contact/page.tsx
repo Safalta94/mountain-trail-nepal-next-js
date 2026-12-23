@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getContactPage } from "@/lib/api/contact";
+import { getContactInfo } from "@/lib/api/contact";
+import { getFaqPage } from "@/lib/api/faq";
 import ContactTemplate from "@/modules/shared/contact/template/contact-template";
 
 export const metadata: Metadata = {
@@ -8,8 +9,10 @@ export const metadata: Metadata = {
     "Get in touch with Mountain Trail Nepal to plan your wellness trek, yoga retreat or guided journey.",
 };
 
-export default async function Contact() {
-  const contact = await getContactPage();
+export const instant = false;
 
-  return <ContactTemplate contact={contact} />;
+export default async function Contact() {
+  const [contact, faq] = await Promise.all([getContactInfo(), getFaqPage()]);
+
+  return <ContactTemplate contact={contact} faq={faq} />;
 }

@@ -9,13 +9,12 @@ export const metadata: Metadata = {
     "Browse all day hikes, wellness treks, yoga retreats, and cultural journeys across Nepal.",
 };
 
-// The page reads the search text from the URL, so it renders per request.
 export const instant = false;
 
 export default async function ExperiencesPage({
   searchParams,
 }: PageProps<"/experiences">) {
-  const { q = "" } = await searchParams; 
+  const { q = "" } = await searchParams;
   const experiences = await getAllExperiences(String(q));
 
   return (

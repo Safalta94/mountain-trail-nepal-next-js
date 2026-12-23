@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CmsImage } from "@/components/ui/cms-image";
 
-export interface BlogCardItem {
+interface BlogCardItem {
   title: string;
   excerpt: string;
   image: string | false;

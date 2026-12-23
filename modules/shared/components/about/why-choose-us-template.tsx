@@ -13,8 +13,6 @@ export default function WhyChooseUsTemplate({
   page,
   homepage,
 }: WhyChooseUsTemplateProps) {
-  // The hero comes from the "Why Choose Us" page API;
-  // "Why travel with us" and the testimonials come from the homepage API
   return (
     <>
       <CmsPageHero id="why-choose-us-hero" page={page} />

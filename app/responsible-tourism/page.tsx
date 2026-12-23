@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
-import { ResponsibleTourismHeroSection } from "@/components/ResponsibleTourism/responsible-tourism-hero";
-import { ResponsibleTourismIntroSection } from "@/components/ResponsibleTourism/responsible-tourism-intro-section";
-import { ResponsibleTourismValuesSection } from "@/components/ResponsibleTourism/responsible-tourism-values-section";
-import { ResponsibleTourismPlanetSection } from "@/components/ResponsibleTourism/responsible-tourism-planet-section";
-import { ResponsibleTourismTravelerSection } from "@/components/ResponsibleTourism/responsible-tourism-traveler-section";
-import { getResponsibleTourismPageData } from "@/lib/api/responsible-tourism";
+import { getResponsibleTourismPage } from "@/lib/api/responsible-tourism";
+import ResponsibleTourismTemplate from "@/modules/shared/responsible-tourism/template/responsible-tourism-template";
 
 export const metadata: Metadata = {
   title: "Responsible Tourism | Explore more, respect more",
@@ -12,16 +8,10 @@ export const metadata: Metadata = {
     "Discover Nepal through meaningful journeys that respect nature, celebrate local culture, and support the communities that make every destination special.",
 };
 
-export default async function ResponsibleTourismPage() {
-  const data = await getResponsibleTourismPageData();
+export const instant = false;
 
-  return (
-    <>
-      <ResponsibleTourismHeroSection hero={data?.hero} />
-      <ResponsibleTourismIntroSection intro={data?.intro} />
-      <ResponsibleTourismValuesSection values={data?.values} />
-      <ResponsibleTourismPlanetSection planet={data?.planet} />
-      <ResponsibleTourismTravelerSection traveler={data?.traveler} />
-    </>
-  );
+export default async function ResponsibleTourismPage() {
+  const page = await getResponsibleTourismPage();
+
+  return <ResponsibleTourismTemplate page={page} />;
 }

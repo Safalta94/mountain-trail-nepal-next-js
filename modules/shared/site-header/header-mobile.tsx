@@ -63,7 +63,7 @@ export default function HeaderMobile({ items, logo, chat }: HeaderProps) {
 
               {chat}
 
-              {/* Hamburger -> X */}
+              {/* Hamburger */}
               <button
                 type="button"
                 aria-label={open ? "Close menu" : "Open menu"}
@@ -101,7 +101,7 @@ export default function HeaderMobile({ items, logo, chat }: HeaderProps) {
         </div>
       </div>
 
-      {/* Fixed full-screen overlay – unfolds downward (accordion-style reveal) */}
+      {/* Mobile menu */}
       <div
         id="mobile-menu"
         aria-hidden={!open}
@@ -186,7 +186,7 @@ export default function HeaderMobile({ items, logo, chat }: HeaderProps) {
           })}
         </nav>
 
-        {/* CTA pinned to the bottom – the top bar already shows it from md up */}
+        {/* CTA */}
         <div
           style={delay(items.length)}
           className={`mt-auto w-full px-5 pb-6 pt-8 transition-[opacity,transform] duration-500 ${EASE} motion-reduce:transition-none md:hidden [&_a]:w-full [&_a]:justify-center [&_button]:w-full ${reveal(open)}`}

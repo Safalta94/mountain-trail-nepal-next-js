@@ -12,7 +12,6 @@ export default function TravelerReviewsTemplate({
   return (
     <>
       <ReviewsHeroSection page={page} />
-      {/* The grid has no heading, so only the reviews are needed */}
       <TestimonialsSection
         variant="grid"
         data={{

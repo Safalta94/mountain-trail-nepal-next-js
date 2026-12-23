@@ -6,5 +6,5 @@ interface FaqTemplateProps {
 }
 
 export default function FaqTemplate({ faq }: FaqTemplateProps) {
-  return <FaqHeroSection faq={faq ?? undefined} />;
+  return <FaqHeroSection faq={faq} />;
 }

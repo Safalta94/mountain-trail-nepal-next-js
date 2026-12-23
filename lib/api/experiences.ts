@@ -3,7 +3,6 @@ import { fetchJson } from "./client";
 import { API_ENDPOINTS } from "./endpoints";
 import type { HandpickedTrip } from "./homepage";
 
-/** A trip as WordPress sends it. */
 export type WpTrip = {
   slug: string;
   title: { rendered: string };
@@ -16,13 +15,11 @@ export type WpTrip = {
 
 export type Experience = HandpickedTrip & { types: string[] };
 
-/** Turns a WordPress trip into card data. Also used by the destination page. */
 export function mapTrip(trip: WpTrip): Experience {
   const terms = trip._embedded["wp:term"].flat();
   const level = terms.find((term) => term.taxonomy === "trip-level");
   const types = terms.filter((term) => term.taxonomy === "service");
 
-  // Missing in the API: duration, so the card doesn't show it
   return {
     title: trip.title.rendered,
     slug: trip.slug,
@@ -33,7 +30,6 @@ export function mapTrip(trip: WpTrip): Experience {
   };
 }
 
-/** All trips, or only those that match the search text. */
 export async function getAllExperiences(search: string): Promise<Experience[]> {
   "use cache";
   cacheLife("minutes");

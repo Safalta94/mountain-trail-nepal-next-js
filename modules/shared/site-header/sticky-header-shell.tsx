@@ -31,7 +31,7 @@ export function StickyHeaderShell({ children }: { children: React.ReactNode }) {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-white backdrop-blur-sm transition-colors duration-300 group-data-[scrolled=true]/header:bg-white/80 group-has-[[data-nav]:hover]/header:bg-[#0b3566]/95!"
+        className="pointer-events-none absolute inset-0 -z-10 bg-white backdrop-blur-sm transition-colors duration-300 group-data-[scrolled=true]/header:bg-white/80"
       />
       {children}
     </header>

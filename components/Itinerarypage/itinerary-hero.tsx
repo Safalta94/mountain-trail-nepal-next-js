@@ -11,8 +11,6 @@ interface ItineraryHeroSectionProps {
 
 export function ItineraryHeroSection({ data }: ItineraryHeroSectionProps) {
   const { banner } = data;
-  // Use the featured image when the banner has no photos, and a static
-  // photo when there is none at all (the gallery should never be blank)
   const photos = (
     banner.images.length ? banner.images : [data.featured_image]
   ).filter((src) => src !== null);
@@ -25,7 +23,6 @@ export function ItineraryHeroSection({ data }: ItineraryHeroSectionProps) {
       <div className="container-med">
         <div className="itinerary-hero__top">
           <Reveal>
-            {/* Static Version: not in the API */}
             <Link href="/#experiences" className="itinerary-hero__back">
               <Image
                 src="/images/itinerary/back.svg"

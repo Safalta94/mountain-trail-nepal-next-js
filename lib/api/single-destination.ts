@@ -17,12 +17,10 @@ export type SingleDestination = {
 };
 
 export async function getAllDestinationSlugs(): Promise<string[]> {
-  // If the CMS is down, the sitemap still works without the destinations
   const terms = await getDestinationTerms().catch(() => []);
   return terms.map((term) => term.slug);
 }
 
-/** One destination with its trips. */
 export async function getDestinationBySlug(
   slug: string,
 ): Promise<SingleDestination | null> {
@@ -37,7 +35,6 @@ export async function getDestinationBySlug(
     await fetchJson<WpTrip[]>(API_ENDPOINTS.destinationTrips(term.id))
   ).map(mapTrip);
 
-  // No photo in the API: use the static one, then the first trip's, then the banner
   const firstPhoto = trips.find((trip) => trip.featured_image)?.featured_image;
 
   return {

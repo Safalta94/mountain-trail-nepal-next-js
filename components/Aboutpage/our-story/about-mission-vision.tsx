@@ -1,14 +1,11 @@
 import Image from "next/image";
 import { Reveal } from "@/components/ui/reveal";
 import type { AboutMissionVision } from "@/lib/api/about";
+import { stripParagraphs } from "@/lib/utils";
 
-/** Splits the CMS "<h2>statement</h2><p>description</p>" into its two parts. */
 function splitStatement(html: string) {
   const statement = html.match(/<h2[^>]*>([\s\S]*?)<\/h2>/)?.[1] ?? "";
-  const description = html
-    .replace(/<h2[^>]*>[\s\S]*?<\/h2>/, "")
-    .replace(/<\/?p>/g, "")
-    .trim();
+  const description = stripParagraphs(html.replace(/<h2[^>]*>[\s\S]*?<\/h2>/, ""));
   return { statement, description };
 }
 
@@ -21,13 +18,11 @@ export function AboutMissionVisionSection({
 }: AboutMissionVisionSectionProps) {
   if (!data) return null;
 
-  // Static Version: the labels and icons are not in the API
   const items = [
     { eyebrow: "Our mission", icon: "/images/about/mission.svg", html: data.mission },
     { eyebrow: "Our vision", icon: "/images/about/vision.svg", html: data.vision },
   ].filter((item) => item.html?.trim());
 
-  // Nothing filled in the CMS: hide the whole section
   if (!items.length) return null;
 
   return (
@@ -43,7 +38,6 @@ export function AboutMissionVisionSection({
                 className="h-full"
                 delay={index * 150}
               >
-                {/* The first card (Mission) is blue, the other stays gray */}
                 <div
                   className={`about-mv__card ${
                     index === 0 ? "about-mv__card--active" : ""

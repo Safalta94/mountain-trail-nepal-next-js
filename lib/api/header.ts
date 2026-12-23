@@ -1,12 +1,12 @@
 import type { NavItem } from "@/lib/types/navigation";
 
-export type HeaderMenuItem = {
+type HeaderMenuItem = {
   id: number;
   title: string;
   slug: string;
 };
 
-export type HeaderData = {
+type HeaderData = {
   header_logo:
     | {
         id: number;
@@ -19,7 +19,6 @@ export type HeaderData = {
   menu: HeaderMenuItem[];
 };
 
-// Not in the CMS yet: replace with a fetch once the header endpoint is ready.
 const HEADER: HeaderData = {
   header_logo: {
     id: 1,

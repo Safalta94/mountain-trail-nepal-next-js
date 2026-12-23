@@ -9,8 +9,6 @@ export const metadata: Metadata = {
     "Meaningful experiences, guided by local knowledge. Discover why travellers choose Mountain Trail Nepal.",
 };
 
-// Homepage data is fetched per request (no-store), so let this route block
-// on the server instead of requiring an instant static shell.
 export const instant = false;
 
 export default async function WhyChooseUs() {

@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import type { EmblaOptionsType } from "embla-carousel";
 import Autoplay from "embla-carousel-autoplay";
 import { SectionHeading } from "@/components/layouts/section";
 import { Button } from "@/components/ui/button";
@@ -11,15 +10,6 @@ import { LeafBloom } from "@/components/ui/lotus-bloom";
 import { getLink } from "@/lib/utils";
 import type { HomepageWhyTravel } from "@/lib/api/homepage";
 import { CmsImage } from "@/components/ui/cms-image";
-
-// Same behaviour as the Local Favorites carousel; turned off from lg up (grid).
-const CAROUSEL_OPTIONS: EmblaOptionsType = {
-  loop: true,
-  align: "start",
-  breakpoints: {
-    "(min-width: 1024px)": { active: false },
-  },
-};
 
 interface WhyTravelSectionProps {
   data?: HomepageWhyTravel;
@@ -34,15 +24,21 @@ export function WhyTravelSection({ data }: WhyTravelSectionProps) {
     setBloomKeys((prev) => ({ ...prev, [index]: (prev[index] ?? 0) + 1 }));
   }, []);
 
-  const [emblaRef, emblaApi] = useEmblaCarousel(CAROUSEL_OPTIONS, [
-    Autoplay({
-      delay: 3500,
-      stopOnInteraction: false,
-      stopOnMouseEnter: true,
-    }),
-  ]);
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    {
+      loop: true,
+      align: "start",
+      breakpoints: { "(min-width: 1024px)": { active: false } },
+    },
+    [
+      Autoplay({
+        delay: 3500,
+        stopOnInteraction: false,
+        stopOnMouseEnter: true,
+      }),
+    ],
+  );
 
-  // No hover on touch screens: highlight the card the slider lands on.
   useEffect(() => {
     if (!emblaApi) return;
     const onSelect = () => activate(emblaApi.selectedScrollSnap());

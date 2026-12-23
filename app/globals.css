@@ -674,6 +674,17 @@ html[data-menu-closed] body::before {
 
 .experiences__text h2 {
   @apply text-trim text-lg font-normal leading-6 tracking-[-0.32px] text-heading lg:text-xl;
+  transition: color 400ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .experiences__card:hover .experiences__text h2 {
+    color: var(--primary);
+  }
+}
+
+.experiences__card-link:focus-visible .experiences__text h2 {
+  color: var(--primary);
 }
 
 .experiences__text p {
@@ -734,6 +745,7 @@ html[data-menu-closed] body::before {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .experiences__text h2,
   .experiences__link span::after,
   .experiences__link svg {
     transition: none;
@@ -867,6 +879,24 @@ html[data-menu-closed] body::before {
 
 .why-travel__slide {
   @apply min-w-0 shrink-0 basis-[85%] pl-4 sm:basis-[48%] sm:pl-6 lg:basis-auto lg:pl-0;
+}
+
+@media (min-width: 1024px) {
+  .why-travel__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .why-travel__slide {
+    grid-column: span 2;
+  }
+
+  .why-travel__slide:nth-child(3n + 1):last-child {
+    grid-column: 3 / span 2;
+  }
+
+  .why-travel__slide:nth-child(3n + 1):nth-last-child(2) {
+    grid-column: 2 / span 2;
+  }
 }
 
 .why-travel__card {
@@ -1184,6 +1214,16 @@ html[data-menu-closed] body::before {
 
 .blog__excerpt {
   @apply text-trim text-base font-normal leading-6 text-body;
+}
+
+.blog__card .blog__excerpt {
+  text-box: trim-start cap alphabetic;
+  margin-bottom: -7px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
 }
 
 .blog__link {
@@ -2246,7 +2286,7 @@ html[data-menu-closed] body::before {
     @apply transition-transform duration-1000 ease-out;
   }
 
-  .service-trips__media:hover .service-trips__drift {
+  .service-trips__card:hover .service-trips__drift {
     transform: translate3d(var(--drift-x, 0px), var(--drift-y, 0px), 0)
       scale(1.08);
   }
@@ -2648,11 +2688,17 @@ html[data-menu-closed] body::before {
 }
 
 .editors-pick__media img {
-  @apply object-cover;
+  @apply object-cover transition-transform duration-500;
+}
+
+@media (hover: hover) {
+  .editors-pick__card:hover .editors-pick__media img {
+    @apply scale-105;
+  }
 }
 
 .editors-pick__body {
-  @apply flex min-w-0 flex-1 flex-col gap-[30px] bg-[#F7F7F8] p-5;
+  @apply flex min-w-0 flex-1 flex-col gap-[30px] bg-[#F7F7F8] p-[32px] pt-[35px];
 }
 
 .editors-pick__text {
@@ -2661,6 +2707,16 @@ html[data-menu-closed] body::before {
 
 .editors-pick__title {
   @apply font-secondary pb-[30px] text-trim text-2xl leading-[28px] text-heading lg:text-[28px] lg:leading-[30.8px];
+}
+
+.editors-pick__text .blog__excerpt {
+  text-box: trim-start cap alphabetic;
+  margin-bottom: -7px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
 }
 
 .editors-pick__title a {
@@ -2721,6 +2777,7 @@ html[data-menu-closed] body::before {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .editors-pick__media img,
   .editors-pick__title a,
   .editors-pick__link span::after,
   .editors-pick__link svg {
@@ -2899,6 +2956,22 @@ html[data-menu-closed] body::before {
 
 .blog-content__text p {
   @apply text-base font-normal leading-6 text-body;
+}
+
+.blog-content__text :is(h3, h4, h5, h6) {
+  @apply mt-4 font-secondary text-xl leading-7 text-heading first:mt-0 md:text-2xl;
+}
+
+.blog-content__text :is(ul, ol) {
+  @apply flex list-disc flex-col gap-2 pl-5 text-base font-normal leading-6 text-body;
+}
+
+.blog-content__text ol {
+  @apply list-decimal;
+}
+
+.blog-content__text a {
+  @apply text-primary underline;
 }
 
 .blog-content__quote + .blog-content__text {
@@ -3524,7 +3597,7 @@ a.contact-hero__detail {
     @apply scale-105;
   }
 
-  .values__text h3:hover {
+  .values__card:hover .values__text h3 {
     color: var(--primary);
   }
 }

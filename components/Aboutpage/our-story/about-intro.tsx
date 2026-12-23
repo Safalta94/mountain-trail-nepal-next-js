@@ -24,7 +24,6 @@ export function AboutIntroSection({ data }: AboutIntroSectionProps) {
           </div>
 
           <Reveal className="about-intro__text" delay={150}>
-            {/* "contents" keeps the <p> tags as direct children for the CSS */}
             <div
               className="contents"
               dangerouslySetInnerHTML={{ __html: data.short_content }}

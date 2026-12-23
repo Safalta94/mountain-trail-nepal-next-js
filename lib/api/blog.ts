@@ -1,51 +1,41 @@
-import type { HomepageCta } from "./homepage";
+import { fetchApi } from "./client";
+import type { CmsPage } from "./cms-page";
+import { API_ENDPOINTS } from "./endpoints";
+import type { BlogPost } from "./homepage";
+import { getBlogSlugsById } from "./single-blog";
 
-export type BlogHero = {
-  title: string[];
-  description: string;
-  cta: HomepageCta;
-  image: string;
-  image_alt: string;
+export type BlogCategory = {
+  category_id: number;
+  category_name: string;
+  slug: string;
+  blogs: BlogPost[];
 };
 
-export type BlogEditorsPick = {
-  title: string;
-  items: {
-    title: string;
-    description: string;
-    category: string;
-    date: string;
-    image: string;
-    image_alt: string;
-    cta_label: string;
-    href: string;
-  }[];
+export type BlogsPage = CmsPage & {
+  editor_pick_blogs?: BlogPost[] | false;
+  "all-blogs"?: BlogPost[] | false;
+  "blogs-category"?: BlogCategory[] | false;
 };
 
-export type BlogArticles = {
-  title: string;
-  filters: {
-    label: string;
-    value: string;
-  }[];
-  items: {
-    title: string;
-    excerpt: string;
-    image: string;
-    category: string;
-    category_slug: string;
-    date: string;
-    href: string;
-  }[];
-};
+export async function getBlogsPage(): Promise<BlogsPage | null> {
+  const [page, slugs] = await Promise.all([
+    fetchApi<BlogsPage>(API_ENDPOINTS.blogs).catch(() => null),
+    getBlogSlugsById(),
+  ]);
 
-export type BlogPage = {
-  hero?: BlogHero;
-  editors_pick?: BlogEditorsPick;
-  articles?: BlogArticles;
-};
+  if (!page) return null;
 
-// Not in the CMS yet: the page shows its sample content until this returns data.
-export async function getBlogPageData(): Promise<BlogPage | null> {
-  return null;
+  const posts = [
+    ...(page.editor_pick_blogs || []),
+    ...(page["all-blogs"] || []),
+    ...(page["blogs-category"] || []).flatMap(
+      (category) => category.blogs || [],
+    ),
+  ];
+
+  for (const post of posts) {
+    post.slug ??= slugs.get(post.id);
+  }
+
+  return page;
 }

@@ -5,7 +5,7 @@ import Image from "next/image";
 
 interface BlogSidebarProps {
   toc: { id: string; label: string }[];
-  readTime: string;
+  // readTime: string;
   title: string;
 }
 
@@ -39,12 +39,11 @@ function getPageUrl() {
   return window.location.href.split("#")[0];
 }
 
-export function BlogSidebar({ toc, readTime, title }: BlogSidebarProps) {
+export function BlogSidebar({ toc, title }: BlogSidebarProps) {
   const [active, setActive] = useState(toc[0]?.id ?? "");
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Highlight the section currently in view
   useEffect(() => {
     const headings = toc
       .map((item) => document.getElementById(item.id))
@@ -79,9 +78,7 @@ export function BlogSidebar({ toc, readTime, title }: BlogSidebarProps) {
       setCopied(true);
       if (timer.current) clearTimeout(timer.current);
       timer.current = setTimeout(() => setCopied(false), 2000);
-    } catch {
-      /* clipboard blocked: fail silently */
-    }
+    } catch {}
   }
 
   function share(network: Network) {
@@ -99,25 +96,26 @@ export function BlogSidebar({ toc, readTime, title }: BlogSidebarProps) {
 
   return (
     <aside className="blog-content__sidebar">
-      <nav className="blog-toc" aria-label="In this article">
-        <h2 className="blog-toc__title">In this article</h2>
+      {toc.length > 0 && (
+        <nav className="blog-toc" aria-label="In this article">
+          <h2 className="blog-toc__title">In this article</h2>
 
-        <ul className="blog-toc__list">
-          {toc.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                className="blog-toc__link"
-                data-active={active === item.id}
-                aria-current={active === item.id ? "location" : undefined}
-                onClick={() => setActive(item.id)}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+          <ul className="blog-toc__list">
+            {toc.map((item) => (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  className="blog-toc__link"
+                  data-active={active === item.id}
+                  aria-current={active === item.id ? "location" : undefined}
+                  onClick={() => setActive(item.id)}
+                  dangerouslySetInnerHTML={{ __html: item.label }}
+                />
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       <div className="blog-share">
         <div className="blog-share__icons">
@@ -155,7 +153,7 @@ export function BlogSidebar({ toc, readTime, title }: BlogSidebarProps) {
           ))}
         </div>
 
-        <p className="blog-share__time">Read time: {readTime}</p>
+        {/* <p className="blog-share__time">Read time: {readTime}</p> */}
         <span className="sr-only" role="status" aria-live="polite">
           {copied ? "Link copied" : ""}
         </span>

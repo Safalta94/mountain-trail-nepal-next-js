@@ -1,6 +1,5 @@
 interface RotatingPlaceholderProps {
   items: string[];
-  /** Seconds each phrase owns. Landbook uses 9. */
   interval?: number;
   className?: string;
 }
@@ -13,8 +12,6 @@ export function RotatingPlaceholder({
   const n = items.length;
   if (!n) return null;
 
-  // Landbook's keyframes (3% / 22% / 25% of a 4-slot cycle),
-  // rescaled so they work for any number of phrases.
   const slot = 100 / n;
   const fadeInEnd = (slot * 0.12).toFixed(3);
   const holdEnd = (slot * 0.88).toFixed(3);
@@ -25,10 +22,10 @@ export function RotatingPlaceholder({
   return (
     <>
       <style>{keyframes}</style>
-     <span
+      <span
         aria-hidden="true"
         className={`search-rotator pointer-events-none absolute top-1/2 -translate-y-1/2 overflow-hidden whitespace-nowrap text-left leading-[1.2] transition-opacity duration-200 ${className}`}
-    >
+      >
         {items.map((text, i) => (
           <span
             key={text + i}

@@ -8,6 +8,8 @@ export const metadata: Metadata = {
     "Answers to common questions about booking, preparation and what to expect on a Mountain Trail Nepal journey.",
 };
 
+export const instant = false;
+
 export default async function Faq() {
   const faq = await getFaqPage();
 

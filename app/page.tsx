@@ -8,8 +8,6 @@ import { TestimonialsSection } from "@/components/Homepage/testimonials-section"
 import { BlogSection } from "@/components/Homepage/blog-section";
 import { getHomepageData } from "@/lib/api/homepage";
 
-// Homepage data is fetched per request (no-store), so let this route block
-// on the server instead of requiring an instant static shell.
 export const instant = false;
 
 export default async function Home() {
@@ -17,7 +15,6 @@ export default async function Home() {
 
   return (
     <>
-      {/* Marker: lets the site header style itself for the homepage via CSS :has() */}
       <span data-home-page hidden />
       <BannerSection data={homepage.banner_section} />
       <FeaturesBarSection data={homepage.about_us_section} />

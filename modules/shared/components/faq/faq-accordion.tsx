@@ -25,7 +25,10 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : index)}
               >
-                <span className="faq__question">{item.question}</span>
+                <span
+                  className="faq__question"
+                  dangerouslySetInnerHTML={{ __html: item.question }}
+                />
                 <span className="faq__chevron" data-open={isOpen}>
                   <Image
                     src="/images/itinerary/chevron.svg"
@@ -47,7 +50,10 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               inert={!isOpen}
             >
               <div className="faq__panel-inner">
-                <p className="faq__answer">{item.answer}</p>
+                <div
+                  className="faq__answer"
+                  dangerouslySetInnerHTML={{ __html: item.answer }}
+                />
               </div>
             </div>
           </div>

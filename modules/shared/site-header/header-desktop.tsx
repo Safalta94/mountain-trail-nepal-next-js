@@ -18,7 +18,6 @@ export default function HeaderDesktop({ items, logo, chat }: HeaderProps) {
         <div className="flex h-[97px] items-center justify-between gap-4">
           {logo}
 
-          {/* relative + self-stretch: dropdown anchors to the bottom of the bar */}
           <nav
             aria-label="Primary navigation"
             className="relative flex items-center gap-5 self-stretch xl:gap-[30px]"
@@ -30,7 +29,6 @@ export default function HeaderDesktop({ items, logo, chat }: HeaderProps) {
 
               return (
                 <div key={item.href} className="nav-item">
-                  {/* A menu with a dropdown links to "#": it only opens the dropdown */}
                   <Link
                     href={groups ? "#" : item.href}
                     className={`nav-trigger font-primary text-base font-medium leading-4 tracking-[-0.32px] text-heading hover:text-primary ${
@@ -41,18 +39,21 @@ export default function HeaderDesktop({ items, logo, chat }: HeaderProps) {
                   </Link>
 
                   {groups && (
-                    <div className="nav-dropdown font-primary" 
-                          style={ 
-                            item.menuColWidth
+                    <div
+                      className="nav-dropdown font-primary"
+                      style={
+                        item.menuColWidth
                           ? ({ "--nav-col-w": `${item.menuColWidth}px` } as React.CSSProperties)
                           : undefined
-                          }>
+                      }
+                    >
                       {groups.map(([title, links]) => (
                         <div key={title} className="nav-col">
                           {title && <p className="nav-col-title">{title}</p>}
                           <ul className="nav-col-list">
                             {links.map((link) => (
-                            <li key={`${link.label}-${link.href}`}>                                <Link href={link.href} className="nav-sublink">
+                              <li key={`${link.label}-${link.href}`}>
+                                <Link href={link.href} className="nav-sublink">
                                   <span className="text-trim">{link.label}</span>
                                 </Link>
                               </li>

@@ -6,7 +6,7 @@ type RevealProps = {
   children: ReactNode;
   as?: ElementType;
   className?: string;
-  delay?: number; 
+  delay?: number;
 };
 
 export function Reveal({
@@ -45,7 +45,7 @@ export function Reveal({
             fill: "backwards",
           }
         );
-        io.disconnect(); 
+        io.disconnect();
       },
       { rootMargin: "0px 0px -10% 0px" }
     );

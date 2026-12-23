@@ -10,11 +10,10 @@ import type {
   TravelerReviewsHero,
   TravelerReviewsPage,
 } from "@/lib/api/traveler-reviews";
-import { getLink } from "@/lib/utils";
+import { getLink, stripParagraphs } from "@/lib/utils";
 
 const PLAY_ICON = "/images/reviews/play.svg";
 
-// Static Version: shown when the CMS can't be reached
 const FALLBACK_HERO: TravelerReviewsHero = {
   title: ["Every journey", "has a story to tell"],
   description:
@@ -45,20 +44,17 @@ function getYouTubeId(url: string) {
   );
 }
 
-/** Builds the hero from the CMS page (the same fields as the other CMS pages). */
 function getHero(page: TravelerReviewsPage | null): TravelerReviewsHero {
   if (!page) return FALLBACK_HERO;
 
   return {
     title: page.page_title || FALLBACK_HERO.title,
-    description: page.content.replace(/<\/?p>/g, "").trim() || undefined,
+    description: stripParagraphs(page.content) || undefined,
     cta: {
       label: page.button_text_1 || FALLBACK_HERO.cta.label,
       href: getLink(page.click_link_1?.trim() ?? "", FALLBACK_HERO.cta.href),
     },
-    // No photo: CmsImage shows the fallback image
     image: page.featured_image || "",
-    // The title is the heading next to the image
     image_alt: "",
     video: page.banner_video || undefined,
     stats: (page.banner_extra_details || []).map((detail) => ({
@@ -116,9 +112,7 @@ export function ReviewsHeroSection({ page }: ReviewsHeroSectionProps) {
           </div>
 
           <Reveal className="service-hero__image" delay={150}>
-            {/* No featured image: use the video's thumbnail instead */}
             {!hero.image && video && !youTubeId ? (
-              // "#t=0.1" makes the browser show the first frame (Safari too)
               <video
                 src={`${video}#t=0.1`}
                 className="absolute inset-0 size-full object-cover"
@@ -139,7 +133,6 @@ export function ReviewsHeroSection({ page }: ReviewsHeroSectionProps) {
                 alt={hero.image_alt}
                 fill
                 priority
-                // The YouTube thumbnail is not on the CMS image host
                 unoptimized={!hero.image && !!youTubeId}
                 sizes="(min-width: 1024px) 523px, 100vw"
               />
@@ -183,7 +176,6 @@ export function ReviewsHeroSection({ page }: ReviewsHeroSectionProps) {
                   </button>
                 )}
 
-                {/* Nothing filled in the CMS: hide the stats box */}
                 {hero.stats.length > 0 && (
                   <div className="reviews-hero__stats">
                     {hero.stats.map((stat) => (

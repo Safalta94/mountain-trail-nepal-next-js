@@ -2,9 +2,9 @@
 
 import { useId, useState } from "react";
 import { Section } from "@/components/layouts/section";
+import { GuideCard } from "@/components/Single-Service/guide-card";
 import { Reveal } from "@/components/ui/reveal";
-import type { TeamMember } from "@/lib/api/meet-our-team";
-import { TeamCard } from "./team-card";
+import { toGuide, type TeamMember } from "@/lib/api/meet-our-team";
 
 interface TeamSectionProps {
   members?: TeamMember[];
@@ -24,12 +24,13 @@ export function TeamSection({ members = [] }: TeamSectionProps) {
             const isOpen = openIndex === index;
 
             return (
-              <TeamCard
+              <GuideCard
                 key={member.id}
-                member={member}
-                bioId={`${baseId}-bio-${index}`}
+                guide={toGuide(member)}
+                overlayId={`${baseId}-bio-${index}`}
                 isOpen={isOpen}
                 onToggle={() => setOpenIndex(isOpen ? null : index)}
+                sizes="(min-width: 1024px) 437px, (min-width: 640px) 50vw, 100vw"
               />
             );
           })}

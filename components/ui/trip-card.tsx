@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { HandpickedTrip } from "@/lib/api/homepage";
 import { CmsImage } from "@/components/ui/cms-image";
 
-/** Local icons used when a CMS trip level has no icon of its own. */
 const LEVEL_ICONS: Record<string, string> = {
   easy: "/images/easy.svg",
   moderate: "/images/moderate.svg",
@@ -11,7 +10,6 @@ const LEVEL_ICONS: Record<string, string> = {
   meditation: "/images/meditation.svg",
 };
 
-/** Trip card shared by the homepage, trip, experiences and destinations pages. */
 export function TripCard({ trip }: { trip: HandpickedTrip }) {
   const level = trip.trip_levels ? trip.trip_levels[0] : undefined;
   const levelIcon = level && (level.icon || LEVEL_ICONS[level.slug]);

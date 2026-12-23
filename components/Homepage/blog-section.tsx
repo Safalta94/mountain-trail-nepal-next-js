@@ -3,19 +3,10 @@ import { BlogCard } from "@/components/ui/blog-card";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import type { HomepageBlogs } from "@/lib/api/homepage";
-import { getLink } from "@/lib/utils";
+import { formatDate, getBlogHref, getLink } from "@/lib/utils";
 
 interface BlogSectionProps {
   data?: HomepageBlogs;
-}
-
-/** "2026-12-17" -> "Dec 17" */
-function formatDate(date: string) {
-  return new Date(date).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    timeZone: "UTC",
-  });
 }
 
 export function BlogSection({ data }: BlogSectionProps) {
@@ -43,9 +34,7 @@ export function BlogSection({ data }: BlogSectionProps) {
                 image: post.featured_image,
                 category: post.category,
                 date: formatDate(post.date),
-                // Static Version: the API has no slug yet.
-                // When it does, use: `/${post.slug}`
-                href: "/blogs",
+                href: getBlogHref(post.slug),
               }}
             />
           </Reveal>

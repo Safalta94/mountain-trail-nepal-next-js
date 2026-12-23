@@ -9,13 +9,12 @@ interface PageHeroProps {
   hero: {
     title: string | string[];
     description?: string;
-    cta: { label: string; href: string };
+    cta?: { label: string; href: string };
     image: string;
     image_alt: string;
   };
 }
 
-/** Hero shared by the blog, about, service and responsible tourism pages. */
 export function PageHero({ id, hero }: PageHeroProps) {
   return (
     <section id={id} className="service-hero__section">
@@ -41,9 +40,11 @@ export function PageHero({ id, hero }: PageHeroProps) {
               descriptionClassName="mt-6! md:mt-4!"
             />
 
-            <Reveal delay={250}>
-              <Button href={hero.cta.href}>{hero.cta.label}</Button>
-            </Reveal>
+            {hero.cta && (
+              <Reveal delay={250}>
+                <Button href={hero.cta.href}>{hero.cta.label}</Button>
+              </Reveal>
+            )}
           </div>
 
           <Reveal className="service-hero__image" delay={150}>

@@ -24,7 +24,6 @@ export function DetailItinerarySection({ data }: DetailItinerarySectionProps) {
 
         <div className="itinerary-detail__list">
           {items.map((item, index) => {
-            // Day hikes use a time ("06:30") instead of a day number ("01")
             const day = /^\d+$/.test(item.day) ? `Day ${item.day}` : item.day;
             const meta = [
               { label: "Meals", icon: "meals", value: item.meals },

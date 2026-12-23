@@ -1,170 +1,165 @@
-import type { HomepageCta } from "./homepage";
+import { cacheLife } from "next/cache";
+import { fetchApi, fetchJson } from "./client";
+import { API_ENDPOINTS } from "./endpoints";
 
-export type BlogHero = {
-  category: string;
+export type RelatedBlog = {
+  id: number;
+  title: string;
+  slug: string;
+  blog_category_name?: string | null;
+  excerpt: string;
+  featured_image: string | false | null;
   date: string;
-  title: string | string[];
-  description?: string;
-  image: string;
-  image_alt: string;
+};
+
+export type Blog = {
+  id: number;
+  title: string;
+  slug: string;
+  blog_category_name: string | null;
+  date: string;
+  content: string;
+  excerpt: string;
+  featured_image: string | false | null;
+  related_blogs: RelatedBlog[] | false | null;
 };
 
 export type BlogContentBlock =
-  | { type: "paragraph"; text: string }
+  | { type: "html"; html: string }
   | { type: "image"; src: string; alt: string; caption?: string }
-  | { type: "quote"; text: string };
+  | { type: "quote"; html: string };
 
 export type BlogSection = {
   id: string;
   title: string;
-  toc_label?: string;
   blocks: BlogContentBlock[];
 };
 
-export type BlogContent = {
-  read_time: string;
-  sections: BlogSection[];
+type WpBlogTerms = {
+  id: number;
+  _embedded?: { "wp:term"?: { name: string; taxonomy: string }[][] };
 };
 
-export type BlogRelated = {
-  title: string;
-  cta: HomepageCta;
-  items: {
-    title: string;
-    excerpt: string;
-    image: string;
-    category: string;
-    date: string;
-    href: string;
-  }[];
-};
+// The blog API returns related blogs without a category, so find it by id.
+async function addRelatedCategories(posts: RelatedBlog[]) {
+  if (!posts.length) return;
 
-export type Blog = {
-  slug: string;
-  title: string;
-  image: string;
-  hero?: BlogHero;
-  content?: BlogContent;
-  related?: BlogRelated;
-};
+  const items = await fetchJson<WpBlogTerms[]>(
+    API_ENDPOINTS.blogCategories(posts.map((post) => post.id)),
+  ).catch(() => []);
 
-const SECTION_TITLE =
-  "Discover nepal through mindful travel & local experiences";
-
-const P1 =
-  "The 4 days of authentic Nepal wellness & nature experience is a well-planned itinerary that aims at offering tourists a glimpse into the more authentic side of Nepal. As compared to focusing on just the regular tourist sites, this tour focuses on relaxing in the natural surroundings and wellness. Starting from the city of Kathmandu, this tour will slowly take you towards the neighboring hills and countryside areas. It will provide tourists with a chance to enjoy a relaxed vacation in Nepal.";
-
-const P2 =
-  "Your adventure begins with a drive from Kathmandu to Gola Bhanjyang and further to Jyamrung Danda, where one can get into the perfect conditions for meditative travel with the presence of green hills, wide landscapes, terraces, and mountains. Our next destination is Sukaura Village, where we have a chance to discover rural Nepal. Instead of moving quickly from one place of interest to another, it would be great to take a walk around the village and immerse yourself in the life of locals.";
-
-const P3 =
-  "Moving further towards the Gandaki River, the journey becomes more serene at the Riverside Camp. Spending some moments by the river enables you to escape from routine and embrace the beauty of nature. According to the schedule, visitors may take time to relax and reflect, go on a stroll, or engage in wellness-related pursuits. The presence of flowing water and an open space is favourable to relaxation and self-renewal.";
-
-const RELATED_EXCERPT =
-  "Take a refreshing break with short escapes designed around nature, relaxation, and mindful experiences.";
-
-const MOCK_BLOG: Omit<Blog, "slug"> = {
-  title: "7 UNESCO World Heritage Sights of Kathmandu",
-  image: "/images/single-blog/unesco-sights.jpg",
-  hero: {
-    category: "Adventure & Hiking",
-    date: "May 15",
-    title: ["7 UNESCO World", "Heritage Sights of", "Kathmandu"],
-    description:
-      "Explore travel guides, wellness tips, local stories, and inspiring experiences to help you discover a more meaningful side of Nepal.",
-    image: "/images/single-blog/unesco-sights.jpg",
-    image_alt: "Hiker walking along a stone trail in the Nepal hills",
-  },
-  content: {
-    read_time: "9 minutes",
-    sections: [
-      {
-        id: "product-release",
-        title: SECTION_TITLE,
-        toc_label: "How one product release shrinks your best audience",
-        blocks: [
-          { type: "paragraph", text: P1 },
-          { type: "paragraph", text: P2 },
-          { type: "paragraph", text: P3 },
-        ],
-      },
-      {
-        id: "nobody-notices",
-        title: SECTION_TITLE,
-        toc_label: "Why nobody notices for weeks",
-        blocks: [
-          { type: "paragraph", text: P1 },
-          {
-            type: "image",
-            src: "/images/single-blog/yoga.jpg",
-            alt: "Woman practising yoga on a wooden deck by a lake",
-            caption: "Valentyn Metyk, Power, 2022, oil on canvas",
-          },
-          {
-            type: "quote",
-            text: "Violet in my paintings symbolises a person’s choice. Everyone can always choose the light or the dark side of their future. For me it’s a kind of transitional state of the soul, the moment when it is not yet decided which way it will go.",
-          },
-          { type: "paragraph", text: P1 },
-        ],
-      },
-      {
-        id: "real-teams",
-        title: SECTION_TITLE,
-        toc_label: "What we hear from real teams",
-        blocks: [{ type: "paragraph", text: P1 }],
-      },
-    ],
-  },
-  related: {
-    title: "Keep reading",
-    cta: { label: "Explore all Blogs", href: "/blogs" },
-    items: [
-      {
-        title: "Weekend Wellness Retreats",
-        excerpt: RELATED_EXCERPT,
-        image: "/images/blogs/hiking.jpg",
-        category: "Adventure & Hiking",
-        date: "May 15",
-        href: "/weekend-wellness-retreats-1",
-      },
-      {
-        title: "Weekend Wellness Retreats",
-        excerpt: RELATED_EXCERPT,
-        image: "/images/blogs/meditation.jpg",
-        category: "Adventure & Hiking",
-        date: "May 15",
-        href: "/weekend-wellness-retreats-2",
-      },
-      {
-        title: "Weekend Wellness Retreats",
-        excerpt: RELATED_EXCERPT,
-        image: "/images/blogs/valley.jpg",
-        category: "Adventure & Hiking",
-        date: "May 15",
-        href: "/weekend-wellness-retreats-3",
-      },
-    ],
-  },
-};
-
-// The blog slugs the site links to. They all show the mock blog for now.
-// Blogs share the /{slug} URL, so any other slug must stay a 404.
-const BLOG_SLUGS = [
-  "7-unesco-world-heritage-sights-of-kathmandu",
-  "weekend-wellness-retreats-1",
-  "weekend-wellness-retreats-2",
-  "weekend-wellness-retreats-3",
-  "weekend-wellness-retreats-4",
-  "weekend-wellness-retreats-5",
-  "weekend-wellness-retreats-6",
-  "discover-nepal-beyond-the-mountains",
-  "discover-nepal-beyond-the-mountains-2",
-];
+  for (const post of posts) {
+    const terms = items.find((item) => item.id === post.id)?._embedded;
+    post.blog_category_name ??= terms?.["wp:term"]
+      ?.flat()
+      .find((term) => term.taxonomy === "blog-category")?.name;
+  }
+}
 
 export async function getBlogBySlug(slug: string): Promise<Blog | null> {
-  return BLOG_SLUGS.includes(slug) ? { slug, ...MOCK_BLOG } : null;
+  "use cache";
+  cacheLife("minutes");
+
+  const [post] = await fetchJson<{ id: number }[]>(
+    API_ENDPOINTS.blogIdBySlug(slug),
+  );
+
+  if (!post) return null;
+
+  const blog = await fetchApi<Blog>(API_ENDPOINTS.blog(post.id));
+  await addRelatedCategories(blog.related_blogs || []);
+
+  return blog;
+}
+
+async function getBlogSlugList(): Promise<{ id: number; slug: string }[]> {
+  "use cache";
+  cacheLife("minutes");
+
+  return fetchJson<{ id: number; slug: string }[]>(
+    API_ENDPOINTS.blogSlugs,
+  ).catch(() => []);
 }
 
 export async function getAllBlogSlugs(): Promise<string[]> {
-  return BLOG_SLUGS;
+  const posts = await getBlogSlugList();
+  return posts.map((post) => post.slug);
+}
+
+// The homepage and blogs APIs return posts without a slug, so find it by id.
+export async function getBlogSlugsById(): Promise<Map<number, string>> {
+  const posts = await getBlogSlugList();
+  return new Map(posts.map((post) => [post.id, post.slug]));
+}
+
+// Quotes, figures and paragraphs that hold nothing but images.
+const SPECIAL_BLOCK =
+  /(<blockquote[\s\S]*?<\/blockquote>|<figure[\s\S]*?<\/figure>|<p[^>]*>(?:\s|<br\s*\/?>|<\/?a\b[^>]*>|<img[^>]*>)*<img[^>]*>(?:\s|<br\s*\/?>|<\/?a\b[^>]*>)*<\/p>)/;
+
+function getAttribute(tag: string, name: string) {
+  const match = tag.match(new RegExp(`\\s${name}=(["'])([\\s\\S]*?)\\1`));
+  return match?.[2].trim() ?? "";
+}
+
+function parseBlocks(html: string): BlogContentBlock[] {
+  return html.split(SPECIAL_BLOCK).flatMap(parseBlock);
+}
+
+function parseBlock(part: string): BlogContentBlock[] {
+  if (part.startsWith("<blockquote")) {
+    return [
+      {
+        type: "quote",
+        html: part
+          .replace(/<\/?blockquote[^>]*>/g, "")
+          .replace(/<\/p>\s*<p[^>]*>/g, "<br />")
+          .replace(/<\/?p\b[^>]*>/g, "")
+          .trim(),
+      },
+    ];
+  }
+
+  const images = SPECIAL_BLOCK.test(part)
+    ? (part.match(/<img[^>]*>/g) ?? [])
+    : [];
+
+  if (images.length) {
+    const caption = part
+      .match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/)?.[1]
+      .trim();
+
+    return images.map((image) => ({
+      type: "image",
+      src: getAttribute(image, "src"),
+      alt: getAttribute(image, "alt"),
+      caption,
+    }));
+  }
+
+  const text = part
+    .replace(/<\/?div[^>]*>/g, "")
+    .replace(/<p[^>]*>(?:\s|&nbsp;)*<\/p>/g, "")
+    .trim();
+
+  return text ? [{ type: "html", html: text }] : [];
+}
+
+export function getBlogSections(content: string): BlogSection[] {
+  const [intro, ...parts] = content.split(/<h2[^>]*>([\s\S]*?)<\/h2>/);
+  const sections: BlogSection[] = [];
+
+  const introBlocks = parseBlocks(intro);
+  if (introBlocks.length) {
+    sections.push({ id: "introduction", title: "", blocks: introBlocks });
+  }
+
+  for (let i = 0; i < parts.length; i += 2) {
+    sections.push({
+      id: `section-${i / 2 + 1}`,
+      title: parts[i].replace(/<[^>]*>/g, "").trim(),
+      blocks: parseBlocks(parts[i + 1]),
+    });
+  }
+
+  return sections;
 }

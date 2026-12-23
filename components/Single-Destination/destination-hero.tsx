@@ -6,7 +6,6 @@ interface DestinationHeroProps {
 }
 
 export function DestinationHero({ data }: DestinationHeroProps) {
-  // Static Version: the CMS only sends the name and an optional description
   const hero = {
     title: ["Discover", data.name],
     description:

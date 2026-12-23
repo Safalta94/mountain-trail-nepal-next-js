@@ -2,103 +2,97 @@ import Image from "next/image";
 import { CmsImage } from "@/components/ui/cms-image";
 import { Reveal } from "@/components/ui/reveal";
 import { BlogSidebar } from "@/components/Single-blog/blog-sidebar";
-import type { BlogContent, BlogContentBlock } from "@/lib/api/single-blog";
+import { getBlogSections } from "@/lib/api/single-blog";
+import { decodeHtml } from "@/lib/utils";
+
+// Static codes
+// Read time is hidden for now. To show it, uncomment it here and in blog-sidebar.tsx.
+// const READ_TIME = "9 minutes";
 
 interface SingleBlogContentProps {
   title: string;
-  content: BlogContent;
-}
-
-type BodyGroup =
-  | { type: "paragraphs"; items: string[] }
-  | Exclude<BlogContentBlock, { type: "paragraph" }>;
-
-function groupBlocks(blocks: BlogContentBlock[]): BodyGroup[] {
-  const groups: BodyGroup[] = [];
-
-  for (const block of blocks) {
-    if (block.type === "paragraph") {
-      const last = groups[groups.length - 1];
-      if (last && last.type === "paragraphs") {
-        last.items.push(block.text);
-      } else {
-        groups.push({ type: "paragraphs", items: [block.text] });
-      }
-    } else {
-      groups.push(block);
-    }
-  }
-
-  return groups;
+  content: string;
 }
 
 export function SingleBlogContent({ title, content }: SingleBlogContentProps) {
-  const toc = content.sections.map((s) => ({
-    id: s.id,
-    label: s.toc_label ?? s.title,
-  }));
+  const sections = getBlogSections(content);
+  const toc = sections
+    .filter((section) => section.title)
+    .map((section) => ({ id: section.id, label: section.title }));
 
   return (
     <section id="blog-content" className="blog-content__section">
       <div className="container-med">
         <div className="blog-content__layout">
-          <BlogSidebar toc={toc} readTime={content.read_time} title={title} />
+          <BlogSidebar
+            toc={toc}
+            // readTime={READ_TIME}
+            title={decodeHtml(title)}
+          />
 
           <div className="blog-content__main">
-            {content.sections.map((section) => (
+            {sections.map((section) => (
               <Reveal key={section.id} className="blog-content__block">
-                <h2 id={section.id} className="blog-content__title">
-                  {section.title}
-                </h2>
+                {section.title && (
+                  <h2
+                    id={section.id}
+                    className="blog-content__title"
+                    dangerouslySetInnerHTML={{ __html: section.title }}
+                  />
+                )}
 
                 <div className="blog-content__body">
-                  {groupBlocks(section.blocks).map((group, i) => {
-                    if (group.type === "paragraphs") {
+                  {section.blocks.map((block, i) => {
+                    if (block.type === "html") {
                       return (
-                        <div key={i} className="blog-content__text">
-                          {group.items.map((text, j) => (
-                            <p key={j}>{text}</p>
-                          ))}
-                        </div>
+                        <div
+                          key={i}
+                          className="blog-content__text"
+                          dangerouslySetInnerHTML={{ __html: block.html }}
+                        />
                       );
                     }
 
-                    if (group.type === "image") {
+                    if (block.type === "image") {
                       return (
                         <figure key={i} className="blog-content__figure">
                           <div className="blog-content__image">
                             <CmsImage
-                              src={group.src}
-                              alt={group.alt}
+                              src={block.src}
+                              alt={decodeHtml(block.alt)}
                               fill
                               sizes="(min-width: 1024px) 750px, 100vw"
                             />
                           </div>
-                          {group.caption && (
-                            <figcaption>{group.caption}</figcaption>
+                          {block.caption && (
+                            <figcaption
+                              dangerouslySetInnerHTML={{
+                                __html: block.caption,
+                              }}
+                            />
                           )}
                         </figure>
                       );
                     }
 
-                   return (
-                    <blockquote key={i} className="blog-content__quote">
+                    return (
+                      <blockquote key={i} className="blog-content__quote">
                         <span className="blog-content__quote-icon" aria-hidden="true">
-                        <Image
+                          <Image
                             src="/images/single-blog/quote.svg"
                             alt="Opening quotation mark"
                             width={15}
                             height={25}
-                        />
-                        <Image
+                          />
+                          <Image
                             src="/images/single-blog/quote.svg"
                             alt="Opening quotation mark"
                             width={15}
                             height={25}
-                        />
+                          />
                         </span>
-                        <p>{group.text}</p>
-                    </blockquote>
+                        <p dangerouslySetInnerHTML={{ __html: block.html }} />
+                      </blockquote>
                     );
                   })}
                 </div>

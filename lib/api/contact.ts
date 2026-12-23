@@ -1,11 +1,5 @@
-import type { FaqPage } from "./faq";
-
-export type ContactDetail = {
-  type: "email" | "phone" | "location";
-  label: string;
-  value: string;
-  href?: string;
-};
+import { fetchApi } from "./client";
+import { API_ENDPOINTS } from "./endpoints";
 
 export type ContactFormField = {
   name: string;
@@ -17,34 +11,34 @@ export type ContactFormField = {
   options?: { label: string; value: string }[];
 };
 
-export type ContactHero = {
-  eyebrow: string;
-  title: string[];
-  details: ContactDetail[];
-  form: {
-    title: string;
-    fields: ContactFormField[];
-    submit_label: string;
-    note: string;
-    success_message: string;
+export type ContactFormContent = {
+  title: string;
+  fields: ContactFormField[];
+  submit_label: string;
+  note: string;
+  success_message: string;
+};
+
+export type ContactLocation = {
+  location_title: string;
+  short_content: string;
+  map: string;
+};
+
+export type ContactInfo = {
+  main_title: string;
+  address: string;
+  phone_1: string;
+  email: string;
+  location_section?: ContactLocation;
+  social?: {
+    facebook: string;
+    instagram: string;
+    youtube: string;
+    x_twiiter: string;
   };
 };
 
-export type ContactMap = {
-  eyebrow: string;
-  title: string;
-  description: string;
-  embed_url: string;
-  map_title: string;
-};
-
-export type ContactPage = {
-  hero?: ContactHero;
-  map?: ContactMap;
-  faq?: FaqPage;
-};
-
-// Not in the CMS yet: the page shows its sample content until this returns data.
-export async function getContactPage(): Promise<ContactPage | null> {
-  return null;
+export async function getContactInfo(): Promise<ContactInfo | null> {
+  return fetchApi<ContactInfo>(API_ENDPOINTS.contactUs).catch(() => null);
 }

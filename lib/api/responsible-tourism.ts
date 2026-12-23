@@ -1,65 +1,44 @@
-import type { HomepageCta } from "./homepage";
+import { fetchApi } from "./client";
+import type { CmsPage } from "./cms-page";
+import { API_ENDPOINTS } from "./endpoints";
 
-export type ResponsibleTourismHero = {
-  title: string[];
-  description: string;
-  cta: HomepageCta;
-  image: string;
-  image_alt: string;
+export type ResponsibleTourismSection = {
+  mini_title: string;
+  main_title: string;
+  short_content: string;
 };
 
-export type ResponsibleTourismIntro = {
-  eyebrow: string;
-  title: string[];
-  paragraphs: string[];
+export type ResponsibleTourismService = {
+  id: number;
+  title: string;
+  short_content: string;
+  slug: string;
+  featured_image: string | false | null;
 };
 
-export type ResponsibleTourismValues = {
-  eyebrow: string;
-  title: string[];
-  items: {
-    title: string;
-    description: string;
-    image: string;
-    image_alt: string;
-    href?: string;
-  }[];
+export type ResponsibleTourismValues = ResponsibleTourismSection & {
+  services?: ResponsibleTourismService[] | false;
 };
 
-export type ResponsibleTourismPlanet = {
-  eyebrow: string;
-  title: string[];
-  description: string;
-  tips: string[];
-  image: string;
-  image_alt: string;
+export type ResponsibleTourismPlanet = ResponsibleTourismSection & {
+  image_url: string;
 };
 
-export type ResponsibleTourismTraveler = {
-  eyebrow: string;
-  title: string[];
-  description: string;
-  image: string;
-  image_alt: string;
-  groups: {
-    type: "do" | "dont";
-    title: string;
-    items: {
-      title: string;
-      description: string;
-    }[];
-  }[];
+export type ResponsibleTourismActions = ResponsibleTourismSection & {
+  what_to_do: string;
+  what_not_to_do: string;
 };
 
 export type ResponsibleTourismPage = {
-  hero?: ResponsibleTourismHero;
-  intro?: ResponsibleTourismIntro;
-  values?: ResponsibleTourismValues;
-  planet?: ResponsibleTourismPlanet;
-  traveler?: ResponsibleTourismTraveler;
+  banner_section?: CmsPage;
+  our_responsibility?: ResponsibleTourismSection;
+  we_stand_section?: ResponsibleTourismValues;
+  for_our_planet?: ResponsibleTourismPlanet;
+  actions_section?: ResponsibleTourismActions;
 };
 
-// Not in the CMS yet: the page shows its sample content until this returns data.
-export async function getResponsibleTourismPageData(): Promise<ResponsibleTourismPage | null> {
-  return null;
+export async function getResponsibleTourismPage(): Promise<ResponsibleTourismPage | null> {
+  return fetchApi<ResponsibleTourismPage>(API_ENDPOINTS.responsibleTourism).catch(
+    () => null,
+  );
 }

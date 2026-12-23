@@ -82,7 +82,6 @@ export async function getItineraryBySlug(
   "use cache";
   cacheLife("minutes");
 
-  // The trip endpoint needs an ID, so find it from the slug first
   const [post] = await fetchJson<{ id: number }[]>(
     API_ENDPOINTS.tripIdBySlug(slug),
   );
@@ -94,7 +93,6 @@ export async function getAllItinerarySlugs(): Promise<string[]> {
   "use cache";
   cacheLife("minutes");
 
-  // If the CMS is down, the sitemap still works without the trips
   const posts = await fetchJson<{ slug: string }[]>(
     API_ENDPOINTS.tripSlugs,
   ).catch(() => []);

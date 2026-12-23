@@ -21,7 +21,6 @@ export function GuideCard({
     <article className="service-guides__card">
       <CmsImage
         src={guide.image}
-        // The name is shown on the card
         alt=""
         fill
         sizes={sizes}
