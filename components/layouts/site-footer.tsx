@@ -5,58 +5,27 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { NewsletterForm } from "@/components/ui/newsletter-form";
 import { SectionHeading } from "@/components/layouts/section";
-import { getContactInfo, type ContactInfo } from "@/lib/api/contact";
+import {
+  getFooterData,
+  mapFooterMenu,
+  type FooterSocial,
+} from "@/lib/api/footer";
 import { getHomepageData } from "@/lib/api/homepage";
 import { getLink } from "@/lib/utils";
 import FooterBackground from "@/modules/shared/components/homepage/footer-background";
 
+// Static: column titles are not in the CMS (the links are).
 const FOOTER_COLUMNS = [
-  {
-    title: "Explore",
-    links: [
-      { label: "Wellness Treks", href: "/wellness-treks-journeys" },
-      { label: "Yoga Retreats", href: "/yoga-meditation-spirituality" },
-      { label: "Day Hikes", href: "/day-hikes-nature-walks" },
-      { label: "Weekend Retreats", href: "/weekend-wellness-retreats" },
-    ],
-  },
-  {
-    title: "Experiences",
-    links: [
-      { label: "Meditation", href: "/yoga-meditation-spirituality" },
-      { label: "Ayurveda", href: "/ayurveda-sound-healing" },
-      { label: "Sound Healing", href: "/ayurveda-sound-healing" },
-      { label: "Cultural Experiences", href: "/nature-cultural-experiences" },
-    ],
-  },
-  {
-    title: "About Us",
-    links: [
-      { label: "Our Story", href: "/about-us/our-story" },
-      { label: "Our Team", href: "/team" },
-      { label: "Why Choose Us", href: "/why-choose-us" },
-      { label: "Contact", href: "/contact" },
-    ],
-  },
-  {
-    title: "Support",
-    links: [
-      { label: "FAQs", href: "/faq" },
-      { label: "Booking Information", href: "/booking-information" },
-      { label: "Payment Policy", href: "/payment-policy" },
-      { label: "Cancellation Policy", href: "/cancellation-policy" },
-    ],
-  },
-];
+  { title: "Explore", key: "explore" },
+  { title: "Experiences", key: "experiences" },
+  { title: "About Us", key: "about_us" },
+  { title: "Support", key: "support" },
+] as const;
 
-const LEGAL_LINKS = [
-  { label: "Privacy Policy", href: "/privacy-policy" },
-  { label: "Terms & Conditions", href: "/terms-and-conditions" },
-];
-
+// Static: labels and icons are not in the CMS (the URLs are).
 const SOCIAL_LINKS: {
   label: string;
-  key: keyof NonNullable<ContactInfo["social"]>;
+  key: keyof FooterSocial;
   icon: ReactNode;
 }[] = [
   {
@@ -113,17 +82,23 @@ export async function SiteFooter() {
   "use cache";
   cacheLife("minutes");
 
-  const [homepage, contact] = await Promise.all([
+  const [homepage, footer] = await Promise.all([
     getHomepageData().catch(() => null),
-    getContactInfo(),
+    getFooterData(),
   ]);
   const cta = homepage?.cta_section;
+  const menus = footer?.["footer-menu"];
+  const columns = FOOTER_COLUMNS.map(({ title, key }) => ({
+    title,
+    links: mapFooterMenu(menus?.[key]),
+  })).filter(({ links }) => links.length > 0);
+  const legalLinks = mapFooterMenu(menus?.lower_menu);
 
   return (
     <footer id="footer" className="footer__section">
       <FooterBackground
-        video="/images/footer-bg.mp4"
-        image="/images/footer-bg.jpg"
+        video={cta?.cta_video}
+        image={cta?.cta_image}
       />
 
       <div className="container footer__container">
@@ -138,8 +113,9 @@ export async function SiteFooter() {
                 textClassName="!text-white"
               />
 
+              {/* Static: fallback links used while the CMS links are empty or "#" */}
               <div className="footer__actions">
-                <Button href={getLink(cta.click_link_1, "/plan-my-journey")}>
+                <Button href={getLink(cta.click_link_1, "/contact")}>
                   {cta.button_text_1}
                 </Button>
                 <Button
@@ -157,12 +133,13 @@ export async function SiteFooter() {
         <Reveal delay={150}>
           <div className="footer__newsletter">
             <div className="footer__follow">
+              {/* Static: heading is not in the CMS */}
               <p className="footer__label">Follow us for updates</p>
               <ul className="footer__socials">
                 {SOCIAL_LINKS.map(({ label, key, icon }) => (
                   <li key={label}>
                     <a
-                      href={contact?.social?.[key] || "#"}
+                      href={footer?.social?.[key] || "#"}
                       aria-label={label}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -174,6 +151,7 @@ export async function SiteFooter() {
               </ul>
             </div>
 
+            {/* Static: newsletter text and form labels are not in the CMS */}
             <div className="footer__subscribe">
               <h3>Get exclusive updates and adventures.</h3>
               <div className="footer__subscribe-form">
@@ -189,7 +167,7 @@ export async function SiteFooter() {
 
         <Reveal delay={250}>
           <nav className="footer__nav" aria-label="Footer">
-            {FOOTER_COLUMNS.map((column) => (
+            {columns.map((column) => (
               <div key={column.title} className="footer__col">
                 <p className="footer__label">{column.title}</p>
                 <ul>
@@ -218,15 +196,16 @@ export async function SiteFooter() {
           </nav>
 
           <div className="footer__bottom">
+            {/* Static: copyright and credit text; only the year and URL are in the CMS */}
             <div className="footer__copyright">
               <p>
-                &copy; {new Date().getFullYear()} Mountain Trail. All Rights
-                Reserved.
+                &copy; {footer?.copywrite_date}{" "}
+                Mountain Trail. All Rights Reserved.
               </p>
               <p>
                 Designed &amp; Developed by:{" "}
                 <a
-                  href="https://www.genesiswtech.com/"
+                  href={footer?.genesis_url}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -236,7 +215,7 @@ export async function SiteFooter() {
             </div>
 
             <ul className="footer__legal">
-              {LEGAL_LINKS.map((l) => (
+              {legalLinks.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href}>{l.label}</Link>
                 </li>

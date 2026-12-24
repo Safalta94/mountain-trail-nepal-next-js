@@ -132,6 +132,8 @@ export type HomepageBlogs = {
 };
 
 type HomepageCtaSection = {
+  cta_video?: string | false;
+  cta_image?: string | false;
   mini_title: string;
   main_title: string;
   short_content: string;

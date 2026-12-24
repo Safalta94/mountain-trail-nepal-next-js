@@ -12,4 +12,5 @@ export interface HeaderProps {
   items: NavItem[];
   logo: ReactNode;
   chat: ReactNode;
+  exploreHref: string;
 }

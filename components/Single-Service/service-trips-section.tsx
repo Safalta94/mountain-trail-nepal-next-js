@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { DriftMedia } from "@/components/ui/drift-media";
 import { Reveal } from "@/components/ui/reveal";
 import type { ServiceTrips } from "@/lib/api/service";
-import { formatPrice } from "@/lib/utils";
+import { formatDuration, formatPrice } from "@/lib/utils";
 import { CmsImage } from "@/components/ui/cms-image";
 
 const CLOCK_ICON = "/images/services/clock.svg";
@@ -14,12 +14,6 @@ const LEVEL_ICON = "/images/services/footsteps.svg";
 function parsePrice(price: number | string | null): number | null {
   const value = typeof price === "number" ? price : Number(price);
   return Number.isFinite(value) && value > 0 ? value : null;
-}
-
-function formatDuration(duration: string) {
-  const days = Number(duration);
-  if (!days) return duration;
-  return `${days} ${days === 1 ? "Day" : "Days"}`;
 }
 
 interface ServiceTripsSectionProps {

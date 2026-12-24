@@ -1,100 +1,59 @@
-import Image from "next/image";
+import { cacheLife } from "next/cache";
 import Link from "next/link";
+import { CmsImage } from "@/components/ui/cms-image";
 import ChatLinks from "@/modules/shared/site-header/chat-links";
 import HeaderDesktop from "@/modules/shared/site-header/header-desktop";
 import HeaderMobile from "@/modules/shared/site-header/header-mobile";
 import { StickyHeaderShell } from "@/modules/shared/site-header/sticky-header-shell";
-import type { NavItem } from "@/lib/types/navigation";
+import {
+  getHeaderData,
+  getHeaderMenus,
+  getViberHref,
+  getWhatsappHref,
+  mapHeaderMenu,
+} from "@/lib/api/header";
+import { getCmsHref } from "@/lib/cms-routes";
+import { getLink } from "@/lib/utils";
 import { MegaMenuCloser } from "@/modules/shared/site-header/mega-menu-closer";
 import { Suspense } from "react";
 
-const EXPERIENCE_CHILDREN: NavItem[] = [
-  { group: "Nature", label: "Day Hikes & Nature Walks", href: "/day-hikes-nature-walks" },
-  { group: "Nature", label: "Nature Experiences", href: "/nature-cultural-experiences" },
-  { group: "Nature", label: "Forest & Nature Escapes", href: "/experiences" },
+// Static: dropdown column width, wide enough for the longest CMS menu title.
+const MENU_COL_WIDTH = 250;
 
-  { group: "Wellness", label: "Weekend Wellness Retreats", href: "/weekend-wellness-retreats" },
-  { group: "Wellness", label: "Yoga & Meditation", href: "/yoga-meditation-spirituality" },
-  { group: "Wellness", label: "Ayurveda & Sound Healing", href: "/ayurveda-sound-healing" },
+export async function SiteHeader() {
+  "use cache";
+  cacheLife("minutes");
 
-  { group: "Adventure", label: "Wellness Treks & Journeys", href: "/wellness-treks-journeys" },
-  { group: "Adventure", label: "Cultural Experiences", href: "/nature-cultural-experiences" },
-  { group: "Adventure", label: "Customized Journeys", href: "/contact" },
-];
-
-const DESTINATION_CHILDREN: NavItem[] = [
-  { group: "Popular Places", label: "Kathmandu", href: "/kathmandu" },
-  { group: "Popular Places", label: "Pokhara", href: "/pokhara" },
-  { group: "Popular Places", label: "Chitwan", href: "/chitwan" },
-  { group: "Popular Places", label: "Bhaktapur", href: "/bhaktapur" },
-
-  { group: "Nature & Hills", label: "Nagarkot", href: "/nagarkot" },
-  { group: "Nature & Hills", label: "Shivapuri", href: "/shivapuri" },
-  { group: "Nature & Hills", label: "Champadevi", href: "/champadevi" },
-  { group: "Nature & Hills", label: "Phulchowki", href: "/phulchowki" },
-
-  { group: "Wellness Locations", label: "Pokhara", href: "/pokhara" },
-  { group: "Wellness Locations", label: "Dhulikhel", href: "/dhulikhel" },
-  { group: "Wellness Locations", label: "Namo Buddha", href: "/namo-buddha" },
-  { group: "Wellness Locations", label: "Kaskikot", href: "/kaskikot" },
-];
-
-const ABOUT_CHILDREN: NavItem[] = [
-  { group: "Our Story", label: "Our Story", href: "/about-us/our-story" },
-  { group: "Our Story", label: "Our Philosophy", href: "/about-us/our-story" },
-  { group: "Our Story", label: "Mission & Vision", href: "/about-us/our-story" },
-  { group: "Our Story", label: "Our Approach", href: "/why-choose-us" },
-
-  { group: "Our People", label: "Our People", href: "/team" },
-  { group: "Our People", label: "Meet Our Team", href: "/team" },
-  { group: "Our People", label: "Our Yoga Experts", href: "/team" },
-
-  { group: "Our Values", label: "Why Choose Us", href: "/why-choose-us" },
-  { group: "Our Values", label: "Responsible Tourism", href: "/responsible-tourism" },
-  { group: "Our Values", label: "Traveler Reviews", href: "/traveler-reviews" },
-  { group: "Our Values", label: "Our Journal", href: "/blogs" },
-];
-
-const MENUS: Record<string, { children: NavItem[]; menuColWidth: number }> = {
-  experiences: { children: EXPERIENCE_CHILDREN, menuColWidth: 250 },
-  destinations: { children: DESTINATION_CHILDREN, menuColWidth: 140 },
-  "about us": { children: ABOUT_CHILDREN, menuColWidth: 180 },
-};
-
-interface SiteHeaderProps {
-  navigation: NavItem[];
-  logo: { url: string; alt: string } | false;
-  whatsappHref: string | null;
-  viberHref: string | null;
-}
-
-export function SiteHeader({
-  navigation,
-  logo,
-  whatsappHref,
-  viberHref,
-}: SiteHeaderProps) {
-  const items: NavItem[] = navigation.map((item) => ({
+  const [header, menus] = await Promise.all([
+    getHeaderData(),
+    getHeaderMenus(),
+  ]);
+  const items = mapHeaderMenu(menus).map((item) => ({
     ...item,
-    ...MENUS[item.label.trim().toLowerCase()],
+    menuColWidth: MENU_COL_WIDTH,
   }));
+  const logo = header?.header_logo || null;
+  const whatsappHref = getWhatsappHref(header?.whatsapp_number ?? "");
+  const viberHref = getViberHref(header?.viber_number ?? "");
+  const exploreHref = getCmsHref(
+    getLink(header?.["explore-experiences"] ?? "", "/experiences"),
+  );
 
   const logoLink = (
+    // Static: the CMS logo has no alt text, so the link carries the name.
     <Link
       href="/"
       className="block shrink-0"
-      aria-label={logo ? undefined : "Mountain Trail Nepal home"}
+      aria-label="Mountain Trail Nepal home"
     >
-      {logo && (
-        <Image
-          src={logo.url}
-          alt={logo.alt}
-          width={115}
-          height={79}
-          priority
-          className="h-auto w-20 md:w-24 lg:w-[115px]"
-        />
-      )}
+      <CmsImage
+        src={logo?.url}
+        alt={logo?.alt ?? ""}
+        width={115}
+        height={79}
+        priority
+        className="h-auto w-20 md:w-24 lg:w-[115px]"
+      />
     </Link>
   );
 
@@ -105,8 +64,18 @@ export function SiteHeader({
       <Suspense fallback={null}>
         <MegaMenuCloser />
       </Suspense>
-      <HeaderDesktop items={items} logo={logoLink} chat={chat} />
-      <HeaderMobile items={items} logo={logoLink} chat={chat} />
+      <HeaderDesktop
+        items={items}
+        logo={logoLink}
+        chat={chat}
+        exploreHref={exploreHref}
+      />
+      <HeaderMobile
+        items={items}
+        logo={logoLink}
+        chat={chat}
+        exploreHref={exploreHref}
+      />
     </StickyHeaderShell>
   );
 }

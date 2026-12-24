@@ -8,7 +8,12 @@ import type { HeaderProps } from "@/lib/types/navigation";
 
 const EASE = "ease-[cubic-bezier(0.25,1,0.5,1)]";
 
-export default function HeaderMobile({ items, logo, chat }: HeaderProps) {
+export default function HeaderMobile({
+  items,
+  logo,
+  chat,
+  exploreHref,
+}: HeaderProps) {
   const [open, setOpen] = useState(false);
   const [openSub, setOpenSub] = useState<number | null>(null);
 
@@ -58,7 +63,8 @@ export default function HeaderMobile({ items, logo, chat }: HeaderProps) {
 
             <div className="flex items-center gap-2 md:gap-3">
               <div className="hidden md:block">
-                <Button href="/experiences">Explore Experiences</Button>
+                {/* Static: button text is not in the CMS (the link is) */}
+                <Button href={exploreHref}>Explore Experiences</Button>
               </div>
 
               {chat}
@@ -121,7 +127,7 @@ export default function HeaderMobile({ items, logo, chat }: HeaderProps) {
 
             return (
               <div
-                key={item.href}
+                key={`${item.label}-${item.href}`}
                 style={delay(i)}
                 className={`w-full border-b border-black/10 transition-[opacity,transform] duration-500 ${EASE} motion-reduce:transition-none ${reveal(open)}`}
               >
@@ -191,7 +197,8 @@ export default function HeaderMobile({ items, logo, chat }: HeaderProps) {
           style={delay(items.length)}
           className={`mt-auto w-full px-5 pb-6 pt-8 transition-[opacity,transform] duration-500 ${EASE} motion-reduce:transition-none md:hidden [&_a]:w-full [&_a]:justify-center [&_button]:w-full ${reveal(open)}`}
         >
-          <Button href="/experiences" onClick={close}>
+          {/* Static: button text is not in the CMS (the link is) */}
+          <Button href={exploreHref} onClick={close}>
             Explore Experiences
           </Button>
         </div>

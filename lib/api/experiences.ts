@@ -1,5 +1,7 @@
 import { cacheLife } from "next/cache";
-import { fetchJson } from "./client";
+import { formatDuration } from "@/lib/utils";
+import { fetchApi, fetchJson } from "./client";
+import type { CmsPage } from "./cms-page";
 import { API_ENDPOINTS } from "./endpoints";
 import type { HandpickedTrip } from "./homepage";
 
@@ -14,6 +16,10 @@ export type WpTrip = {
 };
 
 export type Experience = HandpickedTrip & { types: string[] };
+
+type ExperiencesPage = CmsPage & {
+  all_packagaes: HandpickedTrip[] | false;
+};
 
 export function mapTrip(trip: WpTrip): Experience {
   const terms = trip._embedded["wp:term"].flat();
@@ -30,11 +36,40 @@ export function mapTrip(trip: WpTrip): Experience {
   };
 }
 
+export async function getExperiencesPage(): Promise<ExperiencesPage | null> {
+  "use cache";
+  cacheLife("minutes");
+
+  return fetchApi<ExperiencesPage>(API_ENDPOINTS.allExperiences).catch(
+    () => null,
+  );
+}
+
+// The trips come from the CMS page. It has no search or service types, so
+// those come from the WordPress posts.
 export async function getAllExperiences(search: string): Promise<Experience[]> {
   "use cache";
   cacheLife("minutes");
 
-  const trips = await fetchJson<WpTrip[]>(API_ENDPOINTS.trips(search));
+  const [page, posts] = await Promise.all([
+    getExperiencesPage(),
+    fetchJson<WpTrip[]>(API_ENDPOINTS.trips(search)),
+  ]);
+  const matches = posts.map(mapTrip);
+  if (!page?.all_packagaes) return matches;
 
-  return trips.map(mapTrip);
+  return page.all_packagaes.flatMap((trip) => {
+    const match = matches.find(({ slug }) => slug === trip.slug);
+    if (!match) return [];
+
+    return {
+      title: trip.title,
+      slug: trip.slug,
+      excerpt: trip.excerpt,
+      featured_image: trip.featured_image,
+      duration: formatDuration(trip.duration ?? ""),
+      trip_levels: trip.trip_levels,
+      types: match.types,
+    };
+  });
 }

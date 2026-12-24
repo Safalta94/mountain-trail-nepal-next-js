@@ -1,111 +1,84 @@
 # QA Report — Mountain Trail Nepal (Next.js)
 
-**Last checked:** 2026-12-23 · only the work that is still left
+**Last updated:** 2026-12-24 (CMS data, page statuses, forms, file sizes, build, TypeScript and ESLint re-checked) · only what still needs fixing
 
 ---
 
-## 1. Open checks
+## 1. 🔴 Must fix before launch
 
-| Check | Result |
-|---|---|
-| ESLint | ⚠️ 1 warning (`<img>` in the homepage review badges) |
-| TypeScript / production build | ✅ Pass |
-| Broken links | ❌ 11 links lead to the "Page Not Found" page |
-| Unknown URLs | ❌ Show "Page Not Found" but return status **200** (not 404) |
-| Tests / CI | ❌ None |
-
----
-
-## 2. 🔴 Must fix before launch
-
-| # | What | Where |
-|---|---|---|
-| 1 | **Contact form doesn't send.** It shows "success" but the message is thrown away. Newsletter form also does nothing. Needs an endpoint from the backend developer. | [contact-form.tsx:138](modules/shared/components/contact-us/contact-form.tsx#L138), [newsletter-form.tsx:14](components/ui/newsletter-form.tsx#L14) |
-| 3 | **11 broken links:** 5 policy pages in the footer, the footer button (`/plan-my-journey`, used because the CMS link is `#`), 5 navbar destinations not in the CMS (`kathmandu`, `bhaktapur`, `champadevi`, `namo-buddha`, `kaskikot`) | [site-footer.tsx:44](components/layouts/site-footer.tsx#L44), [site-footer.tsx:142](components/layouts/site-footer.tsx#L142), [site-header.tsx:25](components/layouts/site-header.tsx#L25) |
-| 4 | **Unknown URLs return status 200.** `/{slug}` pages that don't exist show "Page Not Found" with a `noindex` tag, but the status is 200 instead of 404, for browsers and Googlebot. The site frame is sent before the page knows the slug is missing. Needs a slug check in `proxy.ts` before the page renders. | [app/[slug]/page.tsx](app/[slug]/page.tsx) |
-| 5 | **CMS HTML is not cleaned** (62 `dangerouslySetInnerHTML` uses). A bad CMS field could inject scripts. | e.g. [blog-card.tsx](components/ui/blog-card.tsx), [trip-card.tsx](components/ui/trip-card.tsx) |
+- **Header menu is incomplete.** The test data is gone, but `/menus` sends only one item, Experiences (with its dropdown). Add the rest in WordPress: Destinations, About Us, Blogs, Contact Us. No code change needed.
+- **Contact and newsletter forms don't send.** The contact form shows "success", but the message is lost. Contact Form 7 is installed on the CMS: ask the backend developer for the form ID and field names, and where newsletter emails should go. ([contact-form.tsx](modules/shared/components/contact-us/contact-form.tsx), [newsletter-form.tsx](components/ui/newsletter-form.tsx))
+- **Wrong site address for Google.** The sitemap, canonical and share-image links use `cms.mountaintrailnepal.com.np`, which doesn't respond. Set `NEXT_PUBLIC_BASE_URL` to the real public website address, in `.env` and on the hosting. ([config.ts](lib/config.ts))
+- **Privacy Policy link is broken.** The page exists in WordPress, but the site has no way to show it, and every page links to it in the footer. ([site-footer.tsx](components/layouts/site-footer.tsx))
+- **Unknown URLs return status 200, not 404.** Needs a slug check in `proxy.ts`. ([app/[slug]/page.tsx](app/[slug]/page.tsx))
+- **CMS HTML is not cleaned.** A bad CMS field could inject scripts. (62 `dangerouslySetInnerHTML` uses)
 
 ---
 
-## 3. 🟡 Should fix
+## 2. 🟡 Should fix
 
-| # | What | Where |
-|---|---|---|
-| 8 | Errors are hidden: a failed service call looks like "not found", a failed trip list drops all trips from the sitemap, a failed blog list drops all blogs from it and sends blog cards to `/blogs` | [service.ts:125](lib/api/service.ts#L125), [itinerary.ts:98](lib/api/itinerary.ts#L98), [single-blog.ts:54](lib/api/single-blog.ts#L54) |
-| 10 | Destination photos are set in code, not in the CMS | [single-destination.ts](lib/api/single-destination.ts) |
-| 11 | Big videos/images: `footer-bg.mp4` 8.7 MB, `hero-bg.mp4` 5.7 MB, `banner.jpg` 2.2 MB, `leaf-right.svg` 1.2 MB | `public/images/` |
-| 12 | No `generateStaticParams` for slug pages | `app/[slug]/` |
-| 13 | ESLint warning: `<img>` instead of `next/image` for trust badges | [hero-section.tsx:66](components/Homepage/hero-section.tsx#L66) |
-| 14 | `BASE_URL` silently falls back to production when `.env` is missing | [lib/config.ts](lib/config.ts) |
-| 15 | Page hero button link falls back to `/experiences` when the CMS link is `#` (Our Story, Why Choose Us, Our Team and Responsible Tourism all send `#` today). Decide: keep or remove. | [cms-page-hero.tsx](components/ui/cms-page-hero.tsx) |
-| 16 | Single blog: the read time is hidden for now (commented out). Later: calculate it from the article or add it to the API, then show it again. | [single-blog-content.tsx](components/Single-blog/single-blog-content.tsx), [blog-sidebar.tsx](components/Single-blog/blog-sidebar.tsx) |
-| 17 | Homepage and blogs APIs send posts without a `slug`, so the site looks it up by ID (newest 100 blogs only). Ask the backend developer to add `slug`. | [single-blog.ts](lib/api/single-blog.ts) |
-| 18 | Images in a blog gallery show stacked at full width; the design has no gallery layout. Kept this way for now. | [single-blog-content.tsx](components/Single-blog/single-blog-content.tsx) |
+- **CMS errors are hidden.** If a request fails, a service page shows "not found", and trips or blogs drop out of the sitemap. ([service.ts](lib/api/service.ts), [itinerary.ts](lib/api/itinerary.ts), [single-blog.ts](lib/api/single-blog.ts))
+- **Files are too big.** `hero-bg.mp4` 5.7 MB, `banner.jpg` 2.2 MB, `leaf-right.svg` 1.2 MB.
+- **Blog posts come without a `slug`** in the homepage and blogs APIs, so links only work for the newest 100 posts. Ask the backend developer to add it. ([single-blog.ts](lib/api/single-blog.ts))
 
 ---
 
-## 4. 🟢 Accessibility (a11y)
+## 3. ✅ Dynamic (from the CMS)
 
-- Animated headings are hidden without JavaScript and may be read letter by letter ([letters-slide-up.tsx](components/ui/letters-slide-up.tsx))
-- Background videos and the favourites carousel autoplay with no pause button
-- Mobile menu: focus is not trapped; mega menu: no `aria-expanded`, Escape doesn't close it
-- ~14 decorative icons should use `alt=""`
+- **Header:** menu and dropdowns (`/menus`); logo, WhatsApp and Viber numbers, "Explore Experiences" link (`/header`)
+- **Footer:** background video and image, heading, text and buttons, menus, social links, copyright year, Genesis link
+- **Homepage:** all sections
+- **Our Story, Why Choose Us, Our Team, Responsible Tourism, Reviews, FAQ:** main content
+- **Blogs and single blog:** posts, categories, content, images and gallery, related posts
+- **Services and trips:** main content
+- **Contact:** contact details, map
+- **Experiences:** top banner and trip list with duration (`/all-experiences`); search and filters (WordPress posts). The banner shows the backup text and image until it is filled in (section 5)
+- **Destinations:** names, descriptions
+- **Single destination:** banner, trips heading and text, trips (`/destination-single/{slug}`). Only Nagarkot has a matching page so far; the others show backup text and photos (section 5)
+
+---
+
+## 4. 🔒 Static (still in the code)
+
+**Needs a new CMS field:**
+
+<!-- - **Responsible Tourism:** traveler photo -->
+- **Contact:** form fields and messages
+
+**Fine to keep in the code:**
+
+- Icons and decorative images
+- Small labels and headings ("Read more", "Back", "Trip overview", "Editor's pick", "Our mission")
+- Header button text
+- Footer: column titles, "Follow us for updates", newsletter heading and text, copyright and credit wording (decided 2026-12-24)
+- All Destinations page (`/destinations`): banner, heading and card photos; the page is not used for now (decided 2026-12-24)
+- Homepage search placeholder texts
+- Backup text, links and images used when a CMS field is empty
 
 ---
 
 ## 5. 📝 To do in WordPress (client, no code)
 
-- Set the footer button link, now `#` (part of #3)
+- Set the two footer button links, now `#` (both open `/contact` until then)
+- Footer background: the CMS sends the homepage banner video (`hero-bg.mp4`); upload the footer's own video if it should be different
 - Service "meditation-spirituality" has no page: create one, or delete the service if it isn't needed
-- Create the 5 policy pages and add the 5 missing destinations (rest of #3)
+- Privacy Policy page: replace the WordPress "Suggested text" with the real policy (section 1). Terms, booking, payment and cancellation policies are no longer linked: add them to the footer menu once they exist
+- Header menu (`/menus`): add the missing items (section 1). Under About Us, include Responsible Tourism; nothing in the header or footer links to it. The Experiences item has the "Ayurveda & Sound Healing" page selected: select All Experiences instead
+- Header: replace the placeholder WhatsApp and Viber number (`+977-1234567890`)
+- Header logo: add alt text
+- If wanted, add the 5 destinations the old menu listed (Kathmandu, Bhaktapur, Champadevi, Namo Buddha, Kaskikot); nothing links to them now
 - Ghandruk yoga trip is tagged "Nepal", so `/ghandruk` shows no trips
-- Blogs page: add hero image and text, and a real button link (now `#`)
-- Responsible Tourism page: add hero image (shows the logo until then)
+- All Experiences page: fill in the banner title, text, button text, button link and image (all empty; current wording and image show until then)
+- Dhulikhel trip: add an image (shows the logo until then) and a duration
+- Destination pages: only `nagarkot` works. The page slug must match the destination slug:
+  - Rename `chandragiri-2`, `hattiban-2`, `phulchowki-2` and `shivapuri-3` to remove the number, then fill in their empty fields
+  - Create pages for Chitwan, Dhulikhel, Ghandruk, Pokhara and Nepal (or delete "Nepal" if it isn't needed)
+  - Nagarkot: the banner text (`content`) is empty and the button link is `#` (opens `/experiences` until then)
+- Blogs page: add hero image and text
+- Responsible Tourism, Our Team and Reviews pages: add hero image (shows the logo until then)
 - Our Story page: add the story photo (`image_url`; hidden until uploaded)
 - Contact page: fill in the page heading and the map section's title and text (current wording shows until then)
-- Footer social links (Facebook, Instagram, YouTube): replace `#` with the real profile links; X is empty
-- Hero button links are `#` on Our Story, Why Choose Us, Our Team and Responsible Tourism
+- Footer social links (Facebook, Instagram, YouTube): replace `#` with the real profile links; X is empty. All four icons go nowhere until then
+- Hero button links are `#` on Our Story, Why Choose Us, Our Team, Responsible Tourism, Reviews and Blogs
 - The Dhulikhel and Chitwan trips contain leftover "Meta description" text; service and destination descriptions are empty
-
----
-
-## 6. 🧩 Still fixed in code (no CMS field yet)
-
-- Header: logo, menu, WhatsApp / Viber numbers; footer links
-- `/experiences` and `/destinations` heroes; destination photos
-- Trip pages: "Back" link, "Reserve Retreat Space" button
-- Service pages: the level icon
-- Our Story: "Our mission" / "Our vision" labels and icons
-- Blogs: "Editor's pick" and "Articles" headings, "Read more" labels
-- Single blog: "Keep reading" heading, "Explore all Blogs" button
-- Contact: the form (fields, button, messages), "Let's connect" and the detail labels
-- Responsible Tourism: the traveler photo, "Do" / "Don't" headings and icons
-
----
-
-## 7. ⚪ Clean-up (no user impact)
-
-- Folder names are mixed (`Homepage`, `All-blog`, `Single-Service`…); pick kebab-case
-- Add tests (Vitest + Playwright) and a GitHub Action (lint, typecheck, build)
-- Update `README.md`; use real commit messages instead of "pushed"
-
----
-
-## 8. Next steps (in order)
-
-1. **Quick wins:** WordPress to-do list (section 5)
-2. **Before launch:** contact + newsletter forms (#1) · broken links (#3) · real 404 with `proxy.ts` (#4) · clean CMS HTML (#5)
-3. **After launch:** #8–#18 · accessibility list · tests and CI · folder clean-up
-
----
-
-### 💡 Tip: slug clash warning
-
-Trips, services, destinations and blog posts share the `/{slug}` address. If two of them get the same slug, only one can be opened and the server log shows a warning. If that happens, ask the client to rename one of them in WordPress. No clashes right now (checked 2026-12-23).
-
-### 💡 Tip: dev server shows old files
-
-If a change doesn't show up:
-1. Stop the server (Ctrl + C)
-2. Delete the `.next/dev` folder
-3. Run `npm run dev` again
+- Service pages: the banner title, text and button are empty on 5 of the 6 pages; Yoga, Meditation & Spirituality has a title and button, but no text and its link is `#`

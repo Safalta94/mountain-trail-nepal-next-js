@@ -282,6 +282,13 @@ html[data-menu-closed] body::before {
     visibility 0.25s;
 }
 
+/* Small desktops: keep a three-column dropdown inside the screen. */
+@media (max-width: 1279px) {
+  .nav-dropdown:has(> :nth-child(3)) {
+    left: -60px;
+  }
+}
+
 .nav-item:hover > .nav-dropdown,
 .nav-item:focus-within > .nav-dropdown {
   visibility: visible;
@@ -2990,6 +2997,24 @@ html[data-menu-closed] body::before {
   @apply object-cover;
 }
 
+.blog-content__gallery {
+  @apply grid grid-cols-2 gap-3 md:gap-5;
+}
+
+/* Exactly three images: all side by side. */
+.blog-content__gallery:has(> :last-child:nth-child(3)) {
+  @apply grid-cols-3;
+}
+
+/* Five, seven, ... images: the first one fills the row. */
+.blog-content__gallery > :first-child:nth-last-child(odd):not(:nth-last-child(3)) {
+  @apply col-span-2;
+}
+
+.blog-content__gallery a.blog-content__image {
+  @apply block cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+}
+
 .blog-content__figure figcaption {
   @apply font-primary text-trim text-base font-light leading-6 text-body;
 }
@@ -3717,7 +3742,7 @@ a.contact-hero__detail {
 /* Site Footer */
 
 .footer__section {
-  @apply relative isolate overflow-hidden text-white;
+  @apply relative isolate overflow-hidden bg-[#031221] text-white;
 }
 
 .footer__media {
@@ -3829,7 +3854,7 @@ a.contact-hero__detail {
 }
 
 .footer__nav {
-  @apply mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:mt-[71px] md:grid-cols-[repeat(4,auto)] md:justify-between md:gap-y-0;
+  @apply mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:mt-[71px] md:grid-flow-col md:grid-cols-none md:justify-between md:gap-y-0;
 }
 
 .footer__col {

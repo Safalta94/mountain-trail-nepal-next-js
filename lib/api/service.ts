@@ -22,7 +22,7 @@ export type ServiceGuides = {
   }[];
 };
 
-type ServicePage = {
+export type ServicePage = {
   id: number;
   title: string;
   button_text: string | null;

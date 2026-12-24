@@ -4,12 +4,6 @@ import { BASE_URL } from "@/lib/config";
 import { SiteHeader } from "@/components/layouts/site-header";
 import { SiteFooter } from "@/components/layouts/site-footer";
 import { ScrollToTopOnReload } from "@/components/layouts/scroll-to-top-on-reload";
-import {
-  getHeaderData,
-  getViberHref,
-  getWhatsappHref,
-  mapHeaderMenu,
-} from "@/lib/api/header";
 import "./globals.css";
 
 const geist = Geist({
@@ -49,19 +43,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const header = await getHeaderData();
-
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geist.variable} h-full antialiased`}>
       <body className="font-primary">
         <ScrollToTopOnReload />
-        <SiteHeader
-          navigation={mapHeaderMenu(header.menu)}
-          logo={header.header_logo}
-          whatsappHref={getWhatsappHref(header.whatsapp_number)}
-          viberHref={getViberHref(header.viber_number)}
-        />
+        <SiteHeader />
         {children}
         <SiteFooter />
       </body>

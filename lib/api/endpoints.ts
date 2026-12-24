@@ -2,13 +2,19 @@ import { API_BASE_URL, WP_API_URL } from "@/lib/config";
 
 export const API_ENDPOINTS = {
   homepage: `${API_BASE_URL}/homepage`,
+  header: `${API_BASE_URL}/header`,
+  menus: `${API_BASE_URL}/menus`,
+  footer: `${API_BASE_URL}/footer`,
   trip: (id: number) => `${WP_API_URL}/trip/v1/trip/${id}`,
   tripIdBySlug: (slug: string) =>
     `${WP_API_URL}/wp/v2/posts?_fields=id&slug=${encodeURIComponent(slug)}`,
   tripSlugs: `${WP_API_URL}/wp/v2/posts?_fields=slug&per_page=100`,
   trips: (search: string) =>
     `${WP_API_URL}/wp/v2/posts?per_page=100&_embed=wp:featuredmedia,wp:term&search=${encodeURIComponent(search)}`,
+  allExperiences: `${API_BASE_URL}/all-experiences`,
   destinations: `${WP_API_URL}/wp/v2/destination?per_page=100&_fields=id,name,slug,description`,
+  destination: (slug: string) =>
+    `${API_BASE_URL}/destination-single/${encodeURIComponent(slug)}`,
   destinationTrips: (id: number) =>
     `${WP_API_URL}/wp/v2/posts?per_page=100&_embed=wp:featuredmedia,wp:term&destination=${id}`,
   service: (slug: string) =>

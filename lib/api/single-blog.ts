@@ -24,9 +24,11 @@ export type Blog = {
   related_blogs: RelatedBlog[] | false | null;
 };
 
+export type BlogImage = { src: string; alt: string; caption?: string };
+
 export type BlogContentBlock =
   | { type: "html"; html: string }
-  | { type: "image"; src: string; alt: string; caption?: string }
+  | { type: "images"; images: BlogImage[] }
   | { type: "quote"; html: string };
 
 export type BlogSection = {
@@ -102,7 +104,20 @@ function getAttribute(tag: string, name: string) {
 }
 
 function parseBlocks(html: string): BlogContentBlock[] {
-  return html.split(SPECIAL_BLOCK).flatMap(parseBlock);
+  const blocks: BlogContentBlock[] = [];
+
+  // Images that follow each other become one block, shown as a gallery.
+  for (const block of html.split(SPECIAL_BLOCK).flatMap(parseBlock)) {
+    const previous = blocks.at(-1);
+
+    if (block.type === "images" && previous?.type === "images") {
+      previous.images.push(...block.images);
+    } else {
+      blocks.push(block);
+    }
+  }
+
+  return blocks;
 }
 
 function parseBlock(part: string): BlogContentBlock[] {
@@ -128,12 +143,16 @@ function parseBlock(part: string): BlogContentBlock[] {
       .match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/)?.[1]
       .trim();
 
-    return images.map((image) => ({
-      type: "image",
-      src: getAttribute(image, "src"),
-      alt: getAttribute(image, "alt"),
-      caption,
-    }));
+    return [
+      {
+        type: "images",
+        images: images.map((image) => ({
+          src: getAttribute(image, "src"),
+          alt: getAttribute(image, "alt"),
+          caption,
+        })),
+      },
+    ];
   }
 
   const text = part

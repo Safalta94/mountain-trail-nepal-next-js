@@ -4,7 +4,10 @@ import { TripCard } from "@/components/ui/trip-card";
 import type { SingleDestination } from "@/lib/api/single-destination";
 
 interface DestinationExperiencesSectionProps {
-  data: Pick<SingleDestination, "name" | "trips">;
+  data: Pick<
+    SingleDestination,
+    "name" | "trips_title" | "trips_description" | "trips"
+  >;
 }
 
 export function DestinationExperiencesSection({
@@ -16,7 +19,8 @@ export function DestinationExperiencesSection({
         <Reveal>
           <SectionHeading
             align="left"
-            title={`Experiences in ${data.name}`}
+            title={data.trips_title}
+            description={data.trips_description || undefined}
             className="mb-0!"
           />
         </Reveal>

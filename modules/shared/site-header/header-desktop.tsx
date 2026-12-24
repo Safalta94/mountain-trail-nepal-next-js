@@ -11,7 +11,12 @@ function groupChildren(children: NavItem[]) {
   return [...map.entries()];
 }
 
-export default function HeaderDesktop({ items, logo, chat }: HeaderProps) {
+export default function HeaderDesktop({
+  items,
+  logo,
+  chat,
+  exploreHref,
+}: HeaderProps) {
   return (
     <div className="hidden h-[101px] lg:block">
       <div className="container-header">
@@ -20,7 +25,7 @@ export default function HeaderDesktop({ items, logo, chat }: HeaderProps) {
 
           <nav
             aria-label="Primary navigation"
-            className="relative flex items-center gap-5 self-stretch xl:gap-[30px]"
+            className="relative flex items-center gap-4 self-stretch xl:gap-[30px]"
           >
             {items.map((item) => {
               const groups = item.children?.length
@@ -28,10 +33,13 @@ export default function HeaderDesktop({ items, logo, chat }: HeaderProps) {
                 : null;
 
               return (
-                <div key={item.href} className="nav-item">
+                <div
+                  key={`${item.label}-${item.href}`}
+                  className={`nav-item ${groups?.length === 1 ? "relative" : ""}`}
+                >
                   <Link
                     href={groups ? "#" : item.href}
-                    className={`nav-trigger font-primary text-base font-medium leading-4 tracking-[-0.32px] text-heading hover:text-primary ${
+                    className={`nav-trigger whitespace-nowrap font-primary text-sm font-medium xl:text-base leading-4 tracking-[-0.32px] text-heading hover:text-primary ${
                       groups ? "nav-trigger--has-menu" : ""
                     }`}
                   >
@@ -69,7 +77,8 @@ export default function HeaderDesktop({ items, logo, chat }: HeaderProps) {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Button href="/experiences">Explore Experiences</Button>
+            {/* Static: button text is not in the CMS (the link is) */}
+            <Button href={exploreHref}>Explore Experiences</Button>
             {chat}
           </div>
         </div>

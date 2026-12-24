@@ -14,6 +14,12 @@ export function formatPrice(price: number) {
   return price.toLocaleString("en-US");
 }
 
+export function formatDuration(duration: string) {
+  const days = Number(duration);
+  if (!days) return duration;
+  return `${days} ${days === 1 ? "Day" : "Days"}`;
+}
+
 export function getListItems(html: string | null) {
   return [...(html ?? "").matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map(
     (match) => match[1].trim(),

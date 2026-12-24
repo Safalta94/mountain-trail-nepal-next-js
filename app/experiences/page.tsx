@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ExperiencesHero } from "@/components/Experiences/experiences-hero";
 import { ExperiencesListSection } from "@/components/Experiences/experiences-list-section";
-import { getAllExperiences } from "@/lib/api/experiences";
+import { getAllExperiences, getExperiencesPage } from "@/lib/api/experiences";
 
 export const metadata: Metadata = {
   title: "All Experiences",
@@ -15,11 +15,14 @@ export default async function ExperiencesPage({
   searchParams,
 }: PageProps<"/experiences">) {
   const { q = "" } = await searchParams;
-  const experiences = await getAllExperiences(String(q));
+  const [page, experiences] = await Promise.all([
+    getExperiencesPage(),
+    getAllExperiences(String(q)),
+  ]);
 
   return (
     <>
-      <ExperiencesHero />
+      <ExperiencesHero page={page} />
       <ExperiencesListSection data={experiences} />
     </>
   );
