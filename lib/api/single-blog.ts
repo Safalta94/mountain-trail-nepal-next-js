@@ -78,9 +78,7 @@ async function getBlogSlugList(): Promise<{ id: number; slug: string }[]> {
   "use cache";
   cacheLife("minutes");
 
-  return fetchJson<{ id: number; slug: string }[]>(
-    API_ENDPOINTS.blogSlugs,
-  ).catch(() => []);
+  return fetchJson<{ id: number; slug: string }[]>(API_ENDPOINTS.blogSlugs);
 }
 
 export async function getAllBlogSlugs(): Promise<string[]> {
@@ -89,8 +87,9 @@ export async function getAllBlogSlugs(): Promise<string[]> {
 }
 
 // The homepage and blogs APIs return posts without a slug, so find it by id.
+// Without the list, the blog cards link to /blogs instead.
 export async function getBlogSlugsById(): Promise<Map<number, string>> {
-  const posts = await getBlogSlugList();
+  const posts = await getBlogSlugList().catch(() => []);
   return new Map(posts.map((post) => [post.id, post.slug]));
 }
 

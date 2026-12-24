@@ -93,9 +93,7 @@ export async function getAllItinerarySlugs(): Promise<string[]> {
   "use cache";
   cacheLife("minutes");
 
-  const posts = await fetchJson<{ slug: string }[]>(
-    API_ENDPOINTS.tripSlugs,
-  ).catch(() => []);
+  const posts = await fetchJson<{ slug: string }[]>(API_ENDPOINTS.tripSlugs);
 
   return posts.map((post) => post.slug);
 }

@@ -29,7 +29,7 @@ export type SingleDestination = {
 };
 
 export async function getAllDestinationSlugs(): Promise<string[]> {
-  const terms = await getDestinationTerms().catch(() => []);
+  const terms = await getDestinationTerms();
   return terms.map((term) => term.slug);
 }
 

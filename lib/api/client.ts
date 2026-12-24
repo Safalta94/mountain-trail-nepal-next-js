@@ -60,6 +60,13 @@ export async function fetchJson<T>(url: string): Promise<T> {
   return sanitizeCmsData<T>(await response.json());
 }
 
+// Tells "WordPress says it doesn't exist" apart from "WordPress didn't answer".
+export function isNotFoundError(error: unknown) {
+  return (
+    error instanceof Error && error.message.startsWith("API request failed: 404")
+  );
+}
+
 export async function fetchApi<T>(url: string): Promise<T> {
   const payload = await fetchJson<ApiResponse<T>>(url);
 

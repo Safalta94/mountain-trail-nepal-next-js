@@ -73,13 +73,24 @@ async function getContent(
 }
 
 export async function resolveSlug(slug: string): Promise<SlugContent | null> {
-  const knownType = (await getSlugTypes())[slug]?.[0];
+  const slugTypes = await getSlugTypes().catch(() => null);
+  const knownType = slugTypes?.[slug]?.[0];
   if (knownType) return getContent(knownType, slug);
 
+  const errors: unknown[] = [];
+
   for (const type of SLUG_TYPES) {
-    const content = await getContent(type, slug);
-    if (content) return content;
+    try {
+      const content = await getContent(type, slug);
+      if (content) return content;
+    } catch (error) {
+      errors.push(error);
+    }
   }
+
+  // Part of WordPress didn't answer, so the page may exist: show the error
+  // page instead of "Page Not Found".
+  if (errors.length) throw errors[0];
 
   return null;
 }

@@ -1,5 +1,5 @@
 import { cacheLife } from "next/cache";
-import { fetchApi, fetchJson } from "./client";
+import { fetchApi, fetchJson, isNotFoundError } from "./client";
 import { API_ENDPOINTS } from "./endpoints";
 import type { HomepageCta } from "./homepage";
 
@@ -109,22 +109,15 @@ export type Service = {
   experts: ServiceExperts | false | null;
 };
 
-// Used only when the service list can't be loaded from WordPress.
-const FALLBACK_SERVICE_SLUGS = [
-  "day-hikes-nature-walks",
-  "nature-cultural-experiences",
-  "wellness-treks-journeys",
-  "weekend-wellness-retreats",
-  "yoga-meditation-spirituality",
-  "ayurveda-sound-healing",
-];
-
 export async function getServiceBySlug(slug: string): Promise<Service | null> {
   "use cache";
   cacheLife("minutes");
 
   const data = await fetchApi<Service>(API_ENDPOINTS.service(slug)).catch(
-    () => null,
+    (error) => {
+      if (isNotFoundError(error)) return null;
+      throw error;
+    },
   );
 
   if (!data?.page || !data.service) return null;
@@ -139,10 +132,7 @@ async function hasServicePage(slug: string): Promise<boolean> {
     await fetchApi<Service>(API_ENDPOINTS.service(slug));
     return true;
   } catch (error) {
-    return !(
-      error instanceof Error &&
-      error.message.startsWith("API request failed: 404")
-    );
+    return !isNotFoundError(error);
   }
 }
 
@@ -152,10 +142,7 @@ export async function getAllServiceSlugs(): Promise<string[]> {
 
   const services = await fetchJson<{ slug: string }[]>(
     API_ENDPOINTS.serviceSlugs,
-  ).catch(() => null);
-
-  if (!services?.length) return FALLBACK_SERVICE_SLUGS;
-
+  );
   const slugs = services.map((service) => service.slug);
   const hasPage = await Promise.all(slugs.map(hasServicePage));
 
