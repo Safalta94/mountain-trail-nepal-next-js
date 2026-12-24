@@ -4,7 +4,8 @@ import { useId, useState } from "react";
 import { Section } from "@/components/layouts/section";
 import { GuideCard } from "@/components/Single-Service/guide-card";
 import { Reveal } from "@/components/ui/reveal";
-import { toGuide, type TeamMember } from "@/lib/api/meet-our-team";
+import type { TeamMember } from "@/lib/api/meet-our-team";
+import { toGuide } from "@/lib/utils";
 
 interface TeamSectionProps {
   members?: TeamMember[];

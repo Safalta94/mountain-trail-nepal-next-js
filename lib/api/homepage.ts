@@ -55,7 +55,6 @@ export type HandpickedTrip = {
   featured_image: string | false;
   duration?: string;
   trip_levels: { name: string; slug: string; icon: string }[] | false;
-  href?: string;
 };
 
 export type HomepageHandpickedTrips = {

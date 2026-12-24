@@ -1,3 +1,5 @@
+import type { TeamMember } from "@/lib/api/meet-our-team";
+
 export function cn(...classes: (string | undefined)[]) {
   return classes.filter(Boolean).join(" ");
 }
@@ -48,4 +50,15 @@ export function decodeHtml(text: string) {
     .replace(/&quot;/g, '"')
     .replace(/&apos;/g, "'")
     .replace(/&amp;/g, "&");
+}
+
+// Kept out of lib/api: client components use it, and importing lib/api there
+// would send the HTML sanitizer to the browser.
+export function toGuide(member: TeamMember) {
+  return {
+    name: member.title,
+    role: member.designation || undefined,
+    bio: stripParagraphs(member.short_content) || undefined,
+    image: member.featured_image || undefined,
+  };
 }

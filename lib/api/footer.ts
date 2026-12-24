@@ -24,7 +24,6 @@ export type FooterSocial = {
 };
 
 type FooterData = {
-  footer_logo: { id: number; url: string; alt: string } | false;
   copywrite_date: string;
   genesis_url: string;
   social?: FooterSocial;

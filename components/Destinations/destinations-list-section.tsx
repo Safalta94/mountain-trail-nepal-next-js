@@ -1,10 +1,10 @@
 import { Section, SectionHeading } from "@/components/layouts/section";
 import { Reveal } from "@/components/ui/reveal";
 import { TripCard } from "@/components/ui/trip-card";
-import type { Destination } from "@/lib/api/destinations";
+import type { HandpickedTrip } from "@/lib/api/homepage";
 
 interface DestinationsListSectionProps {
-  data: Destination[];
+  data: HandpickedTrip[];
 }
 
 export function DestinationsListSection({ data }: DestinationsListSectionProps) {

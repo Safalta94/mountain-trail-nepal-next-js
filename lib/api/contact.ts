@@ -31,12 +31,6 @@ export type ContactInfo = {
   phone_1: string;
   email: string;
   location_section?: ContactLocation;
-  social?: {
-    facebook: string;
-    instagram: string;
-    youtube: string;
-    x_twiiter: string;
-  };
 };
 
 export async function getContactInfo(): Promise<ContactInfo | null> {

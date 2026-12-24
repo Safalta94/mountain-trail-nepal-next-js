@@ -15,7 +15,7 @@ export function TripCard({ trip }: { trip: HandpickedTrip }) {
   const levelIcon = level && (level.icon || LEVEL_ICONS[level.slug]);
 
   return (
-    <Link href={trip.href ?? `/${trip.slug}`}>
+    <Link href={`/${trip.slug}`}>
       <div className="journeys__media">
         <CmsImage
           src={trip.featured_image}

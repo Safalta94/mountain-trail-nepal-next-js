@@ -34,4 +34,6 @@ export const API_ENDPOINTS = {
   blogSlugs: `${WP_API_URL}/wp/v2/blog?_fields=id,slug&per_page=100`,
   responsibleTourism: `${API_BASE_URL}/responsible-tourism`,
   contactUs: `${API_BASE_URL}/contact-us`,
+  page: (slug: string) =>
+    `${WP_API_URL}/wp/v2/pages?_fields=title,content&slug=${encodeURIComponent(slug)}`,
 } as const;

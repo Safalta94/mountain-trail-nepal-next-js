@@ -18,6 +18,7 @@ const STATIC_PAGES: [string, Entry["changeFrequency"], number][] = [
   ["/why-choose-us", "monthly", 0.4],
   ["/responsible-tourism", "monthly", 0.4],
   ["/traveler-reviews", "weekly", 0.4],
+  ["/privacy-policy", "yearly", 0.2],
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

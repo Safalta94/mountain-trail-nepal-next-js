@@ -10,8 +10,6 @@ type WpDestination = {
   description: string;
 };
 
-export type Destination = HandpickedTrip & { href: string };
-
 export const DESTINATION_IMAGES: Record<string, string> = {
   chandragiri: "/images/favorites/chandragiri.jpg",
   hattiban: "/images/favorites/hattiban.jpg",
@@ -30,13 +28,12 @@ export async function getDestinationTerms(): Promise<WpDestination[]> {
   return fetchJson<WpDestination[]>(API_ENDPOINTS.destinations);
 }
 
-export async function getAllDestinations(): Promise<Destination[]> {
+export async function getAllDestinations(): Promise<HandpickedTrip[]> {
   const terms = await getDestinationTerms();
 
   return terms.map((term) => ({
     title: term.name,
     slug: term.slug,
-    href: `/${term.slug}`,
     excerpt: term.description || undefined,
     featured_image: DESTINATION_IMAGES[term.slug] || FALLBACK_DESTINATION_IMAGE,
     trip_levels: false,

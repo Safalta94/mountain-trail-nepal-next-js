@@ -26,7 +26,7 @@ export type Blog = {
 
 export type BlogImage = { src: string; alt: string; caption?: string };
 
-export type BlogContentBlock =
+type BlogContentBlock =
   | { type: "html"; html: string }
   | { type: "images"; images: BlogImage[] }
   | { type: "quote"; html: string };

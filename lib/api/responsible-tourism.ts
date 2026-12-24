@@ -8,7 +8,7 @@ export type ResponsibleTourismSection = {
   short_content: string;
 };
 
-export type ResponsibleTourismService = {
+type ResponsibleTourismService = {
   id: number;
   title: string;
   short_content: string;

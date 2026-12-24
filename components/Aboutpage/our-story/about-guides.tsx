@@ -7,8 +7,7 @@ import { GuideCard } from "@/components/Single-Service/guide-card";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import type { AboutExperts } from "@/lib/api/about";
-import { toGuide } from "@/lib/api/meet-our-team";
-import { getLink } from "@/lib/utils";
+import { getLink, toGuide } from "@/lib/utils";
 
 interface AboutGuidesSectionProps {
   data?: AboutExperts;
